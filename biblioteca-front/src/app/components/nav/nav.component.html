@@ -1,0 +1,14 @@
+<mat-toolbar color="primary">
+  <span>Sistema Biblioteca</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/dashboard/libros" routerLinkActive="active">Libros</button>
+  <button mat-button routerLink="/dashboard/miembros" routerLinkActive="active">Miembros</button>
+  <button mat-button routerLink="/dashboard/usuarios" routerLinkActive="active">Usuarios</button>
+  <button mat-button routerLink="/dashboard/prestamos" routerLinkActive="active">Préstamos</button>
+  <button mat-button routerLink="/dashboard/qr" routerLinkActive="active">Generar QR</button>
+  <button mat-button (click)="logout()">Cerrar Sesión</button>
+</mat-toolbar>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>

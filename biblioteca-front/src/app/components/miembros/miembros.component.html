@@ -1,0 +1,118 @@
+<div class="container">
+  <h2>Gestión de Miembros</h2>
+
+  <button mat-raised-button color="primary" (click)="toggleForm()">
+    {{ showForm ? 'Cancelar' : 'Nuevo Miembro' }}
+  </button>
+
+  <!-- Formulario de creación -->
+  <mat-card *ngIf="showForm" class="form-card">
+    <mat-card-header>
+      <mat-card-title>{{ editMode ? 'Editar Miembro' : 'Nuevo Miembro' }}</mat-card-title>
+      <mat-card-subtitle *ngIf="!editMode">Se creará automáticamente un usuario asociado</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Nombre</mat-label>
+          <input matInput [(ngModel)]="nuevoMiembro.nombre">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Apellido</mat-label>
+          <input matInput [(ngModel)]="nuevoMiembro.apellido">
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Dirección</mat-label>
+        <input matInput [(ngModel)]="nuevoMiembro.direccion">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Teléfono</mat-label>
+        <input matInput [(ngModel)]="nuevoMiembro.telefono">
+      </mat-form-field>
+
+      <div>
+        <h4 *ngIf="!editMode">Datos de Usuario (para acceso al sistema)</h4>
+        <h4 *ngIf="editMode">Actualizar Datos de Usuario</h4>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" [(ngModel)]="nuevoMiembro.email">
+          <mat-hint>Opcional - se generará automáticamente si se deja vacío</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ editMode ? 'Nueva Contraseña (opcional)' : 'Contraseña' }}</mat-label>
+          <input matInput type="password" [(ngModel)]="nuevoMiembro.password">
+          <mat-hint *ngIf="editMode">Deje vacío si no desea cambiar la contraseña</mat-hint>
+        </mat-form-field>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="crearMiembro()">
+        {{ editMode ? 'Guardar Cambios' : 'Crear Miembro' }}
+      </button>
+      <button mat-button (click)="toggleForm()">Cancelar</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <!-- Tabla de miembros -->
+  <mat-card class="table-card">
+    <table mat-table [dataSource]="miembros" class="mat-elevation-z8">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let miembro">{{miembro.id}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="nombre">
+        <th mat-header-cell *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let miembro">{{miembro.nombre}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="apellido">
+        <th mat-header-cell *matHeaderCellDef>Apellido</th>
+        <td mat-cell *matCellDef="let miembro">{{miembro.apellido}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="email">
+        <th mat-header-cell *matHeaderCellDef>Email</th>
+        <td mat-cell *matCellDef="let miembro">{{miembro.email}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="direccion">
+        <th mat-header-cell *matHeaderCellDef>Dirección</th>
+        <td mat-cell *matCellDef="let miembro">{{miembro.direccion}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="telefono">
+        <th mat-header-cell *matHeaderCellDef>Teléfono</th>
+        <td mat-cell *matCellDef="let miembro">{{miembro.telefono}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="fechaRegistro">
+        <th mat-header-cell *matHeaderCellDef>Fecha Registro</th>
+        <td mat-cell *matCellDef="let miembro">{{miembro.fechaRegistro | date:'short'}}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="acciones">
+        <th mat-header-cell *matHeaderCellDef>Acciones</th>
+        <td mat-cell *matCellDef="let miembro">
+          <button mat-icon-button color="primary" (click)="editarMiembro(miembro)" title="Editar">
+            ✏️
+          </button>
+          <button mat-icon-button color="warn" (click)="eliminarMiembro(miembro)" title="Eliminar">
+            🗑️
+          </button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  </mat-card>
+</div>

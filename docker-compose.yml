@@ -1,0 +1,159 @@
+version: '3.8'
+
+services:
+  # ==================== BASES DE DATOS ====================
+  
+  mysql:
+    image: mysql:8.0
+    container_name: biblioteca-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: biblioteca_db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - biblioteca-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: biblioteca-postgres
+    environment:
+      POSTGRES_DB: biblioteca_analytics
+      POSTGRES_USER: ${POSTGRES_USER:?Define POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - biblioteca-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mongodb:
+    image: mongo:7
+    container_name: biblioteca-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USERNAME:?Define MONGO_USERNAME}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Define MONGO_PASSWORD}
+      MONGO_INITDB_DATABASE: biblioteca_logs
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - biblioteca-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  # ==================== MICROSERVICIOS ====================
+
+  biblio-back:
+    build:
+      context: ./biblio_back
+      dockerfile: Dockerfile
+    container_name: biblio-back
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: jdbc:mysql://mysql:3306/biblioteca_db
+      DATABASE_USERNAME: root
+      DATABASE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Define MYSQL_ROOT_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?Define JWT_SECRET}
+    networks:
+      - biblioteca-network
+    restart: unless-stopped
+
+  biblio-kpis:
+    build:
+      context: ./Biblio_KPIs
+      dockerfile: Dockerfile
+    container_name: biblio-kpis
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mongodb:
+        condition: service_healthy
+    environment:
+      BIBLIO_BACK_URL: http://biblio-back:8080
+      POSTGRES_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/biblioteca_analytics
+      MONGO_URL: mongodb://${MONGO_USERNAME}:${MONGO_PASSWORD}@mongodb:27017/?authSource=admin
+    volumes:
+      - ./Biblio_KPIs/data:/app/data
+    networks:
+      - biblioteca-network
+    restart: unless-stopped
+
+  notificaciones-service:
+    build:
+      context: ./notificaciones-service
+      dockerfile: Dockerfile
+    container_name: notificaciones-service
+    ports:
+      - "8001:8001"
+    depends_on:
+      - biblio-back
+      - biblio-kpis
+    environment:
+      PORT: 8001
+      EMAIL_USER: ${EMAIL_USER:-biblioteca@gmail.com}
+      EMAIL_PASS: ${EMAIL_PASS:-password}
+      BIBLIO_BACK_URL: http://biblio-back:8080
+      BIBLIO_KPIs_URL: http://biblio-kpis:8000
+      AGENT_NAME: BiblioBot
+    volumes:
+      - whatsapp_session:/app/.wwebjs_auth
+    networks:
+      - biblioteca-network
+    restart: unless-stopped
+
+  biblioteca-front:
+    build:
+      context: ./biblioteca-front
+      dockerfile: Dockerfile
+    container_name: biblioteca-front
+    ports:
+      - "4200:4200"
+    depends_on:
+      - biblio-back
+      - biblio-kpis
+    environment:
+      - NODE_OPTIONS=--max_old_space_size=4096
+    networks:
+      - biblioteca-network
+    restart: unless-stopped
+
+# ==================== VOLÚMENES ====================
+
+volumes:
+  mysql_data:
+    driver: local
+  postgres_data:
+    driver: local
+  mongo_data:
+    driver: local
+  whatsapp_session:
+    driver: local
+
+# ==================== REDES ====================
+
+networks:
+  biblioteca-network:
+    driver: bridge

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Bot - Conexión</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .status.waiting {
+            background: #fff3cd;
+            color: #856404;
+            border: 2px solid #ffc107;
+        }
+
+        .status.connected {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #dc3545;
+        }
+
+        .qr-container {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px dashed #667eea;
+            margin: 20px 0;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #qrCode {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .instructions {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            line-height: 1.8;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        .refresh-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .refresh-btn:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="emoji">📱</span>WhatsApp Bot</h1>
+        <p class="subtitle">Sistema de Biblioteca Inteligente</p>
+
+        <div id="statusBox" class="status waiting">
+            <span class="emoji">⏳</span>
+            Verificando conexión...
+        </div>
+
+        <div class="qr-container">
+            <div id="loadingSpinner" class="loading"></div>
+            <img id="qrCode" style="display: none;" alt="QR Code">
+            <p id="qrMessage" style="color: #666; margin-top: 20px;">Cargando código QR...</p>
+        </div>
+
+        <button class="refresh-btn" onclick="refreshStatus()">
+            🔄 Actualizar Estado
+        </button>
+
+        <div class="instructions">
+            <h3>📋 Instrucciones</h3>
+            <ol>
+                <li>Abre <strong>WhatsApp</strong> en tu teléfono</li>
+                <li>Ve a <strong>Configuración</strong> → <strong>Dispositivos vinculados</strong></li>
+                <li>Toca <strong>"Vincular un dispositivo"</strong></li>
+                <li>Escanea el código QR que aparece arriba</li>
+                <li>¡Listo! El bot estará conectado</li>
+            </ol>
+        </div>
+
+        <div class="info-box">
+            <strong>💡 Tip:</strong> Una vez conectado, puedes enviar mensajes al bot desde cualquier chat de WhatsApp y recibirás respuestas automáticas del agente inteligente.
+        </div>
+    </div>
+
+    <script>
+        let checkInterval;
+
+        async function checkStatus() {
+            try {
+                const response = await fetch('/api/whatsapp/status');
+                const data = await response.json();
+
+                const statusBox = document.getElementById('statusBox');
+                const qrCode = document.getElementById('qrCode');
+                const qrMessage = document.getElementById('qrMessage');
+                const loadingSpinner = document.getElementById('loadingSpinner');
+
+                if (data.ready) {
+                    // Conectado
+                    statusBox.className = 'status connected';
+                    statusBox.innerHTML = '<span class="emoji">✅</span> WhatsApp Conectado';
+                    
+                    qrCode.style.display = 'none';
+                    loadingSpinner.style.display = 'none';
+                    qrMessage.innerHTML = '<span class="emoji">🎉</span><strong>¡Conexión exitosa!</strong><br>El bot está listo para recibir mensajes.';
+                    qrMessage.style.color = '#28a745';
+                    qrMessage.style.fontSize = '1.2em';
+
+                    // Detener verificación automática
+                    if (checkInterval) {
+                        clearInterval(checkInterval);
+                    }
+                } else if (data.hasQR) {
+                    // Esperando escaneo
+                    statusBox.className = 'status waiting';
+                    statusBox.innerHTML = '<span class="emoji">⏳</span> Esperando escaneo de QR';
+                    
+                    // Mostrar QR (necesitamos obtenerlo del servidor)
+                    await loadQRCode();
+                } else {
+                    // Generando QR
+                    statusBox.className = 'status waiting';
+                    statusBox.innerHTML = '<span class="emoji">🔄</span> Generando código QR...';
+                    
+                    loadingSpinner.style.display = 'block';
+                    qrCode.style.display = 'none';
+                    qrMessage.textContent = 'Generando código QR...';
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                const statusBox = document.getElementById('statusBox');
+                statusBox.className = 'status error';
+                statusBox.innerHTML = '<span class="emoji">❌</span> Error de conexión';
+            }
+        }
+
+        async function loadQRCode() {
+            try {
+                const response = await fetch('/api/whatsapp/qr-image');
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const qrCode = document.getElementById('qrCode');
+                    const loadingSpinner = document.getElementById('loadingSpinner');
+                    const qrMessage = document.getElementById('qrMessage');
+
+                    qrCode.src = URL.createObjectURL(blob);
+                    qrCode.style.display = 'block';
+                    loadingSpinner.style.display = 'none';
+                    qrMessage.textContent = 'Escanea este código con WhatsApp';
+                }
+            } catch (error) {
+                console.error('Error loading QR:', error);
+            }
+        }
+
+        function refreshStatus() {
+            checkStatus();
+        }
+
+        // Verificar estado inicial
+        checkStatus();
+
+        // Verificar cada 3 segundos
+        checkInterval = setInterval(checkStatus, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+.container {
+  padding: 20px;
+}
+
+.form-card, .table-card {
+  margin: 20px 0;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+table {
+  width: 100%;
+}
+
+.disponible {
+  color: green;
+  font-weight: bold;
+}
+
+.no-disponible {
+  color: red;
+  font-weight: bold;
+}

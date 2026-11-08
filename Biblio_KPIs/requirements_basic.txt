@@ -1,0 +1,34 @@
+# Framework principal
+fastapi==0.115.12
+uvicorn==0.34.2
+starlette==0.46.2
+
+# Análisis de datos básico
+pandas==2.2.3
+numpy==2.2.6
+
+# GraphQL
+strawberry-graphql==0.270.4
+graphql-core==3.2.6
+
+# Utilidades web
+requests==2.32.3
+python-multipart==0.0.20
+python-dateutil==2.9.0.post0
+aiofiles==23.2.1
+
+# Procesamiento de fechas
+pytz==2025.2
+
+# Utilidades sistema
+click==8.1.8
+typing_extensions==4.13.2
+pydantic==2.11.5
+pydantic_core==2.33.2
+
+# Dependencias core
+h11==0.16.0
+sniffio==1.3.1
+anyio==4.9.0
+packaging==25.0
+annotated-types==0.7.0

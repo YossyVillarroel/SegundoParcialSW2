@@ -1,0 +1,12 @@
+version: '3.9'
+
+services:
+  dashboard:
+    build: .
+    container_name: dashboard_service
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1

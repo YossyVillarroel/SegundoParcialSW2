@@ -1,0 +1,323 @@
+-- ============================================
+-- SEEDERS BIBLIOTECA - SANTA CRUZ, BOLIVIA
+-- Versión Final Completa
+-- ============================================
+
+-- ============================================
+-- USUARIOS (50)
+-- ============================================
+INSERT INTO usuario (email, password, created_at, updated_at) VALUES
+('juan.perez@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('maria.garcia@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('carlos.rodriguez@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('ana.martinez@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('luis.fernandez@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('sofia.lopez@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('diego.sanchez@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('valentina.gomez@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('miguel.torres@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('camila.ramirez@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('andres.flores@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('isabella.castro@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('sebastian.morales@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('martina.ortiz@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('nicolas.silva@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('lucia.mendoza@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('mateo.vargas@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('renata.cruz@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('gabriel.ramos@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('emilia.herrera@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('joaquin.molina@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('catalina.rojas@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('santiago.vega@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('valeria.soto@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('tomas.aguilar@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('daniela.medina@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('benjamin.rios@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('antonella.pena@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('maximiliano.campos@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('julieta.guerrero@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('ignacio.reyes@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('miranda.nunez@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('lorenzo.paredes@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('agustina.fuentes@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('felipe.lara@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('paula.salazar@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('rodrigo.ibarra@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('florencia.cano@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('adrian.montoya@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('bianca.delgado@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('ezequiel.cabrera@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('delfina.leon@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('facundo.miranda@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('micaela.blanco@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('bruno.sandoval@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('lara.espinoza@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('thiago.cordova@hotmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('abril.navarro@yahoo.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('alejo.vera@gmail.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW()),
+('pilar.mendez@outlook.com', '$2a$10$dXJ3SW6G7P50lGmMkkmwe.20cQQubK3.HZWzG13AX', NOW(), NOW());
+
+-- ============================================
+-- MIEMBROS (50) - Direcciones de Santa Cruz
+-- ============================================
+INSERT INTO miembro (nombre, apellido, direccion, telefono, fecha_registro, usuario_id, created_at, updated_at) VALUES
+('Juan', 'Perez', 'Av. Monseor Rivero #234, Equipetrol', '78901234', '2024-01-15', 1, NOW(), NOW()),
+('Maria', 'Garcia', 'Av. Cristo Redentor #567, 4to Anillo', '79012345', '2024-01-20', 2, NOW(), NOW()),
+('Carlos', 'Rodriguez', 'Barrio Urbar, Calle Los Tajibos #89', '70123456', '2024-02-10', 3, NOW(), NOW()),
+('Ana', 'Martinez', 'Av. San Martin #1234, Centro', '71234567', '2024-02-15', 4, NOW(), NOW()),
+('Luis', 'Fernandez', 'Av. Roca y Coronado #456, Plan 3000', '72345678', '2024-03-01', 5, NOW(), NOW()),
+('Sofia', 'Lopez', 'Barrio Las Palmas, Calle 3 #78', '73456789', '2024-03-10', 6, NOW(), NOW()),
+('Diego', 'Sanchez', 'Av. Alemana #890, Zona Norte', '74567890', '2024-03-20', 7, NOW(), NOW()),
+('Valentina', 'Gomez', 'Av. Banzer #234, 2do Anillo', '75678901', '2024-04-05', 8, NOW(), NOW()),
+('Miguel', 'Torres', 'Barrio Hamacas, Calle Principal #45', '76789012', '2024-04-15', 9, NOW(), NOW()),
+('Camila', 'Ramirez', 'Av. Busch #678, Zona Sur', '77890123', '2024-05-01', 10, NOW(), NOW()),
+('Andres', 'Flores', 'Av. Virgen de Cotoca #123, Villa 1ro de Mayo', '78901235', '2024-05-10', 11, NOW(), NOW()),
+('Isabella', 'Castro', 'Barrio Equipetrol Norte, Calle 2 #56', '79012346', '2024-05-20', 12, NOW(), NOW()),
+('Sebastian', 'Morales', 'Av. Paraguay #345, Zona Este', '70123457', '2024-06-01', 13, NOW(), NOW()),
+('Martina', 'Ortiz', 'Av. Doble Vía La Guardia #789', '71234568', '2024-06-10', 14, NOW(), NOW()),
+('Nicolás', 'Silva', 'Barrio Los Chacos, Calle 5 #12', '72345679', '2024-06-20', 15, NOW(), NOW()),
+('Lucía', 'Mendoza', 'Av. Irala #456, Centro Histórico', '73456780', '2024-07-01', 16, NOW(), NOW()),
+('Mateo', 'Vargas', 'Av. Mutualista #234, 3er Anillo', '74567891', '2024-07-10', 17, NOW(), NOW()),
+('Renata', 'Cruz', 'Barrio San Aurelio, Calle 8 #67', '75678902', '2024-07-20', 18, NOW(), NOW()),
+('Gabriel', 'Ramos', 'Av. Santos Dumont #890, Zona Aeropuerto', '76789013', '2024-08-01', 19, NOW(), NOW()),
+('Emilia', 'Herrera', 'Av. Beni #123, Barrio Petrolero', '77890124', '2024-08-10', 20, NOW(), NOW()),
+('Joaquín', 'Molina', 'Barrio Villa Olmpica, Calle 12 #45', '78901236', '2024-08-20', 21, NOW(), NOW()),
+('Catalina', 'Rojas', 'Av. Caoto #567, Centro Comercial', '79012347', '2024-09-01', 22, NOW(), NOW()),
+('Santiago', 'Vega', 'Av. Grigot #234, Zona Industrial', '70123458', '2024-09-10', 23, NOW(), NOW()),
+('Valeria', 'Soto', 'Barrio Sirari, Calle 15 #89', '71234569', '2024-09-20', 24, NOW(), NOW()),
+('Tomás', 'Aguilar', 'Av. Pirai #456, Zona Oeste', '72345680', '2024-10-01', 25, NOW(), NOW()),
+('Daniela', 'Medina', 'Av. Ejército Nacional #678, UV 56', '73456781', '2024-10-10', 26, NOW(), NOW()),
+('Benjamín', 'Ríos', 'Barrio Palmasola, Calle 20 #34', '74567892', '2024-10-20', 27, NOW(), NOW()),
+('Antonella', 'Peña', 'Av. Cumavi #890, Zona Comercial', '75678903', '2024-11-01', 28, NOW(), NOW()),
+('Maximiliano', 'Campos', 'Av. Radial 26 #123, Pampa de la Isla', '76789014', '2024-11-10', 29, NOW(), NOW()),
+('Julieta', 'Guerrero', 'Barrio Urbari II, Calle 7 #56', '77890125', '2024-11-15', 30, NOW(), NOW()),
+('Ignacio', 'Reyes', 'Av. Cristbal de Mendoza #234', '78901237', '2024-11-20', 31, NOW(), NOW()),
+('Miranda', 'Nez', 'Barrio La Morita, Calle 18 #78', '79012348', '2024-11-25', 32, NOW(), NOW()),
+('Lorenzo', 'Paredes', 'Av. Tres Pasos al Frente #456', '70123459', '2024-12-01', 33, NOW(), NOW()),
+('Agustina', 'Fuentes', 'Barrio Remanso, Calle 22 #90', '71234570', '2024-12-05', 34, NOW(), NOW()),
+('Felipe', 'Lara', 'Av. Paurito #567, Zona Residencial', '72345681', '2024-12-08', 35, NOW(), NOW()),
+('Paula', 'Salazar', 'Barrio Nuevo Palmar, Calle 25 #12', '73456782', '2024-12-10', 36, NOW(), NOW()),
+('Rodrigo', 'Ibarra', 'Av. Suarez Arana #789, Centro', '74567893', '2024-12-12', 37, NOW(), NOW()),
+('Florencia', 'Cano', 'Barrio Guapay, Calle 30 #45', '75678904', '2024-01-18', 38, NOW(), NOW()),
+('Adrián', 'Montoya', 'Av. Velarde #234, Zona Cultural', '76789015', '2024-02-22', 39, NOW(), NOW()),
+('Bianca', 'Delgado', 'Barrio Los Lotes, Calle 35 #67', '77890126', '2024-03-25', 40, NOW(), NOW()),
+('Ezequiel', 'Cabrera', 'Av. Warnes #456, Zona Historica', '78901238', '2024-04-28', 41, NOW(), NOW()),
+('Delfina', 'León', 'Barrio Satelite Norte, Calle 40 #89', '79012349', '2024-05-30', 42, NOW(), NOW()),
+('Facundo', 'Miranda', 'Av. Ovidio Barbery #678, Equipetrol', '70123460', '2024-06-15', 43, NOW(), NOW()),
+('Micaela', 'Blanco', 'Barrio Villa Primavera, Calle 45 #23', '71234571', '2024-07-18', 44, NOW(), NOW()),
+('Bruno', 'Sandoval', 'Av. Landivar #890, Zona Universitaria', '72345682', '2024-08-22', 45, NOW(), NOW()),
+('Lara', 'Espinoza', 'Barrio Chiriguano, Calle 50 #56', '73456783', '2024-09-25', 46, NOW(), NOW()),
+('Thiago', 'Cordova', 'Av. Montes #123, Zona Empresarial', '74567894', '2024-10-28', 47, NOW(), NOW()),
+('Abril', 'Navarro', 'Barrio La Cuchilla, Calle 55 #78', '75678905', '2024-11-12', 48, NOW(), NOW()),
+('Alejo', 'Vera', 'Av. Bautista Saavedra #345, Centro', '76789016', '2024-11-18', 49, NOW(), NOW()),
+('Pilar', 'Mendez', 'Barrio Villa Tunari, Calle 60 #90', '77890127', '2024-12-01', 50, NOW(), NOW());
+-- ============================================
+-- SEEDERS BIBLIOTECA - Parte 2: Libros
+-- ============================================
+
+-- LIBROS (100) - Variedad de categorías
+INSERT INTO libro (titulo, autor, categoria, disponible, created_at, updated_at) VALUES
+-- Literatura Clásica
+('Cien Años de Soledad', 'Gabriel García Márquez', 'Literatura', TRUE, NOW(), NOW()),
+('Don Quijote de la Mancha', 'Miguel de Cervantes', 'Literatura', TRUE, NOW(), NOW()),
+('Rayuela', 'Julio Cortázar', 'Literatura', FALSE, NOW(), NOW()),
+('Pedro Páramo', 'Juan Rulfo', 'Literatura', TRUE, NOW(), NOW()),
+('La Casa de los Espíritus', 'Isabel Allende', 'Literatura', FALSE, NOW(), NOW()),
+('El Amor en los Tiempos del Cólera', 'Gabriel García Márquez', 'Literatura', TRUE, NOW(), NOW()),
+('Ficciones', 'Jorge Luis Borges', 'Literatura', TRUE, NOW(), NOW()),
+('La Ciudad y los Perros', 'Mario Vargas Llosa', 'Literatura', FALSE, NOW(), NOW()),
+('El Túnel', 'Ernesto Sábato', 'Literatura', TRUE, NOW(), NOW()),
+('Crónica de una Muerte Anunciada', 'Gabriel García Márquez', 'Literatura', TRUE, NOW(), NOW()),
+
+-- Ciencia y Tecnología
+('Breve Historia del Tiempo', 'Stephen Hawking', 'Ciencia', TRUE, NOW(), NOW()),
+('El Origen de las Especies', 'Charles Darwin', 'Ciencia', TRUE, NOW(), NOW()),
+('Cosmos', 'Carl Sagan', 'Ciencia', FALSE, NOW(), NOW()),
+('El Gen Egoísta', 'Richard Dawkins', 'Ciencia', TRUE, NOW(), NOW()),
+('Una Breve Historia de Casi Todo', 'Bill Bryson', 'Ciencia', TRUE, NOW(), NOW()),
+('Clean Code', 'Robert C. Martin', 'Tecnología', FALSE, NOW(), NOW()),
+('Design Patterns', 'Gang of Four', 'Tecnología', TRUE, NOW(), NOW()),
+('The Pragmatic Programmer', 'Andrew Hunt', 'Tecnología', TRUE, NOW(), NOW()),
+('Introduction to Algorithms', 'Cormen', 'Tecnología', FALSE, NOW(), NOW()),
+('Artificial Intelligence', 'Stuart Russell', 'Tecnología', TRUE, NOW(), NOW()),
+
+-- Historia
+('Sapiens', 'Yuval Noah Harari', 'Historia', TRUE, NOW(), NOW()),
+('Homo Deus', 'Yuval Noah Harari', 'Historia', FALSE, NOW(), NOW()),
+('Historia de Bolivia', 'Herbert Klein', 'Historia', TRUE, NOW(), NOW()),
+('La Guerra del Chaco', 'Roberto Querejazu', 'Historia', TRUE, NOW(), NOW()),
+('El Diario del Che en Bolivia', 'Ernesto Che Guevara', 'Historia', FALSE, NOW(), NOW()),
+('Guns, Germs, and Steel', 'Jared Diamond', 'Historia', TRUE, NOW(), NOW()),
+('1984', 'George Orwell', 'Historia/Ficción', TRUE, NOW(), NOW()),
+('El Mundo de Ayer', 'Stefan Zweig', 'Historia', FALSE, NOW(), NOW()),
+('Los Señores del Horizonte', 'Fernando Díez de Medina', 'Historia', TRUE, NOW(), NOW()),
+('Tiahuanaco', 'Carlos Ponce Sanjinés', 'Historia', TRUE, NOW(), NOW()),
+
+-- Filosofía
+('El Príncipe', 'Nicolás Maquiavelo', 'Filosofía', TRUE, NOW(), NOW()),
+('República', 'Platón', 'Filosofía', TRUE, NOW(), NOW()),
+('Así Habló Zaratustra', 'Friedrich Nietzsche', 'Filosofía', FALSE, NOW(), NOW()),
+('Meditaciones', 'Marco Aurelio', 'Filosofía', TRUE, NOW(), NOW()),
+('El Arte de la Guerra', 'Sun Tzu', 'Filosofía', TRUE, NOW(), NOW()),
+('Crítica de la Razón Pura', 'Immanuel Kant', 'Filosofía', FALSE, NOW(), NOW()),
+('El Ser y la Nada', 'Jean-Paul Sartre', 'Filosofía', TRUE, NOW(), NOW()),
+('Ética a Nicómaco', 'Aristóteles', 'Filosofía', TRUE, NOW(), NOW()),
+('El Banquete', 'Platón', 'Filosofía', FALSE, NOW(), NOW()),
+('Discurso del Método', 'René Descartes', 'Filosofía', TRUE, NOW(), NOW()),
+
+-- Literatura Infantil y Juvenil
+('El Principito', 'Antoine de Saint-Exupéry', 'Infantil', TRUE, NOW(), NOW()),
+('Harry Potter y la Piedra Filosofal', 'J.K. Rowling', 'Juvenil', FALSE, NOW(), NOW()),
+('Harry Potter y la Cámara Secreta', 'J.K. Rowling', 'Juvenil', TRUE, NOW(), NOW()),
+('El Hobbit', 'J.R.R. Tolkien', 'Juvenil', TRUE, NOW(), NOW()),
+('Las Crónicas de Narnia', 'C.S. Lewis', 'Juvenil', FALSE, NOW(), NOW()),
+('Matilda', 'Roald Dahl', 'Infantil', TRUE, NOW(), NOW()),
+('Charlie y la Fábrica de Chocolate', 'Roald Dahl', 'Infantil', TRUE, NOW(), NOW()),
+('El Diario de Ana Frank', 'Ana Frank', 'Juvenil', FALSE, NOW(), NOW()),
+('Percy Jackson: El Ladrón del Rayo', 'Rick Riordan', 'Juvenil', TRUE, NOW(), NOW()),
+('Coraline', 'Neil Gaiman', 'Juvenil', TRUE, NOW(), NOW()),
+
+-- Poesía
+('Veinte Poemas de Amor', 'Pablo Neruda', 'Poesía', TRUE, NOW(), NOW()),
+('Canto General', 'Pablo Neruda', 'Poesía', TRUE, NOW(), NOW()),
+('Trilce', 'César Vallejo', 'Poesía', FALSE, NOW(), NOW()),
+('Residencia en la Tierra', 'Pablo Neruda', 'Poesía', TRUE, NOW(), NOW()),
+('Alturas de Macchu Picchu', 'Pablo Neruda', 'Poesía', TRUE, NOW(), NOW()),
+
+-- Economía y Negocios
+('El Capital en el Siglo XXI', 'Thomas Piketty', 'Economía', FALSE, NOW(), NOW()),
+('Padre Rico Padre Pobre', 'Robert Kiyosaki', 'Negocios', TRUE, NOW(), NOW()),
+('Pensar Rápido, Pensar Despacio', 'Daniel Kahneman', 'Economía', TRUE, NOW(), NOW()),
+('El Cisne Negro', 'Nassim Taleb', 'Economía', FALSE, NOW(), NOW()),
+('Freakonomics', 'Steven Levitt', 'Economía', TRUE, NOW(), NOW()),
+
+-- Psicología
+('El Hombre en Busca de Sentido', 'Viktor Frankl', 'Psicología', TRUE, NOW(), NOW()),
+('Inteligencia Emocional', 'Daniel Goleman', 'Psicología', FALSE, NOW(), NOW()),
+('El Arte de Amar', 'Erich Fromm', 'Psicología', TRUE, NOW(), NOW()),
+('Fluir', 'Mihaly Csikszentmihalyi', 'Psicología', TRUE, NOW(), NOW()),
+('Los 7 Hábitos', 'Stephen Covey', 'Autoayuda', FALSE, NOW(), NOW()),
+
+-- Novela Contemporánea
+('La Sombra del Viento', 'Carlos Ruiz Zafón', 'Novela', TRUE, NOW(), NOW()),
+('El Código Da Vinci', 'Dan Brown', 'Novela', FALSE, NOW(), NOW()),
+('Los Pilares de la Tierra', 'Ken Follett', 'Novela', TRUE, NOW(), NOW()),
+('El Nombre de la Rosa', 'Umberto Eco', 'Novela', TRUE, NOW(), NOW()),
+('La Catedral del Mar', 'Ildefonso Falcones', 'Novela', FALSE, NOW(), NOW()),
+('El Juego del Ángel', 'Carlos Ruiz Zafón', 'Novela', TRUE, NOW(), NOW()),
+('Tokio Blues', 'Haruki Murakami', 'Novela', TRUE, NOW(), NOW()),
+('1Q84', 'Haruki Murakami', 'Novela', FALSE, NOW(), NOW()),
+('Kafka en la Orilla', 'Haruki Murakami', 'Novela', TRUE, NOW(), NOW()),
+('El Perfume', 'Patrick Süskind', 'Novela', TRUE, NOW(), NOW()),
+
+-- Literatura Boliviana
+('Raza de Bronce', 'Alcides Arguedas', 'Literatura Boliviana', TRUE, NOW(), NOW()),
+('Jonás y la Ballena Rosada', 'Wolfango Montes', 'Literatura Boliviana', FALSE, NOW(), NOW()),
+('Los Fundadores del Alba', 'Renato Prada', 'Literatura Boliviana', TRUE, NOW(), NOW()),
+('Tirinea', 'Jesús Urzagasti', 'Literatura Boliviana', TRUE, NOW(), NOW()),
+('La Candidatura de Rojas', 'Armando Chirveches', 'Literatura Boliviana', FALSE, NOW(), NOW()),
+('En la Corte de Kublai Khan', 'Edmundo Paz Soldán', 'Literatura Boliviana', TRUE, NOW(), NOW()),
+('Matías, el Apóstol Suplente', 'Julio de la Vega', 'Literatura Boliviana', TRUE, NOW(), NOW()),
+('Los Andes no Creen en Dios', 'Adolfo Costa du Rels', 'Literatura Boliviana', FALSE, NOW(), NOW()),
+('La Chaskañawi', 'Carlos Medinaceli', 'Literatura Boliviana', TRUE, NOW(), NOW()),
+('Ukamau', 'Jesús Lara', 'Literatura Boliviana', TRUE, NOW(), NOW()),
+
+-- Ciencia Ficción
+('Fundación', 'Isaac Asimov', 'Ciencia Ficción', FALSE, NOW(), NOW()),
+('Dune', 'Frank Herbert', 'Ciencia Ficción', TRUE, NOW(), NOW()),
+('Neuromante', 'William Gibson', 'Ciencia Ficción', TRUE, NOW(), NOW()),
+('Fahrenheit 451', 'Ray Bradbury', 'Ciencia Ficción', FALSE, NOW(), NOW()),
+('Un Mundo Feliz', 'Aldous Huxley', 'Ciencia Ficción', TRUE, NOW(), NOW()),
+('La Guerra de los Mundos', 'H.G. Wells', 'Ciencia Ficción', TRUE, NOW(), NOW()),
+('Yo, Robot', 'Isaac Asimov', 'Ciencia Ficción', FALSE, NOW(), NOW()),
+('El Fin de la Eternidad', 'Isaac Asimov', 'Ciencia Ficción', TRUE, NOW(), NOW()),
+('Solaris', 'Stanisław Lem', 'Ciencia Ficción', TRUE, NOW(), NOW()),
+('El Juego de Ender', 'Orson Scott Card', 'Ciencia Ficción', FALSE, NOW(), NOW());
+
+
+-- ============================================
+-- PR�STAMOS (30) - Fechas recientes, FK correctos
+-- ============================================
+INSERT INTO prestamo (fecha_prestamo, fecha_devolucion_esperada, fecha_devolucion_real, estado, multa, libro_id, miembro_id, created_at, updated_at) VALUES
+-- Pr�stamos activos (20)
+(DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_ADD(NOW(), INTERVAL 11 DAY), NULL, TRUE, NULL, 1, 1, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 5 DAY), DATE_ADD(NOW(), INTERVAL 9 DAY), NULL, TRUE, NULL, 2, 2, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 2 DAY), DATE_ADD(NOW(), INTERVAL 12 DAY), NULL, TRUE, NULL, 3, 3, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 7 DAY), DATE_ADD(NOW(), INTERVAL 7 DAY), NULL, TRUE, NULL, 4, 4, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 4 DAY), DATE_ADD(NOW(), INTERVAL 10 DAY), NULL, TRUE, NULL, 5, 5, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 6 DAY), DATE_ADD(NOW(), INTERVAL 8 DAY), NULL, TRUE, NULL, 6, 6, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 13 DAY), NULL, TRUE, NULL, 7, 7, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 8 DAY), DATE_ADD(NOW(), INTERVAL 6 DAY), NULL, TRUE, NULL, 8, 8, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_ADD(NOW(), INTERVAL 11 DAY), NULL, TRUE, NULL, 9, 9, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 5 DAY), DATE_ADD(NOW(), INTERVAL 9 DAY), NULL, TRUE, NULL, 10, 10, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 2 DAY), DATE_ADD(NOW(), INTERVAL 12 DAY), NULL, TRUE, NULL, 11, 11, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 4 DAY), DATE_ADD(NOW(), INTERVAL 10 DAY), NULL, TRUE, NULL, 12, 12, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 6 DAY), DATE_ADD(NOW(), INTERVAL 8 DAY), NULL, TRUE, NULL, 13, 13, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(NOW(), INTERVAL 13 DAY), NULL, TRUE, NULL, 14, 14, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 7 DAY), DATE_ADD(NOW(), INTERVAL 7 DAY), NULL, TRUE, NULL, 15, 15, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_ADD(NOW(), INTERVAL 11 DAY), NULL, TRUE, NULL, 16, 16, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 5 DAY), DATE_ADD(NOW(), INTERVAL 9 DAY), NULL, TRUE, NULL, 17, 17, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 2 DAY), DATE_ADD(NOW(), INTERVAL 12 DAY), NULL, TRUE, NULL, 18, 18, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 4 DAY), DATE_ADD(NOW(), INTERVAL 10 DAY), NULL, TRUE, NULL, 19, 19, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 6 DAY), DATE_ADD(NOW(), INTERVAL 8 DAY), NULL, TRUE, NULL, 20, 20, NOW(), NOW()),
+-- Pr�stamos devueltos (10)
+(DATE_SUB(NOW(), INTERVAL 25 DAY), DATE_SUB(NOW(), INTERVAL 11 DAY), DATE_SUB(NOW(), INTERVAL 10 DAY), FALSE, 0, 21, 21, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 28 DAY), DATE_SUB(NOW(), INTERVAL 14 DAY), DATE_SUB(NOW(), INTERVAL 13 DAY), FALSE, 0, 22, 22, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 30 DAY), DATE_SUB(NOW(), INTERVAL 16 DAY), DATE_SUB(NOW(), INTERVAL 15 DAY), FALSE, 0, 23, 23, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 22 DAY), DATE_SUB(NOW(), INTERVAL 8 DAY), DATE_SUB(NOW(), INTERVAL 7 DAY), FALSE, 0, 24, 24, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 35 DAY), DATE_SUB(NOW(), INTERVAL 21 DAY), DATE_SUB(NOW(), INTERVAL 18 DAY), FALSE, 15.00, 25, 25, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 26 DAY), DATE_SUB(NOW(), INTERVAL 12 DAY), DATE_SUB(NOW(), INTERVAL 11 DAY), FALSE, 0, 26, 26, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 32 DAY), DATE_SUB(NOW(), INTERVAL 18 DAY), DATE_SUB(NOW(), INTERVAL 16 DAY), FALSE, 10.00, 27, 27, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 20 DAY), DATE_SUB(NOW(), INTERVAL 6 DAY), DATE_SUB(NOW(), INTERVAL 5 DAY), FALSE, 0, 28, 28, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 38 DAY), DATE_SUB(NOW(), INTERVAL 24 DAY), DATE_SUB(NOW(), INTERVAL 20 DAY), FALSE, 20.00, 29, 29, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 18 DAY), DATE_SUB(NOW(), INTERVAL 4 DAY), DATE_SUB(NOW(), INTERVAL 3 DAY), FALSE, 0, 30, 30, NOW(), NOW());
+
+-- ============================================
+-- ACCESOS A BIBLIOTECA (40) - �ltimas 2 semanas, COLUMNAS CORRECTAS
+-- ============================================
+INSERT INTO acceso_biblioteca (fecha_entrada, fecha_salida, metodo_acceso, codigo_qr, estado, miembro_id, created_at, updated_at) VALUES
+-- Hace 2 semanas (completados)
+(DATE_SUB(NOW(), INTERVAL 14 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 14 DAY), INTERVAL 2 HOUR), 'QR', 'QR001', FALSE, 1, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 14 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 14 DAY), INTERVAL 3 HOUR), 'QR', 'QR002', FALSE, 2, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 13 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 13 DAY), INTERVAL 2 HOUR), 'QR', 'QR003', FALSE, 3, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 13 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 13 DAY), INTERVAL 3 HOUR), 'QR', 'QR004', FALSE, 4, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 12 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 12 DAY), INTERVAL 2 HOUR), 'QR', 'QR005', FALSE, 5, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 12 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 12 DAY), INTERVAL 3 HOUR), 'QR', 'QR006', FALSE, 6, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 11 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 11 DAY), INTERVAL 2 HOUR), 'QR', 'QR007', FALSE, 7, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 11 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 11 DAY), INTERVAL 3 HOUR), 'QR', 'QR008', FALSE, 8, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 10 DAY), INTERVAL 2 HOUR), 'QR', 'QR009', FALSE, 9, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 10 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 10 DAY), INTERVAL 3 HOUR), 'QR', 'QR010', FALSE, 10, NOW(), NOW()),
+-- Hace 1 semana (completados)
+(DATE_SUB(NOW(), INTERVAL 7 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 7 DAY), INTERVAL 2 HOUR), 'QR', 'QR011', FALSE, 11, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 7 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 7 DAY), INTERVAL 3 HOUR), 'QR', 'QR012', FALSE, 12, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 6 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 6 DAY), INTERVAL 2 HOUR), 'QR', 'QR013', FALSE, 13, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 6 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 6 DAY), INTERVAL 3 HOUR), 'QR', 'QR014', FALSE, 14, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 5 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 5 DAY), INTERVAL 2 HOUR), 'QR', 'QR015', FALSE, 15, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 5 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 5 DAY), INTERVAL 3 HOUR), 'QR', 'QR016', FALSE, 16, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 4 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 4 DAY), INTERVAL 2 HOUR), 'QR', 'QR017', FALSE, 17, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 4 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 4 DAY), INTERVAL 3 HOUR), 'QR', 'QR018', FALSE, 18, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 3 DAY), INTERVAL 2 HOUR), 'QR', 'QR019', FALSE, 19, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 3 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 3 DAY), INTERVAL 3 HOUR), 'QR', 'QR020', FALSE, 20, NOW(), NOW()),
+-- �ltimos d�as (completados)
+(DATE_SUB(NOW(), INTERVAL 2 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 2 DAY), INTERVAL 2 HOUR), 'QR', 'QR021', FALSE, 21, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 2 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 2 DAY), INTERVAL 3 HOUR), 'QR', 'QR022', FALSE, 22, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 1 DAY), INTERVAL 2 HOUR), 'QR', 'QR023', FALSE, 23, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_ADD(DATE_SUB(NOW(), INTERVAL 1 DAY), INTERVAL 3 HOUR), 'QR', 'QR024', FALSE, 24, NOW(), NOW()),
+-- Hoy (algunos completados, algunos activos)
+(DATE_SUB(NOW(), INTERVAL 8 HOUR), DATE_ADD(DATE_SUB(NOW(), INTERVAL 8 HOUR), INTERVAL 2 HOUR), 'QR', 'QR025', FALSE, 25, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 7 HOUR), DATE_ADD(DATE_SUB(NOW(), INTERVAL 7 HOUR), INTERVAL 3 HOUR), 'QR', 'QR026', FALSE, 26, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 6 HOUR), DATE_ADD(DATE_SUB(NOW(), INTERVAL 6 HOUR), INTERVAL 2 HOUR), 'QR', 'QR027', FALSE, 27, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 5 HOUR), DATE_ADD(DATE_SUB(NOW(), INTERVAL 5 HOUR), INTERVAL 3 HOUR), 'QR', 'QR028', FALSE, 28, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 4 HOUR), DATE_ADD(DATE_SUB(NOW(), INTERVAL 4 HOUR), INTERVAL 2 HOUR), 'QR', 'QR029', FALSE, 29, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 3 HOUR), DATE_ADD(DATE_SUB(NOW(), INTERVAL 3 HOUR), INTERVAL 2 HOUR), 'QR', 'QR030', FALSE, 30, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 2 HOUR), DATE_ADD(DATE_SUB(NOW(), INTERVAL 2 HOUR), INTERVAL 1 HOUR), 'QR', 'QR031', FALSE, 31, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 1 HOUR), NULL, 'QR', 'QR032', TRUE, 32, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 50 MINUTE), NULL, 'QR', 'QR033', TRUE, 33, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 40 MINUTE), NULL, 'QR', 'QR034', TRUE, 34, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 30 MINUTE), NULL, 'QR', 'QR035', TRUE, 35, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 20 MINUTE), NULL, 'QR', 'QR036', TRUE, 36, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 15 MINUTE), NULL, 'QR', 'QR037', TRUE, 37, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 10 MINUTE), NULL, 'QR', 'QR038', TRUE, 38, NOW(), NOW()),
+(DATE_SUB(NOW(), INTERVAL 5 MINUTE), NULL, 'QR', 'QR039', TRUE, 39, NOW(), NOW()),
+(NOW(), NULL, 'QR', 'QR040', TRUE, 40, NOW(), NOW());

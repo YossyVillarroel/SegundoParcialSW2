@@ -1,0 +1,201 @@
+id_alerta,fecha_hora,tipo_alerta,nivel_prioridad,descripcion,generado_por,usuario_afectado,estado,resuelto_por,fecha_resolucion
+1,2024-11-01 14:00:25,Reconocimiento Fallido,Media,Reconocimiento facial falló después de 3 intentos,Sistema IA,5,Resuelto,Guardia,2024-11-01 14:05:00
+2,2024-11-02 17:45:30,Tiempo Excedido,Baja,Usuario permaneció más de 8 horas en biblioteca,Agente Inteligente,7,Cerrado,Automatico,2024-11-02 18:00:00
+3,2024-11-03 08:00:15,Reconocimiento Fallido,Media,Baja confianza en reconocimiento facial (72.4%),Sistema IA,10,Resuelto,Guardia,2024-11-03 08:10:00
+4,2024-11-04 23:30:00,Acceso Fuera Horario,Alta,Intento de acceso fuera del horario permitido,Sistema,25,En Proceso,Seguridad,
+5,2024-11-04 09:01:10,Reconocimiento Fallido,Media,Múltiples fallos de reconocimiento facial,Sistema IA,14,Resuelto,Guardia,2024-11-04 09:15:00
+6,2024-11-05 14:30:55,Reconocimiento Fallido,Media,Confianza baja en reconocimiento (70.1%),Sistema IA,21,Resuelto,Guardia,2024-11-05 14:35:00
+7,2024-11-06 19:15:00,Comportamiento Anómalo,Alta,Patrón de acceso inusual detectado,ML Anomalías,23,En Proceso,Seguridad,
+8,2024-11-07 11:15:42,Reconocimiento Fallido,Media,Fallo en reconocimiento facial,Sistema IA,27,Resuelto,Guardia,2024-11-07 11:20:00
+9,2024-11-08 02:30:00,Intrusión,Crítica,Movimiento detectado en horario no autorizado,Cámaras ML,NULL,Abierto,Seguridad,
+10,2024-11-09 08:15:20,Reconocimiento Fallido,Media,Baja confianza en reconocimiento (69.5%),Sistema IA,8,Resuelto,Guardia,2024-11-09 08:25:00
+11,2024-11-09 16:45:00,Capacidad Máxima,Media,Biblioteca alcanzó capacidad máxima,Contador Personas,NULL,Cerrado,Automatico,2024-11-09 17:00:00
+12,2024-11-10 18:30:00,Objeto Olvidado,Baja,Objeto detectado sin movimiento por más de 2 horas,Vision ML,NULL,En Proceso,Limpieza,
+13,2024-11-10 20:00:00,Sistema,Alta,Fallo en comunicación con servidor de reconocimiento,Monitor Sistema,NULL,Abierto,IT,
+14,2024-11-11 07:45:00,Mantenimiento,Baja,Mantenimiento programado de cámaras iniciado,Agente Inteligente,NULL,En Proceso,Mantenimiento,
+15,2024-11-11 10:30:00,Comportamiento Anómalo,Media,Usuario con múltiples accesos en corto tiempo,ML Anomalías,15,En Proceso,Seguridad,
+16,2024-10-28 09:15:30,Reconocimiento Fallido,Media,Múltiples fallos consecutivos de reconocimiento,Sistema IA,152,Resuelto,Guardia,2024-10-28 09:25:00
+17,2024-10-28 14:22:15,Capacidad Máxima,Alta,Biblioteca cerca del límite de capacidad (95%),Contador Personas,NULL,Cerrado,Automatico,2024-10-28 15:00:00
+18,2024-10-28 16:45:00,Objeto Olvidado,Baja,Mochila sin supervisión detectada en zona de lectura,Vision ML,NULL,Resuelto,Seguridad,2024-10-28 17:00:00
+19,2024-10-29 08:30:45,Reconocimiento Fallido,Media,Confianza baja en reconocimiento facial (68.2%),Sistema IA,158,Resuelto,Guardia,2024-10-29 08:40:00
+20,2024-10-29 11:15:20,Comportamiento Anómalo,Media,Patrón de movimiento inusual detectado,ML Anomalías,159,En Proceso,Seguridad,
+21,2024-10-29 15:30:00,Acceso Denegado,Media,Tarjeta de acceso suspendida utilizada,Sistema,NULL,Resuelto,Guardia,2024-10-29 15:35:00
+22,2024-10-29 18:45:30,Tiempo Excedido,Baja,Usuario excedió tiempo máximo permitido,Agente Inteligente,161,Cerrado,Automatico,2024-10-29 19:00:00
+23,2024-10-30 07:20:15,Sistema,Media,Fallo temporal en cámara sector 3,Monitor Sistema,NULL,Resuelto,Mantenimiento,2024-10-30 08:00:00
+24,2024-10-30 10:45:00,Reconocimiento Fallido,Media,Error en procesamiento de imagen facial,Sistema IA,163,Resuelto,Guardia,2024-10-30 10:50:00
+25,2024-10-30 13:30:25,Capacidad Máxima,Media,Afluencia alta detectada - activar protocolo,Contador Personas,NULL,Cerrado,Automatico,2024-10-30 14:15:00
+26,2024-10-30 17:15:40,Objeto Olvidado,Baja,Laptop sin supervisión por más de 1 hora,Vision ML,NULL,Resuelto,Seguridad,2024-10-30 17:30:00
+27,2024-10-31 08:00:10,Reconocimiento Fallido,Alta,Sistema facial fuera de línea temporalmente,Sistema IA,NULL,Resuelto,IT,2024-10-31 08:30:00
+28,2024-10-31 11:30:00,Comportamiento Anómalo,Media,Usuario accediendo a múltiples zonas rápidamente,ML Anomalías,169,En Proceso,Seguridad,
+29,2024-10-31 14:45:30,Acceso Fuera Horario,Alta,Intento de acceso durante mantenimiento,Sistema,NULL,Resuelto,Guardia,2024-10-31 15:00:00
+30,2024-10-31 19:20:00,Tiempo Excedido,Media,Múltiples usuarios excediendo horario,Agente Inteligente,NULL,Cerrado,Automatico,2024-10-31 20:00:00
+31,2024-11-01 06:45:15,Sistema,Baja,Inicio de sistemas automático completado,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-01 07:00:00
+32,2024-11-01 09:30:20,Reconocimiento Fallido,Media,Iluminación insuficiente afecta reconocimiento,Sistema IA,44,Resuelto,Mantenimiento,2024-11-01 10:00:00
+33,2024-11-01 12:15:45,Capacidad Máxima,Alta,Biblioteca alcanzó 98% de capacidad máxima,Contador Personas,NULL,Cerrado,Automatico,2024-11-01 13:00:00
+34,2024-11-01 15:30:00,Objeto Olvidado,Media,Bolso abandonado en sala de estudio,Vision ML,NULL,Resuelto,Seguridad,2024-11-01 16:00:00
+35,2024-11-01 18:45:30,Comportamiento Anómalo,Media,Actividad inusual en zona restringida,ML Anomalías,NULL,En Proceso,Seguridad,
+36,2024-11-01 21:00:00,Acceso Fuera Horario,Alta,Movimiento detectado después del cierre,Sistema,NULL,Resuelto,Seguridad,2024-11-01 21:15:00
+37,2024-11-02 07:15:20,Reconocimiento Fallido,Media,Cámara desalineada sector entrada,Sistema IA,NULL,Resuelto,Mantenimiento,2024-11-02 08:00:00
+38,2024-11-02 10:45:00,Sistema,Media,Actualización de base de datos completada,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-02 11:00:00
+39,2024-11-02 13:30:15,Capacidad Máxima,Media,Afluencia moderada - monitoreo activo,Contador Personas,NULL,Cerrado,Automatico,2024-11-02 14:00:00
+40,2024-11-02 16:20:40,Reconocimiento Fallido,Media,Reflejo en lentes afecta reconocimiento,Sistema IA,65,Resuelto,Guardia,2024-11-02 16:30:00
+41,2024-11-02 19:15:00,Tiempo Excedido,Baja,Usuario en biblioteca por más de 6 horas,Agente Inteligente,63,Cerrado,Automatico,2024-11-02 19:30:00
+42,2024-11-03 08:20:30,Objeto Olvidado,Baja,Termo abandonado en mesa de lectura,Vision ML,NULL,Resuelto,Limpieza,2024-11-03 09:00:00
+43,2024-11-03 11:45:15,Reconocimiento Fallido,Media,Usuario con mascarilla - reconocimiento parcial,Sistema IA,69,Resuelto,Guardia,2024-11-03 12:00:00
+44,2024-11-03 14:30:00,Comportamiento Anómalo,Alta,Patrón de acceso sospechoso detectado,ML Anomalías,73,En Proceso,Seguridad,
+45,2024-11-03 17:45:25,Capacidad Máxima,Media,Biblioteca al 85% de capacidad,Contador Personas,NULL,Cerrado,Automatico,2024-11-03 18:00:00
+46,2024-11-03 20:30:00,Acceso Fuera Horario,Media,Usuario intentando permanecer después del cierre,Sistema,NULL,Resuelto,Guardia,2024-11-03 20:45:00
+47,2024-11-04 07:30:45,Sistema,Baja,Backup nocturno completado exitosamente,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-04 08:00:00
+48,2024-11-04 10:15:20,Reconocimiento Fallido,Media,Calidad de imagen baja por condensación,Sistema IA,78,Resuelto,Mantenimiento,2024-11-04 11:00:00
+49,2024-11-04 13:00:00,Capacidad Máxima,Alta,Biblioteca supera límite recomendado,Contador Personas,NULL,Cerrado,Automatico,2024-11-04 13:30:00
+50,2024-11-04 16:30:15,Objeto Olvidado,Media,Paraguas olvidado en entrada principal,Vision ML,NULL,Resuelto,Seguridad,2024-11-04 17:00:00
+51,2024-11-04 19:45:00,Comportamiento Anómalo,Media,Usuario merodeando sin actividad clara,ML Anomalías,85,En Proceso,Seguridad,
+52,2024-11-05 08:15:30,Reconocimiento Fallido,Alta,Múltiples cámaras reportan errores,Sistema IA,NULL,Resuelto,IT,2024-11-05 09:00:00
+53,2024-11-05 11:30:00,Tiempo Excedido,Media,Grupo de estudiantes excede tiempo grupal,Agente Inteligente,NULL,Cerrado,Automatico,2024-11-05 12:00:00
+54,2024-11-05 14:45:15,Sistema,Media,Mantenimiento preventivo sensor de movimiento,Monitor Sistema,NULL,Resuelto,Mantenimiento,2024-11-05 15:30:00
+55,2024-11-05 17:20:00,Capacidad Máxima,Media,Pico de afluencia vespertina detectado,Contador Personas,NULL,Cerrado,Automatico,2024-11-05 18:00:00
+56,2024-11-05 20:15:45,Reconocimiento Fallido,Media,Imagen borrosa por movimiento rápido,Sistema IA,96,Resuelto,Guardia,2024-11-05 20:25:00
+57,2024-11-06 07:45:20,Objeto Olvidado,Baja,Libro dejado en mesa sin dueño aparente,Vision ML,NULL,Resuelto,Personal,2024-11-06 08:30:00
+58,2024-11-06 10:30:00,Comportamiento Anómalo,Alta,Actividad sospechosa en zona de computadoras,ML Anomalías,101,En Proceso,Seguridad,
+59,2024-11-06 13:15:30,Reconocimiento Fallido,Media,Sombra interfiere con detección facial,Sistema IA,104,Resuelto,Mantenimiento,2024-11-06 14:00:00
+60,2024-11-06 16:00:00,Capacidad Máxima,Alta,Biblioteca al máximo de su capacidad,Contador Personas,NULL,Cerrado,Automatico,2024-11-06 16:30:00
+61,2024-11-06 19:30:15,Tiempo Excedido,Baja,Usuario trabajando tiempo extendido,Agente Inteligente,108,Cerrado,Automatico,2024-11-06 20:00:00
+62,2024-11-07 08:00:45,Sistema,Media,Actualización de firmware cámaras,Monitor Sistema,NULL,Resuelto,IT,2024-11-07 09:00:00
+63,2024-11-07 11:20:00,Reconocimiento Fallido,Media,Contraste insuficiente en imagen,Sistema IA,112,Resuelto,Mantenimiento,2024-11-07 12:00:00
+64,2024-11-07 14:45:30,Objeto Olvidado,Media,Chaqueta colgada sin supervisión,Vision ML,NULL,Resuelto,Personal,2024-11-07 15:00:00
+65,2024-11-07 17:15:00,Comportamiento Anómalo,Media,Patrón de acceso repetitivo inusual,ML Anomalías,117,En Proceso,Seguridad,
+66,2024-11-07 20:30:15,Capacidad Máxima,Media,Afluencia nocturna por encima del promedio,Contador Personas,NULL,Cerrado,Automatico,2024-11-07 21:00:00
+67,2024-11-08 07:30:20,Reconocimiento Fallido,Alta,Sistema principal de reconocimiento lento,Sistema IA,NULL,Resuelto,IT,2024-11-08 08:15:00
+68,2024-11-08 10:45:00,Tiempo Excedido,Media,Usuario durmiendo en área de lectura,Agente Inteligente,123,Resuelto,Guardia,2024-11-08 11:00:00
+69,2024-11-08 13:30:15,Sistema,Baja,Limpieza de base de datos completada,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-08 14:00:00
+70,2024-11-08 16:20:00,Objeto Olvidado,Baja,Botella de agua abandonada,Vision ML,NULL,Resuelto,Limpieza,2024-11-08 17:00:00
+71,2024-11-08 19:15:45,Reconocimiento Fallido,Media,Calidad de imagen reducida por iluminación,Sistema IA,129,Resuelto,Mantenimiento,2024-11-08 20:00:00
+72,2024-11-09 08:15:30,Comportamiento Anómalo,Alta,Movimiento errático en múltiples zonas,ML Anomalías,133,En Proceso,Seguridad,
+73,2024-11-09 11:00:00,Capacidad Máxima,Alta,Biblioteca excede capacidad recomendada,Contador Personas,NULL,Cerrado,Automatico,2024-11-09 11:30:00
+74,2024-11-09 14:30:15,Reconocimiento Fallido,Media,Barba densa interfiere con reconocimiento,Sistema IA,137,Resuelto,Guardia,2024-11-09 14:45:00
+75,2024-11-09 17:45:00,Tiempo Excedido,Media,Estudiante excede tiempo de reserva sala,Agente Inteligente,139,Cerrado,Automatico,2024-11-09 18:00:00
+76,2024-11-09 20:30:20,Objeto Olvidado,Media,Maletin dejado sin supervisión,Vision ML,NULL,En Proceso,Seguridad,
+77,2024-11-10 07:45:15,Sistema,Media,Reinicio programado del sistema completado,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-10 08:00:00
+78,2024-11-10 10:30:00,Reconocimiento Fallido,Alta,Múltiples errores simultáneos en reconocimiento,Sistema IA,NULL,Resuelto,IT,2024-11-10 11:15:00
+79,2024-11-10 13:15:30,Comportamiento Anómalo,Media,Usuario fotografiando sin autorización,ML Anomalías,145,En Proceso,Seguridad,
+80,2024-11-10 16:00:45,Capacidad Máxima,Media,Afluencia alta en horario pico,Contador Personas,NULL,Cerrado,Automatico,2024-11-10 16:30:00
+81,2024-11-10 19:30:00,Tiempo Excedido,Baja,Grupo de estudio excede tiempo asignado,Agente Inteligente,NULL,Cerrado,Automatico,2024-11-10 20:00:00
+82,2024-11-01 22:15:00,Acceso Fuera Horario,Crítica,Actividad detectada en horario de cierre,Sistema,NULL,Resuelto,Seguridad,2024-11-01 22:30:00
+83,2024-11-02 05:30:00,Sistema,Media,Fallo en sensor de temperatura sala servidores,Monitor Sistema,NULL,Resuelto,Mantenimiento,2024-11-02 06:00:00
+84,2024-11-03 22:45:00,Comportamiento Anómalo,Alta,Patrón de acceso inusual detectado por IA,ML Anomalías,NULL,En Proceso,Seguridad,
+85,2024-11-04 03:15:00,Intrusión,Crítica,Actividad no autorizada en zona restringida,Cámaras ML,NULL,Resuelto,Seguridad,2024-11-04 03:30:00
+86,2024-11-05 23:00:00,Sistema,Baja,Backup automático nocturno iniciado,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-05 23:30:00
+87,2024-11-06 04:45:00,Reconocimiento Fallido,Media,Error en sistema backup de reconocimiento,Sistema IA,NULL,Resuelto,IT,2024-11-06 07:00:00
+88,2024-11-07 22:30:00,Objeto Olvidado,Media,Dispositivo electrónico sin supervisión,Vision ML,NULL,En Proceso,Seguridad,
+89,2024-11-08 01:15:00,Acceso Fuera Horario,Alta,Intento de acceso con credenciales vencidas,Sistema,NULL,Resuelto,Automatico,2024-11-08 01:20:00
+90,2024-11-09 23:45:00,Comportamiento Anómalo,Media,Actividad atípica en sensores de movimiento,ML Anomalías,NULL,En Proceso,Seguridad,
+91,2024-11-10 05:00:00,Sistema,Alta,Fallo en comunicación con servidor central,Monitor Sistema,NULL,Resuelto,IT,2024-11-10 06:00:00
+92,2024-10-25 09:30:00,Reconocimiento Fallido,Media,Luz solar directa interfiere con cámaras,Sistema IA,NULL,Resuelto,Mantenimiento,2024-10-25 10:00:00
+93,2024-10-25 14:15:00,Capacidad Máxima,Alta,Evento especial causa afluencia masiva,Contador Personas,NULL,Cerrado,Personal,2024-10-25 15:00:00
+94,2024-10-26 11:45:00,Objeto Olvidado,Baja,Calculadora dejada en mesa de matemáticas,Vision ML,NULL,Resuelto,Personal,2024-10-26 12:00:00
+95,2024-10-26 16:30:00,Comportamiento Anómalo,Media,Usuario accediendo a múltiples terminales,ML Anomalías,NULL,En Proceso,Seguridad,
+96,2024-10-27 08:00:00,Sistema,Media,Mantenimiento preventivo sistema eléctrico,Monitor Sistema,NULL,Resuelto,Mantenimiento,2024-10-27 09:00:00
+97,2024-10-27 13:20:00,Reconocimiento Fallido,Alta,Calibración necesaria en cámara principal,Sistema IA,NULL,Resuelto,IT,2024-10-27 14:00:00
+98,2024-10-27 18:45:00,Tiempo Excedido,Media,Investigador excede tiempo en archivo especial,Agente Inteligente,NULL,Resuelto,Personal,2024-10-27 19:00:00
+99,2024-10-28 12:00:00,Capacidad Máxima,Media,Biblioteca al 90% de capacidad por exámenes,Contador Personas,NULL,Cerrado,Automatico,2024-10-28 13:00:00
+100,2024-10-29 17:30:00,Objeto Olvidado,Media,Audífonos dejados en zona multimedia,Vision ML,NULL,Resuelto,Personal,2024-10-29 18:00:00
+101,2024-11-04 12:30:25,Reconocimiento Fallido,Media,Usuario con gorra interfiere reconocimiento,Sistema IA,82,Resuelto,Guardia,2024-11-04 12:40:00
+102,2024-11-04 15:45:30,Capacidad Máxima,Alta,Afluencia excesiva por evento académico,Contador Personas,NULL,Cerrado,Personal,2024-11-04 16:15:00
+103,2024-11-04 18:20:15,Objeto Olvidado,Baja,Estuche de lentes en mostrador,Vision ML,NULL,Resuelto,Personal,2024-11-04 19:00:00
+104,2024-11-05 09:15:40,Comportamiento Anómalo,Media,Patrón de navegación web sospechoso,ML Anomalías,89,En Proceso,Seguridad,
+105,2024-11-05 12:45:00,Sistema,Media,Actualización de seguridad aplicada,Monitor Sistema,NULL,Cerrado,IT,2024-11-05 13:00:00
+106,2024-11-05 16:30:20,Reconocimiento Fallido,Media,Reflejo de ventana causa error,Sistema IA,95,Resuelto,Mantenimiento,2024-11-05 17:00:00
+107,2024-11-05 19:45:15,Tiempo Excedido,Baja,Usuario en zona silenciosa por tiempo extendido,Agente Inteligente,97,Cerrado,Automatico,2024-11-05 20:00:00
+108,2024-11-06 08:30:30,Objeto Olvidado,Media,Cartera abandonada en baño,Vision ML,NULL,En Proceso,Seguridad,
+109,2024-11-06 11:15:00,Capacidad Máxima,Media,Afluencia matutina por encima del promedio,Contador Personas,NULL,Cerrado,Automatico,2024-11-06 12:00:00
+110,2024-11-06 14:20:45,Reconocimiento Fallido,Alta,Sistema lento por sobrecarga,Sistema IA,NULL,Resuelto,IT,2024-11-06 15:00:00
+111,2024-11-06 17:30:00,Comportamiento Anómalo,Media,Usuario tomando fotos sin permiso,ML Anomalías,107,En Proceso,Seguridad,
+112,2024-11-07 10:45:30,Tiempo Excedido,Media,Sala de reuniones ocupada más tiempo asignado,Agente Inteligente,NULL,Resuelto,Personal,2024-11-07 11:00:00
+113,2024-11-07 13:30:15,Sistema,Baja,Limpieza automática de logs completada,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-07 14:00:00
+114,2024-11-07 16:15:00,Objeto Olvidado,Baja,Llavero dejado en zona de consulta,Vision ML,NULL,Resuelto,Personal,2024-11-07 17:00:00
+115,2024-11-07 19:20:45,Reconocimiento Fallido,Media,Cambio de peinado afecta reconocimiento,Sistema IA,118,Resuelto,Guardia,2024-11-07 19:30:00
+116,2024-11-08 08:45:20,Capacidad Máxima,Alta,Biblioteca cerca del límite por hora pico,Contador Personas,NULL,Cerrado,Automatico,2024-11-08 09:30:00
+117,2024-11-08 12:00:00,Comportamiento Anómalo,Media,Actividad repetitiva sin propósito claro,ML Anomalías,122,En Proceso,Seguridad,
+118,2024-11-08 15:30:15,Reconocimiento Fallido,Media,Lentes de sol interfieren con detección,Sistema IA,126,Resuelto,Guardia,2024-11-08 15:45:00
+119,2024-11-08 18:15:30,Tiempo Excedido,Baja,Estudiante excede tiempo en computadora,Agente Inteligente,128,Cerrado,Automatico,2024-11-08 18:30:00
+120,2024-11-09 09:30:45,Sistema,Media,Defragmentación de base de datos iniciada,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-09 10:30:00
+121,2024-11-09 12:45:00,Objeto Olvidado,Media,Tablet dejada en sala de lectura,Vision ML,NULL,En Proceso,Seguridad,
+122,2024-11-09 16:00:30,Reconocimiento Fallido,Alta,Múltiples cámaras reportan baja calidad,Sistema IA,NULL,Resuelto,Mantenimiento,2024-11-09 17:00:00
+123,2024-11-09 19:15:15,Capacidad Máxima,Media,Afluencia vespertina estudiantil alta,Contador Personas,NULL,Cerrado,Automatico,2024-11-09 20:00:00
+124,2024-11-10 08:00:00,Comportamiento Anómalo,Media,Patrón de acceso inusual fin de semana,ML Anomalías,142,En Proceso,Seguridad,
+125,2024-11-10 11:30:45,Tiempo Excedido,Media,Grupo excede tiempo en sala audiovisual,Agente Inteligente,NULL,Resuelto,Personal,2024-11-10 12:00:00
+126,2024-11-10 14:45:30,Sistema,Alta,Error en sincronización de datos,Monitor Sistema,NULL,Resuelto,IT,2024-11-10 15:30:00
+127,2024-11-10 17:20:00,Reconocimiento Fallido,Media,Sombra proyectada interfiere detección,Sistema IA,148,Resuelto,Mantenimiento,2024-11-10 18:00:00
+128,2024-11-10 20:45:15,Objeto Olvidado,Baja,Bufanda olvidada en perchero,Vision ML,NULL,Resuelto,Limpieza,2024-11-10 21:00:00
+129,2024-10-30 21:30:00,Acceso Fuera Horario,Alta,Movimiento en biblioteca después cierre,Sistema,NULL,Resuelto,Seguridad,2024-10-30 21:45:00
+130,2024-10-31 02:15:00,Sistema,Crítica,Corte de energía afecta sistemas principales,Monitor Sistema,NULL,Resuelto,Mantenimiento,2024-10-31 03:00:00
+131,2024-11-01 04:30:00,Intrusión,Crítica,Sensor de movimiento activado zona restringida,Cámaras ML,NULL,Resuelto,Seguridad,2024-11-01 04:45:00
+132,2024-11-02 23:15:00,Comportamiento Anómalo,Alta,Actividad sospechosa detectada por IA,ML Anomalías,NULL,En Proceso,Seguridad,
+133,2024-11-03 01:45:00,Sistema,Media,Backup de emergencia activado,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-03 02:00:00
+134,2024-11-04 22:00:00,Objeto Olvidado,Media,Equipo electrónico sin dueño identificable,Vision ML,NULL,En Proceso,Seguridad,
+135,2024-11-05 03:30:00,Acceso Fuera Horario,Crítica,Intento de acceso con tarjeta clonada,Sistema,NULL,Resuelto,Seguridad,2024-11-05 03:45:00
+136,2024-11-06 22:45:00,Reconocimiento Fallido,Alta,Sistema principal fuera de línea,Sistema IA,NULL,Resuelto,IT,2024-11-06 23:30:00
+137,2024-11-07 01:00:00,Sistema,Media,Mantenimiento automático nocturno,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-07 02:00:00
+138,2024-11-08 23:30:00,Comportamiento Anómalo,Media,Patrón de sensores inusual,ML Anomalías,NULL,En Proceso,Seguridad,
+139,2024-11-09 04:15:00,Tiempo Excedido,Alta,Sistema detecta ocupación prolongada,Agente Inteligente,NULL,Resuelto,Seguridad,2024-11-09 04:30:00
+140,2024-11-10 22:15:00,Intrusión,Crítica,Múltiples sensores activados simultáneamente,Cámaras ML,NULL,En Proceso,Seguridad,
+141,2024-10-29 20:45:00,Capacidad Máxima,Media,Evento nocturno causa afluencia inusual,Contador Personas,NULL,Cerrado,Personal,2024-10-29 21:30:00
+142,2024-10-30 07:20:00,Sistema,Baja,Reinicio automático sistemas completado,Monitor Sistema,NULL,Cerrado,Automatico,2024-10-30 07:30:00
+143,2024-10-31 15:30:00,Reconocimiento Fallido,Media,Disfraz de Halloween interfiere sistema,Sistema IA,NULL,Resuelto,Guardia,2024-10-31 16:00:00
+144,2024-11-01 11:45:00,Objeto Olvidado,Baja,Sombrilla dejada en entrada,Vision ML,NULL,Resuelto,Personal,2024-11-01 12:00:00
+145,2024-11-02 14:20:00,Comportamiento Anómalo,Media,Usuario merodeando sin actividad,ML Anomalías,NULL,En Proceso,Seguridad,
+146,2024-11-03 08:15:00,Tiempo Excedido,Baja,Investigador trabaja horario extendido,Agente Inteligente,NULL,Autorizado,Personal,2024-11-03 08:30:00
+147,2024-11-04 17:40:00,Sistema,Media,Actualización de drivers cámaras,Monitor Sistema,NULL,Resuelto,IT,2024-11-04 18:00:00
+148,2024-11-05 10:25:00,Reconocimiento Fallido,Media,Condensación en lente afecta calidad,Sistema IA,NULL,Resuelto,Mantenimiento,2024-11-05 11:00:00
+149,2024-11-06 13:50:00,Capacidad Máxima,Alta,Conferencia académica genera afluencia,Contador Personas,NULL,Cerrado,Personal,2024-11-06 15:00:00
+150,2024-11-07 21:10:00,Objeto Olvidado,Media,Móvil dejado en zona de silencio,Vision ML,NULL,En Proceso,Personal,
+151,2024-11-08 06:45:00,Comportamiento Anómalo,Media,Acceso muy temprano fuera de patrón,ML Anomalías,NULL,Resuelto,Guardia,2024-11-08 07:00:00
+152,2024-11-09 18:30:00,Sistema,Alta,Sobrecarga en servidor de reconocimiento,Monitor Sistema,NULL,Resuelto,IT,2024-11-09 19:15:00
+153,2024-11-10 12:15:00,Reconocimiento Fallido,Media,Usuario con barba nueva no reconocido,Sistema IA,NULL,Resuelto,Guardia,2024-11-10 12:30:00
+154,2024-11-10 16:45:00,Tiempo Excedido,Media,Sala de estudio grupal excede reserva,Agente Inteligente,NULL,Resuelto,Personal,2024-11-10 17:00:00
+155,2024-10-28 19:30:00,Capacidad Máxima,Media,Horario vespertino con alta demanda,Contador Personas,NULL,Cerrado,Automatico,2024-10-28 20:00:00
+156,2024-10-29 09:15:00,Objeto Olvidado,Baja,Marcador dejado en pizarra colaborativa,Vision ML,NULL,Resuelto,Personal,2024-10-29 10:00:00
+157,2024-10-30 14:40:00,Reconocimiento Fallido,Alta,Sistema requiere recalibración urgente,Sistema IA,NULL,Resuelto,IT,2024-10-30 15:30:00
+158,2024-10-31 11:20:00,Comportamiento Anómalo,Media,Patrón de navegación web inusual,ML Anomalías,NULL,En Proceso,Seguridad,
+159,2024-11-01 16:25:00,Sistema,Baja,Optimización de base de datos completada,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-01 17:00:00
+160,2024-11-02 08:50:00,Tiempo Excedido,Media,Usuario durmiendo en zona de descanso,Agente Inteligente,NULL,Resuelto,Guardia,2024-11-02 09:00:00
+161,2024-11-03 12:35:00,Reconocimiento Fallido,Media,Luz fluorescente parpadeante interfiere,Sistema IA,NULL,Resuelto,Mantenimiento,2024-11-03 13:00:00
+162,2024-11-04 20:15:00,Objeto Olvidado,Media,Cargador de laptop en mesa técnica,Vision ML,NULL,Resuelto,Personal,2024-11-04 21:00:00
+163,2024-11-05 07:10:00,Capacidad Máxima,Media,Afluencia matutina estudiantes universitarios,Contador Personas,NULL,Cerrado,Automatico,2024-11-05 08:00:00
+164,2024-11-06 15:45:00,Comportamiento Anómalo,Alta,Usuario accediendo a recursos restringidos,ML Anomalías,NULL,En Proceso,Seguridad,
+165,2024-11-07 09:30:00,Sistema,Media,Actualización de políticas de seguridad,Monitor Sistema,NULL,Cerrado,IT,2024-11-07 10:00:00
+166,2024-11-08 13:20:00,Reconocimiento Fallido,Media,Cambio drástico de apariencia usuario,Sistema IA,NULL,Resuelto,Guardia,2024-11-08 13:45:00
+167,2024-11-09 17:50:00,Tiempo Excedido,Baja,Adulto mayor excede tiempo permitido,Agente Inteligente,NULL,Autorizado,Personal,2024-11-09 18:00:00
+168,2024-11-10 10:40:00,Objeto Olvidado,Baja,Gafas de lectura en mostrador información,Vision ML,NULL,Resuelto,Personal,2024-11-10 11:00:00
+169,2024-10-25 16:20:00,Capacidad Máxima,Alta,Evento cultural genera máxima afluencia,Contador Personas,NULL,Cerrado,Personal,2024-10-25 18:00:00
+170,2024-10-26 08:45:00,Sistema,Media,Migración de datos nocturna completada,Monitor Sistema,NULL,Cerrado,Automatico,2024-10-26 09:00:00
+171,2024-10-27 12:10:00,Reconocimiento Fallido,Media,Problema con algoritmo de detección,Sistema IA,NULL,Resuelto,IT,2024-10-27 13:00:00
+172,2024-10-28 15:35:00,Comportamiento Anómalo,Media,Uso intensivo de múltiples terminales,ML Anomalías,NULL,En Proceso,Seguridad,
+173,2024-10-29 18:25:00,Objeto Olvidado,Media,Maletín ejecutivo en sala de conferencias,Vision ML,NULL,En Proceso,Seguridad,
+174,2024-10-30 11:15:00,Tiempo Excedido,Media,Investigador en archivos históricos,Agente Inteligente,NULL,Autorizado,Personal,2024-10-30 11:30:00
+175,2024-10-31 14:50:00,Sistema,Alta,Fallo en comunicación red principal,Monitor Sistema,NULL,Resuelto,IT,2024-10-31 15:45:00
+176,2024-11-01 09:05:00,Reconocimiento Fallido,Media,Mascarilla sanitaria reduce precisión,Sistema IA,NULL,Resuelto,Guardia,2024-11-01 09:20:00
+177,2024-11-02 13:40:00,Capacidad Máxima,Media,Jornada de puertas abiertas aumenta flujo,Contador Personas,NULL,Cerrado,Personal,2024-11-02 14:30:00
+178,2024-11-03 17:15:00,Objeto Olvidado,Baja,Revista especializada dejada en mesa,Vision ML,NULL,Resuelto,Personal,2024-11-03 18:00:00
+179,2024-11-04 10:30:00,Comportamiento Anómalo,Media,Patrón de préstamos inusual detectado,ML Anomalías,NULL,En Proceso,Personal,
+180,2024-11-05 21:45:00,Sistema,Baja,Backup incremental nocturno iniciado,Monitor Sistema,NULL,Cerrado,Automatico,2024-11-05 22:00:00
+181,2024-11-06 07:25:00,Reconocimiento Fallido,Alta,Cámara principal requiere mantenimiento,Sistema IA,NULL,Resuelto,Mantenimiento,2024-11-06 08:30:00
+182,2024-11-07 14:10:00,Tiempo Excedido,Media,Taller literario excede tiempo asignado,Agente Inteligente,NULL,Autorizado,Personal,2024-11-07 14:30:00
+183,2024-11-08 11:55:00,Objeto Olvidado,Media,Paraguas de alta gama abandonado,Vision ML,NULL,En Proceso,Seguridad,
+184,2024-11-09 16:30:00,Capacidad Máxima,Alta,Preparativos exámenes finales aumentan flujo,Contador Personas,NULL,Cerrado,Automatico,2024-11-09 17:15:00
+185,2024-11-10 08:20:00,Comportamiento Anómalo,Media,Acceso simultáneo múltiples cuentas,ML Anomalías,NULL,En Proceso,IT,
+186,2024-11-10 19:40:00,Sistema,Media,Optimización rendimiento base datos,Monitor Sistema,NULL,Cerrado,IT,2024-11-10 20:00:00
+187,2024-10-27 20:30:00,Reconocimiento Fallido,Media,Reflejo cristales edificio interfiere,Sistema IA,NULL,Resuelto,Mantenimiento,2024-10-27 21:00:00
+188,2024-10-28 06:45:00,Tiempo Excedido,Baja,Personal limpieza trabajando horario extendido,Agente Inteligente,NULL,Autorizado,Automatico,2024-10-28 07:00:00
+189,2024-10-29 13:25:00,Objeto Olvidado,Baja,Termo de café en zona de descanso,Vision ML,NULL,Resuelto,Limpieza,2024-10-29 14:00:00
+190,2024-10-30 16:50:00,Capacidad Máxima,Media,Conferencia magistral genera afluencia,Contador Personas,NULL,Cerrado,Personal,2024-10-30 18:00:00
+191,2024-10-31 09:35:00,Sistema,Media,Instalación parches seguridad completada,Monitor Sistema,NULL,Cerrado,IT,2024-10-31 10:00:00
+192,2024-11-01 12:20:00,Comportamiento Anómalo,Alta,Actividad sospechosa en red WiFi,ML Anomalías,NULL,En Proceso,IT,
+193,2024-11-02 15:15:00,Reconocimiento Fallido,Media,Usuario con maquillaje artístico,Sistema IA,NULL,Resuelto,Guardia,2024-11-02 15:30:00
+194,2024-11-03 19:05:00,Tiempo Excedido,Media,Club de lectura extiende sesión,Agente Inteligente,NULL,Autorizado,Personal,2024-11-03 19:30:00
+195,2024-11-04 07:40:00,Objeto Olvidado,Media,Auriculares premium en zona multimedia,Vision ML,NULL,En Proceso,Seguridad,
+196,2024-11-05 11:30:00,Sistema,Alta,Sobrecarga servidor durante pico de uso,Monitor Sistema,NULL,Resuelto,IT,2024-11-05 12:15:00
+197,2024-11-06 18:45:00,Capacidad Máxima,Media,Horario vespertino con demanda excepcional,Contador Personas,NULL,Cerrado,Automatico,2024-11-06 19:30:00
+198,2024-11-07 08:55:00,Reconocimiento Fallido,Media,Condensación matutina afecta cámaras,Sistema IA,NULL,Resuelto,Mantenimiento,2024-11-07 09:30:00
+199,2024-11-08 14:35:00,Comportamiento Anómalo,Media,Patrón de acceso recursivo detectado,ML Anomalías,NULL,En Proceso,Seguridad,
+200,2024-11-09 21:20:00,Tiempo Excedido,Baja,Grupo estudio nocturno autorizado,Agente Inteligente,NULL,Autorizado,Personal,2024-11-09 21:30:00

@@ -1,0 +1,32 @@
+.container {
+  padding: 20px;
+}
+
+.form-card, .table-card {
+  margin: 20px 0;
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.half-width {
+  width: 48%;
+  margin-bottom: 16px;
+  margin-right: 2%;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+table {
+  width: 100%;
+}
+
+h4 {
+  color: #1976d2;
+  margin: 20px 0 10px 0;
+}

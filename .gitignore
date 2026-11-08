@@ -1,0 +1,4 @@
+.env
+.env.*
+!.env.example
+/Biblio_KPIs/data/csv/
