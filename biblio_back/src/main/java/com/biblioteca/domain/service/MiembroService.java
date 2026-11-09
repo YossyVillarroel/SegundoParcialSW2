@@ -173,6 +173,15 @@ public class MiembroService {
         log.info("Entidad Miembro eliminada: {}", id);
     }
 
+    // JWT provisional; permiso exclusivo de administrador pendiente para Keycloak.
+    @org.springframework.security.access.prepost.PreAuthorize("isAuthenticated()")
+    public MiembroResponseDTO cambiarHabilitacion(Long id, boolean habilitado) {
+        Miembro miembro = miembroRepository.findById(id)
+            .orElseThrow(() -> EntityNotFoundException.notFound("Miembro", id));
+        miembro.setHabilitado(habilitado);
+        return mapEntityToResponse(miembroRepository.save(miembro));
+    }
+
     // ==================== MÉTODOS DE MAPEO ====================
 
     private void mapRequestToEntity(MiembroRequestDTO requestDTO, Miembro entity) {
@@ -201,6 +210,7 @@ public class MiembroService {
     private MiembroResponseDTO mapEntityToResponse(Miembro entity) {
         MiembroResponseDTO responseDTO = new MiembroResponseDTO();
         responseDTO.setId(entity.getId());
+        responseDTO.setHabilitado(entity.isHabilitado());
         responseDTO.setCreatedAt(entity.getCreatedAt());
         responseDTO.setUpdatedAt(entity.getUpdatedAt());
 

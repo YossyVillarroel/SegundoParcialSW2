@@ -130,6 +130,10 @@ public class AccesoBibliotecaService {
         Miembro miembro = miembroRepository.findById(miembroId)
             .orElseThrow(() -> EntityNotFoundException.notFound("Miembro", miembroId));
 
+        if (!miembro.isHabilitado()) {
+            throw new IllegalStateException("El miembro esta deshabilitado para ingresar.");
+        }
+
         // Verificar que no tenga un acceso activo (que no haya salido)
         // Permite múltiples accesos al día, pero debe registrar salida antes de volver a entrar
         Optional<AccesoBiblioteca> accesoActivo = accesoBibliotecaRepository.findActivoByMiembro(miembroId);

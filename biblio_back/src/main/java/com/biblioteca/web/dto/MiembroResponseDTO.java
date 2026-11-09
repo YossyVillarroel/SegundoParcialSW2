@@ -16,6 +16,7 @@ import java.time.LocalDateTime;
 public class MiembroResponseDTO {
 
     private Long id;
+    private boolean habilitado;
 
 
     

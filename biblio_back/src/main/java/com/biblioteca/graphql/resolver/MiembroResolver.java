@@ -53,6 +53,11 @@ public class MiembroResolver {
         return miembroService.findByUsuarioId(userId);
     }
 
+    @MutationMapping
+    public MiembroResponseDTO cambiarHabilitacionMiembro(@Argument Long id, @Argument boolean habilitado) {
+        return miembroService.cambiarHabilitacion(id, habilitado);
+    }
+
     // ==================== MUTATIONS ====================
 
     /**

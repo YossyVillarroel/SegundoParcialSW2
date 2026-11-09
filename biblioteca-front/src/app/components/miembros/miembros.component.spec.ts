@@ -1,23 +1,40 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-
+import { of, throwError } from 'rxjs';
 import { MiembrosComponent } from './miembros.component';
+import { GraphqlService } from '../../services/graphql.service';
+import { NotificationService } from '../../services/notification.service';
 
-describe('MiembrosComponent', () => {
+describe('Habilitaci?n de miembros', () => {
   let component: MiembrosComponent;
-  let fixture: ComponentFixture<MiembrosComponent>;
+  let graphql: jasmine.SpyObj<GraphqlService>;
+  let notifications: jasmine.SpyObj<NotificationService>;
 
-  beforeEach(async () => {
-    await TestBed.configureTestingModule({
-      imports: [MiembrosComponent]
-    })
-    .compileComponents();
-    
-    fixture = TestBed.createComponent(MiembrosComponent);
-    component = fixture.componentInstance;
-    fixture.detectChanges();
+  beforeEach(() => {
+    graphql = jasmine.createSpyObj('GraphqlService', ['cambiarHabilitacionMiembro', 'getMiembros']);
+    notifications = jasmine.createSpyObj('NotificationService', ['showSuccess', 'showError']);
+    component = new MiembrosComponent(graphql, notifications);
+    component.miembros = [{ id: '1', nombre: 'Prueba', habilitado: false }];
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('env?a solo id y estado; actualiza la fila al confirmar y recarga el estado del servidor', () => {
+    graphql.cambiarHabilitacionMiembro.and.returnValue(of({
+      data: { cambiarHabilitacionMiembro: { id: '1', habilitado: true } }
+    }));
+    component.cambiarHabilitacion(component.miembros[0]);
+    expect(graphql.cambiarHabilitacionMiembro).toHaveBeenCalledWith('1', true);
+    expect(component.miembros[0].habilitado).toBeTrue();
+    expect(component.miembros[0].nombre).toBe('Prueba');
+    graphql.getMiembros.and.returnValue({ valueChanges: of({
+      data: { miembros: [{ id: '1', habilitado: true }] }
+    }) } as any);
+    component.cargarMiembros();
+    expect(component.miembros[0].habilitado).toBeTrue();
+  });
+
+  it('conserva el estado y muestra el error cuando la mutation falla', () => {
+    graphql.cambiarHabilitacionMiembro.and.returnValue(throwError(() => new Error('Sin sesi?n')));
+    component.cambiarHabilitacion(component.miembros[0]);
+    expect(component.miembros[0].habilitado).toBeFalse();
+    expect(notifications.showError).toHaveBeenCalled();
+    expect(notifications.showSuccess).not.toHaveBeenCalled();
   });
 });

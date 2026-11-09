@@ -25,6 +25,9 @@ public class Miembro {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false)
+    private boolean habilitado = false;
+
 
         @NotNull
     @NotBlank

@@ -16,6 +16,7 @@ type Libro {
 }
 
 type Miembro {
+    habilitado: Boolean!
     id: ID!
     nombre: String!
     apellido: String!
@@ -191,6 +192,7 @@ type Mutation {
     eliminarLibro(id: ID!): Boolean!
     
     # Miembros
+    cambiarHabilitacionMiembro(id: ID!, habilitado: Boolean!): Miembro!
     crearMiembro(input: MiembroInput!): AuthResponse!
     crearMiembroSinAuth(input: MiembroInput!): Miembro!
     actualizarMiembro(id: ID!, input: MiembroInput!): Miembro!

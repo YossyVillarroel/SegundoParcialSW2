@@ -28,7 +28,7 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class MiembrosComponent implements OnInit {
   miembros: any[] = [];
-  displayedColumns: string[] = ['id', 'nombre', 'apellido', 'direccion', 'telefono', 'fechaRegistro', 'acciones'];
+  displayedColumns: string[] = ['id', 'nombre', 'apellido', 'direccion', 'telefono', 'fechaRegistro', 'habilitado', 'acciones'];
 
   // Formulario
   showForm = false;
@@ -158,6 +158,25 @@ export class MiembrosComponent implements OnInit {
         console.error('Error al actualizar miembro:', error);
         this.notificationService.showError('Error al actualizar miembro: ' + (error.message || 'Error desconocido'));
       }
+    });
+  }
+
+  cambiarHabilitacion(miembro: any) {
+    this.graphqlService.cambiarHabilitacionMiembro(miembro.id, !miembro.habilitado).subscribe({
+      next: (result: any) => {
+        const actualizado = result.data?.cambiarHabilitacionMiembro;
+        if (!actualizado) {
+          this.notificationService.showError('No se pudo actualizar la habilitaci?n');
+          return;
+        }
+        this.miembros = this.miembros.map(m =>
+          m.id === actualizado.id ? { ...m, habilitado: actualizado.habilitado } : m
+        );
+        this.notificationService.showSuccess('Habilitaci?n actualizada');
+      },
+      error: (error) => this.notificationService.showError(
+        'Error al cambiar la habilitaci?n: ' + (error.message || 'Error desconocido')
+      )
     });
   }
 

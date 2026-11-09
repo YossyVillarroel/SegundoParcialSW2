@@ -101,7 +101,7 @@ export class GraphqlService {
     const GET_MIEMBROS = gql`
       query ObtenerMiembros {
         miembros {
-          id nombre apellido direccion telefono fechaRegistro createdAt updatedAt
+          id nombre apellido direccion telefono fechaRegistro habilitado createdAt updatedAt
         }
       }
     `;
@@ -113,7 +113,7 @@ export class GraphqlService {
     const CREATE_MIEMBRO = gql`
       mutation CrearMiembroSinAuth($input: MiembroInput!) {
         crearMiembroSinAuth(input: $input) {
-          id nombre apellido direccion telefono fechaRegistro createdAt
+          id nombre apellido direccion telefono fechaRegistro habilitado createdAt
         }
       }
     `;
@@ -128,13 +128,27 @@ export class GraphqlService {
     const UPDATE_MIEMBRO = gql`
       mutation ActualizarMiembro($id: ID!, $input: MiembroInput!) {
         actualizarMiembro(id: $id, input: $input) {
-          id nombre apellido direccion telefono fechaRegistro createdAt updatedAt
+          id nombre apellido direccion telefono fechaRegistro habilitado createdAt updatedAt
         }
       }
     `;
     return this.apollo.mutate({
       mutation: UPDATE_MIEMBRO,
       variables: { id: id.toString(), input: miembro }
+    });
+  }
+
+  cambiarHabilitacionMiembro(id: string | number, habilitado: boolean) {
+    return this.apollo.mutate({
+      mutation: gql`
+        mutation CambiarHabilitacionMiembro($id: ID!, $habilitado: Boolean!) {
+          cambiarHabilitacionMiembro(id: $id, habilitado: $habilitado) {
+            id habilitado
+          }
+        }
+      `,
+      variables: { id: id.toString(), habilitado },
+      errorPolicy: 'none'
     });
   }
 
