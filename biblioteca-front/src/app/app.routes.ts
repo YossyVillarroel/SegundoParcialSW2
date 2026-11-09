@@ -1,3 +1,4 @@
+import { authGuard, legacyRegistrationGuard } from './guards/auth.guard';
 import { Routes } from '@angular/router';
 import { LoginComponent } from './components/login/login.component';
 import { RegistroComponent } from './components/registro/registro.component';
@@ -11,10 +12,12 @@ import { NavComponent } from './components/nav/nav.component';
 export const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
-  { path: 'registro', component: RegistroComponent },
+  { path: 'registro', component: RegistroComponent, canActivate: [legacyRegistrationGuard] },
   {
     path: 'dashboard',
     component: NavComponent,
+    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
       { path: '', redirectTo: 'libros', pathMatch: 'full' },
       { path: 'libros', component: LibrosComponent },

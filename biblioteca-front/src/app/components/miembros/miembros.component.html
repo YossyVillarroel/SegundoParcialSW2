@@ -107,7 +107,7 @@
       <ng-container matColumnDef="acciones">
         <th mat-header-cell *matHeaderCellDef>Acciones</th>
         <td mat-cell *matCellDef="let miembro">
-          <button mat-button (click)="cambiarHabilitacion(miembro)">
+          <button *ngIf="authService.canManageMiembros()" mat-button (click)="cambiarHabilitacion(miembro)">
             {{ miembro.habilitado ? 'Deshabilitar' : 'Habilitar' }}
           </button>
           <button mat-icon-button color="primary" (click)="editarMiembro(miembro)" title="Editar">
@@ -120,7 +120,7 @@
       </ng-container>
 
       <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" [attr.data-member-id]="row.id"></tr>
     </table>
   </mat-card>
 </div>

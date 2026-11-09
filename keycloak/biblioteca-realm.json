@@ -1,0 +1,164 @@
+{
+  "realm": "biblioteca",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "ADMINISTRADOR"
+      },
+      {
+        "name": "OPERADOR"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "biblioteca-backend",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "fullScopeAllowed": false,
+      "defaultClientScopes": [
+        "roles"
+      ],
+      "protocol": "openid-connect",
+      "protocolMappers": [
+        {
+          "name": "biblioteca-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "biblioteca-backend",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "multivalued": "true",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "biblioteca-angular",
+      "protocol": "openid-connect",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": false,
+      "rootUrl": "http://localhost:4200",
+      "baseUrl": "http://localhost:4200/",
+      "redirectUris": [
+        "http://localhost:4200/",
+        "http://localhost:4200/login",
+        "http://localhost:4200/dashboard",
+        "http://localhost:4200/dashboard/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:4200/login"
+      },
+      "defaultClientScopes": [
+        "roles"
+      ],
+      "protocolMappers": [
+        {
+          "name": "biblioteca-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "biblioteca-backend",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        },
+        {
+          "name": "realm-roles",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "config": {
+            "multivalued": "true",
+            "claim.name": "realm_access.roles",
+            "jsonType.label": "String",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "scopeMappings": [
+    {
+      "client": "biblioteca-backend",
+      "roles": [
+        "ADMINISTRADOR",
+        "OPERADOR"
+      ]
+    },
+    {
+      "client": "biblioteca-angular",
+      "roles": [
+        "ADMINISTRADOR",
+        "OPERADOR"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "admin.prueba",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "admin.prueba@example.invalid",
+      "firstName": "Prueba",
+      "lastName": "ADMINISTRADOR",
+      "requiredActions": [],
+      "realmRoles": [
+        "ADMINISTRADOR"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_TEST_ADMIN_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "operador.prueba",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "operador.prueba@example.invalid",
+      "firstName": "Prueba",
+      "lastName": "OPERADOR",
+      "requiredActions": [],
+      "realmRoles": [
+        "OPERADOR"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${KEYCLOAK_TEST_OPERATOR_PASSWORD}",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

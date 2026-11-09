@@ -2,3 +2,6 @@
 .env.*
 !.env.example
 /Biblio_KPIs/data/csv/
+
+/biblioteca-front/test-results/
+/biblioteca-front/playwright-report/

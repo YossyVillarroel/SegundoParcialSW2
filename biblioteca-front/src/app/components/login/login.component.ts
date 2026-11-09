@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { GraphqlService } from '../../services/graphql.service';
@@ -13,6 +14,7 @@ import { MatCardModule } from '@angular/material/card';
   selector: 'app-login',
   standalone: true,
   imports: [
+    CommonModule,
     FormsModule,
     MatFormFieldModule,
     MatInputModule,
@@ -29,12 +31,20 @@ export class LoginComponent {
 
   constructor(
     private graphqlService: GraphqlService,
-    private authService: AuthService,
+    public authService: AuthService,
     private router: Router,
     private notificationService: NotificationService
   ) {}
 
   login() {
+    if (this.authService.keycloakMode) {
+      this.loading = true;
+      this.authService.login().catch(() => {
+        this.loading = false;
+        this.notificationService.showError('No se pudo iniciar sesion con Keycloak');
+      });
+      return;
+    }
     if (!this.email || !this.password) {
       this.notificationService.showAlert('Por favor ingrese email y contraseña');
       return;

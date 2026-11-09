@@ -6,6 +6,9 @@
     </mat-card-header>
 
     <mat-card-content>
+      <p *ngIf="authService.initializationError">{{ authService.initializationError }}</p>
+      <p *ngIf="authService.keycloakMode">Accede con tu cuenta de biblioteca.</p>
+      <ng-container *ngIf="!authService.keycloakMode">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Email</mat-label>
         <input matInput type="email" [(ngModel)]="email" placeholder="admin@biblioteca.com">
@@ -15,13 +18,14 @@
         <mat-label>Contraseña</mat-label>
         <input matInput type="password" [(ngModel)]="password" placeholder="••••••••">
       </mat-form-field>
+      </ng-container>
     </mat-card-content>
 
     <mat-card-actions>
       <button mat-raised-button color="primary" (click)="login()" [disabled]="loading" class="full-width">
-        {{ loading ? 'Ingresando...' : 'Ingresar' }}
+        {{ loading ? 'Ingresando...' : (authService.keycloakMode ? 'Ingresar con Keycloak' : 'Ingresar') }}
       </button>
-      <button mat-button (click)="registrar()" class="full-width">
+      <button *ngIf="!authService.keycloakMode" mat-button (click)="registrar()" class="full-width">
         Crear Nueva Cuenta
       </button>
     </mat-card-actions>

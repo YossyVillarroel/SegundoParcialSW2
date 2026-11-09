@@ -55,6 +55,19 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "keycloak": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "ssr": false,
+              "prerender": false,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.keycloak.ts"
+                }
+              ]
             }
           },
           "defaultConfiguration": "production"
@@ -67,6 +80,9 @@
             },
             "development": {
               "buildTarget": "biblioteca-front:build:development"
+            },
+            "keycloak": {
+              "buildTarget": "biblioteca-front:build:keycloak"
             }
           },
           "defaultConfiguration": "development"

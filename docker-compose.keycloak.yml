@@ -1,0 +1,46 @@
+# Modo Keycloak local: Angular en :4200 usa el backend protegido en :8081.
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: biblioteca-keycloak
+    profiles: [keycloak]
+    command: [start-dev, --import-realm]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_BOOTSTRAP_ADMIN:?Configura .env.keycloak}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_BOOTSTRAP_PASSWORD:?Configura .env.keycloak}
+      KEYCLOAK_TEST_ADMIN_PASSWORD: ${KEYCLOAK_TEST_ADMIN_PASSWORD:?Configura .env.keycloak}
+      KEYCLOAK_TEST_OPERATOR_PASSWORD: ${KEYCLOAK_TEST_OPERATOR_PASSWORD:?Configura .env.keycloak}
+      KC_HOSTNAME: http://localhost:8180
+    ports:
+      - "127.0.0.1:8180:8080"
+    volumes:
+      - keycloak_data:/opt/keycloak/data
+      - ./keycloak/biblioteca-realm.json:/opt/keycloak/data/import/biblioteca-realm.json:ro
+    networks: [biblioteca-network]
+    restart: unless-stopped
+
+  biblio-back-keycloak:
+    build: ./biblio_back
+    image: biblioteca-back-keycloak:local
+    container_name: biblio-back-keycloak
+    profiles: [keycloak]
+    ports:
+      - "127.0.0.1:8081:8080"
+    environment:
+      SPRING_PROFILES_ACTIVE: prod,keycloak
+      DATABASE_URL: jdbc:mysql://mysql:3306/biblioteca_db
+      DATABASE_USERNAME: root
+      DATABASE_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Configura .env}
+      JWT_SECRET: ${JWT_SECRET:?Configura .env}
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/biblioteca
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/biblioteca/protocol/openid-connect/certs
+    depends_on: [mysql, keycloak]
+    networks: [biblioteca-network]
+    restart: unless-stopped
+
+  biblioteca-front:
+    command: [npm, run, 'start:keycloak', --, --host, 0.0.0.0, --poll, '1000']
+    depends_on: !override [biblio-back-keycloak, keycloak]
+
+volumes:
+  keycloak_data:

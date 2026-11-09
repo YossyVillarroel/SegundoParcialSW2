@@ -173,8 +173,8 @@ public class MiembroService {
         log.info("Entidad Miembro eliminada: {}", id);
     }
 
-    // JWT provisional; permiso exclusivo de administrador pendiente para Keycloak.
-    @org.springframework.security.access.prepost.PreAuthorize("isAuthenticated()")
+    // En modo Keycloak solo ADMINISTRADOR; legacy conserva la transicion de Angular.
+    @org.springframework.security.access.prepost.PreAuthorize("@habilitacionAuthorization.permitida(authentication)")
     public MiembroResponseDTO cambiarHabilitacion(Long id, boolean habilitado) {
         Miembro miembro = miembroRepository.findById(id)
             .orElseThrow(() -> EntityNotFoundException.notFound("Miembro", id));

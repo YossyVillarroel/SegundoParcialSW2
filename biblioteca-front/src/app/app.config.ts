@@ -1,4 +1,4 @@
-import { ApplicationConfig, inject } from '@angular/core';
+import { ApplicationConfig, inject, APP_INITIALIZER } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 
@@ -9,12 +9,15 @@ import { provideApollo } from 'apollo-angular';
 import { HttpLink } from 'apollo-angular/http';
 import { InMemoryCache } from '@apollo/client/core';
 import { jwtInterceptor } from './interceptors/jwt.interceptor';
+import { AuthService } from './services/auth.service';
 import { environment } from '../environments/environment';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    { provide: APP_INITIALIZER, multi: true, deps: [AuthService],
+      useFactory: (auth: AuthService) => () => auth.initialize() },
     provideRouter(routes),
-    provideClientHydration(),
+    ...(environment.authMode === 'legacy' ? [provideClientHydration()] : []),
     provideAnimations(),
     provideHttpClient(
       withInterceptors([jwtInterceptor]),

@@ -1,20 +1,14 @@
 import { HttpInterceptorFn } from '@angular/common/http';
-import { inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { inject } from '@angular/core';
+import { from, switchMap } from 'rxjs';
+import { AuthService } from '../services/auth.service';
+import { environment } from '../../environments/environment';
 
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
-  const platformId = inject(PLATFORM_ID);
-
-  // Solo acceder a localStorage si estamos en el navegador
-  if (isPlatformBrowser(platformId)) {
-    const token = localStorage.getItem('token');
-    if (token) {
-      const cloned = req.clone({
-        setHeaders: { Authorization: `Bearer ${token}` }
-      });
-      return next(cloned);
-    }
-  }
-
-  return next(req);
+  // No enviar el token a Keycloak, KPIs ni otros destinos.
+  if (req.url !== environment.graphqlUrl && !req.url.startsWith(environment.apiUrl + '/api/')) return next(req);
+  const auth = inject(AuthService);
+  return from(auth.getAccessToken()).pipe(switchMap(token =>
+    next(token ? req.clone({ setHeaders: { Authorization: 'Bearer ' + token } }) : req)
+  ));
 };

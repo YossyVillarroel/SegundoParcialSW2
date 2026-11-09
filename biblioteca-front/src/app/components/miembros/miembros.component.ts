@@ -1,3 +1,4 @@
+import { AuthService } from '../../services/auth.service';
 import { Component, OnInit } from '@angular/core';
 import { GraphqlService } from '../../services/graphql.service';
 import { NotificationService } from '../../services/notification.service';
@@ -45,7 +46,8 @@ export class MiembrosComponent implements OnInit {
 
   constructor(
     private graphqlService: GraphqlService,
-    private notificationService: NotificationService
+    private notificationService: NotificationService,
+    public authService: AuthService
   ) {}
 
   ngOnInit() {
@@ -162,6 +164,10 @@ export class MiembrosComponent implements OnInit {
   }
 
   cambiarHabilitacion(miembro: any) {
+    if (!this.authService.canManageMiembros()) {
+      this.notificationService.showError('No tienes permiso para cambiar la habilitacion');
+      return;
+    }
     this.graphqlService.cambiarHabilitacionMiembro(miembro.id, !miembro.habilitado).subscribe({
       next: (result: any) => {
         const actualizado = result.data?.cambiarHabilitacionMiembro;
