@@ -7,7 +7,7 @@ const env = Object.fromEntries(fs.readFileSync(path.resolve(__dirname, '../../.e
   .split(/\r?\n/).filter(l => l && !l.startsWith('#')).map(l => {
     const i = l.indexOf('='); return [l.slice(0, i), l.slice(i + 1)];
   }));
-const endpoint = 'http://localhost:8081/graphql';
+const endpoint = 'http://localhost:8082/graphql';
 let memberId: string;
 let adminToken: string;
 const mutation = 'mutation($id: ID!, $habilitado: Boolean!) { cambiarHabilitacionMiembro(id: $id, habilitado: $habilitado) { id habilitado } }';
@@ -56,7 +56,9 @@ async function signIn(page: Page, username: string, password: string) {
     (r.postData() || '').includes('ObtenerMiembros'));
   await page.locator('#kc-login').click();
   await expect(page).toHaveURL(/localhost:4200\/dashboard\/miembros/);
-  const header = (await request).headers()['authorization'];
+  const observed = await request;
+  console.log('GraphQL observado en Chrome: ' + observed.url());
+  const header = observed.headers()['authorization'];
   expect(!!header?.startsWith('Bearer ')).toBe(true);
   expect(await page.evaluate(() => localStorage.getItem('token'))).toBeNull();
   await expect(page.locator('tr[data-member-id="' + memberId + '"]')).toBeVisible();
@@ -80,7 +82,11 @@ test('ADMINISTRADOR: PKCE, cambio persistente, recarga y cierre de sesion', asyn
   await expect(row.locator('.mat-column-habilitado')).toHaveText('Habilitado');
   await page.reload();
   await expect(row.locator('.mat-column-habilitado')).toHaveText('Habilitado');
-  await expect(row.getByRole('button', { name: 'Deshabilitar', exact: true })).toBeVisible();
+  // El fixture se creo deshabilitado: restaurar ese estado antes de terminar.
+  await row.getByRole('button', { name: 'Deshabilitar', exact: true }).click();
+  await expect(row.locator('.mat-column-habilitado')).toHaveText('Deshabilitado');
+  await page.reload();
+  await expect(row.locator('.mat-column-habilitado')).toHaveText('Deshabilitado');
   await logoutProtectsPanel(page);
 });
 

@@ -1,4 +1,5 @@
-# Modo Keycloak local: Angular en :4200 usa el backend protegido en :8081.
+# Modo Keycloak local: Angular en :4200 usa PostgreSQL en :8082 (proyecto separado).
+# El backend MySQL conserva :8081; no se sobrescriben URLs Angular mediante Compose.
 services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8.2

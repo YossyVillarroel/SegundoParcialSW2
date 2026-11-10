@@ -2,8 +2,8 @@
 export const environment = {
   production: false,
   authMode: 'keycloak' as 'legacy' | 'keycloak',
-  apiUrl: 'http://localhost:8081',
-  graphqlUrl: 'http://localhost:8081/graphql',
+  apiUrl: 'http://localhost:8082',
+  graphqlUrl: 'http://localhost:8082/graphql',
   kpisUrl: 'http://localhost:8000',
   keycloak: { url: 'http://localhost:8180', realm: 'biblioteca', clientId: 'biblioteca-angular' }
 };

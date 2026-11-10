@@ -1,0 +1,47 @@
+# Proyecto separado: no incluye ni recrea Angular, MySQL o Keycloak.
+name: biblioteca-ge-postgres-test
+services:
+  postgres-test:
+    image: postgres:16-alpine
+    container_name: biblioteca-ge-postgres-test
+    environment:
+      POSTGRES_DB: ${PGTEST_DATABASE:?Configura .env.postgres-test}
+      POSTGRES_USER: ${PGTEST_USER:?Configura .env.postgres-test}
+      POSTGRES_PASSWORD: ${PGTEST_PASSWORD:?Configura .env.postgres-test}
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: [postgres_test_data:/var/lib/postgresql/data]
+    networks: [postgres-test]
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+
+  backend-postgres-test:
+    build: ./biblio_back
+    image: biblioteca-ge-postgres-backend:local
+    container_name: biblio-back-postgres-test
+    ports: ["127.0.0.1:8082:8080"]
+    environment:
+      SPRING_PROFILES_ACTIVE: prod,keycloak,postgres-test
+      DATABASE_URL: jdbc:postgresql://postgres-test:5432/${PGTEST_DATABASE}
+      DATABASE_USERNAME: ${PGTEST_USER}
+      DATABASE_PASSWORD: ${PGTEST_PASSWORD}
+      JWT_SECRET: ${PGTEST_LEGACY_JWT_SECRET}
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/biblioteca
+      KEYCLOAK_JWK_SET_URI: http://biblioteca-keycloak:8080/realms/biblioteca/protocol/openid-connect/certs
+    depends_on:
+      postgres-test:
+        condition: service_healthy
+    networks: [postgres-test, keycloak-existing]
+    restart: unless-stopped
+
+networks:
+  postgres-test:
+    internal: true
+  keycloak-existing:
+    external: true
+    name: ${BIBLIOTECA_DOCKER_NETWORK:?Configura la red existente de Keycloak}
+volumes:
+  postgres_test_data:
