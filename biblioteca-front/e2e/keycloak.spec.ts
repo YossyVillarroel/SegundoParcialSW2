@@ -96,6 +96,7 @@ test('OPERADOR: listado sin accion, mutation directa rechazada y sesion protegid
   const row = page.locator('tr[data-member-id="' + memberId + '"]');
   await expect(row).toBeVisible();
   await expect(page.getByRole('button', { name: /^(Habilitar|Deshabilitar)$/ })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Emitir o reemplazar QR', exact: true })).toHaveCount(0);
   const readState = async () => {
     const result = await graphql('query($id: ID!) { miembro(id: $id) { habilitado } }', { id: memberId }, token);
     expect(typeof result.data?.miembro?.habilitado).toBe('boolean');

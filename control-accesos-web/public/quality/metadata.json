@@ -1,0 +1,38 @@
+{
+  "seed": 20261112,
+  "synthetic_only": true,
+  "real_images": 0,
+  "split_sources": {
+    "train": 72,
+    "validation": 24,
+    "test": 24
+  },
+  "split_images": {
+    "train": 864,
+    "validation": 288,
+    "test": 288
+  },
+  "positive_class": "apta",
+  "threshold": 0.5,
+  "confusion_matrix_true_rows_predicted_columns": [
+    [
+      144,
+      0
+    ],
+    [
+      0,
+      144
+    ]
+  ],
+  "class_order": [
+    "no_apta",
+    "apta"
+  ],
+  "accuracy": 1.0,
+  "precision": 1.0,
+  "recall": 1.0,
+  "keras_onnx_max_abs_error": 1.1920928955078125e-07,
+  "onnx_bytes": 105625,
+  "parameters": 25513,
+  "onnx_sha256": "98048d3f9e8c9dbdeeaf3ab26ace970be1a79dee9ab4d6c8ca6d1b7984fefd20"
+}

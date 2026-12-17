@@ -1,0 +1,6 @@
+tensorflow-cpu==2.15.1
+tf2onnx==1.16.1
+onnxruntime==1.22.0
+numpy==1.26.4
+Pillow==11.2.1
+qrcode==8.2

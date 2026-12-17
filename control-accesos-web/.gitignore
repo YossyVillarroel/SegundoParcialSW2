@@ -1,0 +1,6 @@
+node_modules/
+dist/
+public/quality/runtime/
+.env
+.env.*
+!.env.example

@@ -1,0 +1,90 @@
+{
+  "estado": "listo",
+  "fuente": "Prueba simulada en memoria, sin escribir en DynamoDB",
+  "zona_horaria": "America/La_Paz",
+  "semilla": 20261112,
+  "visitas_validas": 54,
+  "descartes": {
+    "reentregas_ignoradas": 0
+  },
+  "k": 3,
+  "silhouette": 0.98783,
+  "grupos": [
+    {
+      "grupo": 1,
+      "cantidad": 18,
+      "dias_frecuentes": [
+        {
+          "dia": "Lunes",
+          "cantidad": 18
+        }
+      ],
+      "horarios_frecuentes": [
+        {
+          "franja": "08:00–09:00",
+          "cantidad": 18
+        }
+      ],
+      "duracion_mediana_minutos": 29.8725
+    },
+    {
+      "grupo": 2,
+      "cantidad": 18,
+      "dias_frecuentes": [
+        {
+          "dia": "Miércoles",
+          "cantidad": 18
+        }
+      ],
+      "horarios_frecuentes": [
+        {
+          "franja": "14:00–15:00",
+          "cantidad": 18
+        }
+      ],
+      "duracion_mediana_minutos": 90.0595
+    },
+    {
+      "grupo": 3,
+      "cantidad": 18,
+      "dias_frecuentes": [
+        {
+          "dia": "Sábado",
+          "cantidad": 18
+        }
+      ],
+      "horarios_frecuentes": [
+        {
+          "franja": "20:00–21:00",
+          "cantidad": 18
+        }
+      ],
+      "duracion_mediana_minutos": 180.3473
+    }
+  ],
+  "candidatos": [
+    {
+      "k": 2,
+      "silhouette": 0.697808
+    },
+    {
+      "k": 3,
+      "silhouette": 0.98783
+    },
+    {
+      "k": 4,
+      "silhouette": 0.858524
+    },
+    {
+      "k": 5,
+      "silhouette": 0.840253
+    },
+    {
+      "k": 6,
+      "silhouette": 0.667801
+    }
+  ],
+  "nota": "54 visitas sintéticas, tres patrones conocidos.",
+  "observaciones_distintas": 54,
+  "simulado": true
+}

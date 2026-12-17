@@ -1,5 +1,8 @@
 import { AuthService } from '../../services/auth.service';
-import { Component, OnInit } from '@angular/core';
+import * as QRCode from 'qrcode';
+import { Subscription } from 'rxjs';
+import { AccessControlService } from '../../services/access-control.service';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { GraphqlService } from '../../services/graphql.service';
 import { NotificationService } from '../../services/notification.service';
 import { CommonModule } from '@angular/common';
@@ -27,8 +30,13 @@ import { MatIconModule } from '@angular/material/icon';
   templateUrl: './miembros.component.html',
   styleUrl: './miembros.component.css'
 })
-export class MiembrosComponent implements OnInit {
+export class MiembrosComponent implements OnInit, OnDestroy {
   miembros: any[] = [];
+  qrImage = '';
+  qrMemberLabel = '';
+  qrLoadingId: string | null = null;
+  private qrSubscription?: Subscription;
+  private destroyed = false;
   displayedColumns: string[] = ['id', 'nombre', 'apellido', 'direccion', 'telefono', 'fechaRegistro', 'habilitado', 'acciones'];
 
   // Formulario
@@ -47,12 +55,49 @@ export class MiembrosComponent implements OnInit {
   constructor(
     private graphqlService: GraphqlService,
     private notificationService: NotificationService,
-    public authService: AuthService
+    public authService: AuthService,
+    private accessControl: AccessControlService
   ) {}
 
   ngOnInit() {
     this.cargarMiembros();
   }
+
+  ngOnDestroy() {
+    this.destroyed = true;
+    this.qrSubscription?.unsubscribe();
+    this.closeQr();
+  }
+
+  emitirQr(miembro: any) {
+    if (!this.authService.hasRole('ADMINISTRADOR') || this.qrLoadingId !== null) return;
+    // Se confirma siempre: al recargar no se conoce si ya existe un QR vigente.
+    if (!this.notificationService.showConfirm('Emitir o reemplazar el QR de este miembro? Si ya existe uno, dejara de funcionar.')) return;
+    this.closeQr();
+    this.qrLoadingId = String(miembro.id);
+    this.qrSubscription = this.accessControl.issueQr(miembro.id).subscribe({
+      next: async (result) => {
+        try {
+          if (result.estado !== 'COMPLETED' || typeof result.qrCode !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(result.qrCode)) throw new Error();
+          const image = await QRCode.toDataURL(result.qrCode, { width: 300, margin: 2, errorCorrectionLevel: 'M' });
+          if (!this.destroyed) {
+            this.qrImage = image;
+            this.qrMemberLabel = miembro.nombre + ' ' + miembro.apellido;
+          }
+        } catch {
+          this.notificationService.showError('No se pudo mostrar el QR. Puedes volver a emitirlo.');
+        } finally { this.qrLoadingId = null; }
+      },
+      error: (error) => {
+        this.qrLoadingId = null;
+        this.notificationService.showError(error?.error?.estado === 'CANCELLED'
+          ? 'Reemplazo cancelado. El QR anterior sigue vigente.'
+          : 'QR sin confirmar. Comprueba tu sesion y reintenta: se conservara el mismo identificador de operacion.');
+      }
+    });
+  }
+
+  closeQr() { this.qrImage = ''; this.qrMemberLabel = ''; }
 
   cargarMiembros() {
     this.graphqlService.getMiembros().valueChanges.subscribe({

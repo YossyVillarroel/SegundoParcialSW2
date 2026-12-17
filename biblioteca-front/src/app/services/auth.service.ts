@@ -1,4 +1,5 @@
-import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
+import { Injectable, Inject, Optional, PLATFORM_ID } from '@angular/core';
+import { SHELL_KEYCLOAK } from './shell-session';
 import { Router } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
 import type Keycloak from 'keycloak-js';
@@ -11,7 +12,8 @@ export class AuthService {
   initializationError = '';
   readonly keycloakMode = environment.authMode === 'keycloak';
 
-  constructor(private router: Router, @Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(private router: Router, @Inject(PLATFORM_ID) private platformId: Object,
+    @Optional() @Inject(SHELL_KEYCLOAK) private sharedKeycloak: Keycloak | null = null) {}
 
   initialize(): Promise<void> {
     return this.initialization ??= this.initializeSession();
@@ -19,6 +21,7 @@ export class AuthService {
 
   private async initializeSession(): Promise<void> {
     if (!isPlatformBrowser(this.platformId) || !this.keycloakMode) return;
+    if (this.sharedKeycloak) { this.keycloak = this.sharedKeycloak; return; }
     localStorage.removeItem('token');
     try {
       const { default: KeycloakAdapter } = await import('keycloak-js');
@@ -40,7 +43,7 @@ export class AuthService {
     if (!this.keycloakMode) return;
     await this.initialize();
     if (!this.keycloak || this.initializationError) throw new Error('Keycloak no disponible');
-    await this.keycloak.login({ redirectUri: window.location.origin + '/dashboard/miembros' });
+    await this.keycloak.login({ redirectUri: window.location.origin + (this.sharedKeycloak ? '/administracion/dashboard/miembros' : '/dashboard/miembros') });
   }
 
   setToken(token: string) {
@@ -70,6 +73,10 @@ export class AuthService {
     return this.keycloakMode ? !!this.keycloak?.authenticated : !!this.getToken();
   }
 
+  hasRole(role: string): boolean {
+    return this.keycloakMode && !!this.keycloak?.hasRealmRole(role);
+  }
+
   canManageMiembros(): boolean {
     return this.keycloakMode ? !!this.keycloak?.hasRealmRole('ADMINISTRADOR') : this.isLoggedIn();
   }
@@ -77,7 +84,7 @@ export class AuthService {
   async logout(): Promise<void> {
     if (isPlatformBrowser(this.platformId)) localStorage.removeItem('token');
     if (this.keycloakMode && this.keycloak) {
-      await this.keycloak.logout({ redirectUri: window.location.origin + '/login' });
+      await this.keycloak.logout({ redirectUri: window.location.origin + (this.sharedKeycloak ? '/' : '/login') });
       return;
     }
     await this.router.navigate(['/login']);

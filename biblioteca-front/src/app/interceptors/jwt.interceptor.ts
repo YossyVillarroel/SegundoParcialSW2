@@ -6,7 +6,8 @@ import { environment } from '../../environments/environment';
 
 export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
   // No enviar el token a Keycloak, KPIs ni otros destinos.
-  if (req.url !== environment.graphqlUrl && !req.url.startsWith(environment.apiUrl + '/api/')) return next(req);
+  if (req.url !== environment.graphqlUrl && !req.url.startsWith(environment.apiUrl + '/api/') &&
+      !req.url.startsWith(environment.accessControlUrl + '/miembros/')) return next(req);
   const auth = inject(AuthService);
   return from(auth.getAccessToken()).pipe(switchMap(token =>
     next(token ? req.clone({ setHeaders: { Authorization: 'Bearer ' + token } }) : req)

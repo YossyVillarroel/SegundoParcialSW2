@@ -8,9 +8,10 @@ import { UsuariosComponent } from './components/usuarios/usuarios.component';
 import { PrestamosComponent } from './components/prestamos/prestamos.component';
 import { QrGeneratorComponent } from './components/qr-generator/qr-generator.component';
 import { NavComponent } from './components/nav/nav.component';
+import { environment } from '../environments/environment';
 
 export const routes: Routes = [
-  { path: '', redirectTo: '/login', pathMatch: 'full' },
+  { path: '', redirectTo: 'shellMode' in environment && environment.shellMode ? '/dashboard/miembros' : '/login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   { path: 'registro', component: RegistroComponent, canActivate: [legacyRegistrationGuard] },
   {

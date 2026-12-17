@@ -1,3 +1,4 @@
+import { AccessControlService } from '../../services/access-control.service';
 import { AuthService } from '../../services/auth.service';
 import { of, throwError } from 'rxjs';
 import { MiembrosComponent } from './miembros.component';
@@ -6,16 +7,19 @@ import { NotificationService } from '../../services/notification.service';
 
 describe('Habilitaci?n de miembros', () => {
   let component: MiembrosComponent;
+  let access: jasmine.SpyObj<AccessControlService>;
   let auth: jasmine.SpyObj<AuthService>;
   let graphql: jasmine.SpyObj<GraphqlService>;
   let notifications: jasmine.SpyObj<NotificationService>;
 
   beforeEach(() => {
     graphql = jasmine.createSpyObj('GraphqlService', ['cambiarHabilitacionMiembro', 'getMiembros']);
-    notifications = jasmine.createSpyObj('NotificationService', ['showSuccess', 'showError']);
-    auth = jasmine.createSpyObj('AuthService', ['canManageMiembros']);
+    notifications = jasmine.createSpyObj('NotificationService', ['showSuccess', 'showError', 'showConfirm']);
+    auth = jasmine.createSpyObj('AuthService', ['canManageMiembros', 'hasRole']);
     auth.canManageMiembros.and.returnValue(true);
-    component = new MiembrosComponent(graphql, notifications, auth);
+    access = jasmine.createSpyObj('AccessControlService', ['issueQr']);
+    auth.hasRole.and.returnValue(true);
+    component = new MiembrosComponent(graphql, notifications, auth, access);
     component.miembros = [{ id: '1', nombre: 'Prueba', habilitado: false }];
   });
 
@@ -39,6 +43,32 @@ describe('Habilitaci?n de miembros', () => {
     component.cambiarHabilitacion(component.miembros[0]);
     expect(graphql.cambiarHabilitacionMiembro).not.toHaveBeenCalled();
     expect(component.miembros[0].habilitado).toBeFalse();
+  });
+
+  it('no emite QR sin administrador o al cancelar el reemplazo', () => {
+    auth.hasRole.and.returnValue(false);
+    component.emitirQr(component.miembros[0]);
+    expect(access.issueQr).not.toHaveBeenCalled();
+    auth.hasRole.and.returnValue(true);
+    notifications.showConfirm.and.returnValue(false);
+    component.emitirQr(component.miembros[0]);
+    expect(access.issueQr).not.toHaveBeenCalled();
+  });
+
+  it('informa errores de emision y libera el bloqueo', () => {
+    notifications.showConfirm.and.returnValue(true);
+    access.issueQr.and.returnValue(throwError(() => new Error('Servicio no disponible')));
+    component.emitirQr(component.miembros[0]);
+    expect(access.issueQr).toHaveBeenCalledWith('1');
+    expect(component.qrLoadingId).toBeNull();
+    expect(component.qrImage).toBe('');
+    expect(notifications.showError).toHaveBeenCalled();
+  });
+  it('no muestra un QR de una SAGA sin completar', () => {
+    notifications.showConfirm.and.returnValue(true);
+    access.issueQr.and.returnValue(of({ miembroId: '1', estado: 'PG_REGISTERED', qrCode: 'A'.repeat(43) }));
+    component.emitirQr(component.miembros[0]);
+    expect(component.qrImage).toBe('');expect(notifications.showError).toHaveBeenCalled();
   });
 
   it('conserva el estado y muestra el error cuando la mutation falla', () => {

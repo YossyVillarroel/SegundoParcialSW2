@@ -97,3 +97,59 @@ Keycloak usa start-dev y almacenamiento dev-file en keycloak_data. HTTP y el
 password grant de biblioteca-backend son solo para pruebas locales, no para
 Angular. Pendiente para produccion: HTTPS, configuracion y almacenamiento
 adecuados, retirada definitiva del login legacy y autorizacion del resto de API.
+
+## Crear una cuenta local propia de administrador
+
+Desde la raiz del repositorio, ejecutar un unico comando:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\keycloak\create-local-admin.ps1
+```
+
+Pide el usuario y despues la contrasena con Read-Host -AsSecureString. Si la
+cuenta existe, avisa sin pedir ni modificar su contrasena, estado o roles.
+La contrasena solo pasa por memoria y stdin privado a Node: no se usa en
+argumentos, salida, historial, variables de entorno o archivos. No se guarda
+una copia en .env.keycloak. El script usa las credenciales bootstrap ya existentes
+y la instancia local actual mediante el mismo connectAdmin de configure-angular.cjs.
+
+Crea la cuenta habilitada, asigna solo el rol realm ADMINISTRADOR de la aplicacion
+(no permisos de administracion global de Keycloak) y verifica ambos. Comprueba
+que registrationAllowed siga false sin editar el realm. Ante un conflicto de
+creacion, no altera la cuenta existente. Si falla la asignacion o verificacion,
+retira solo la cuenta cuyo ID devolvio su propia creacion; no modifica otras.
+No cambia contenedores ni volumenes.
+
+Referencia: [Keycloak Admin REST API](https://www.keycloak.org/docs-api/26.6.4/rest-api/).
+
+## Interfaz React de Control de Accesos
+
+Cliente publico biblioteca-control-accesos, Authorization Code + PKCE S256,
+retorno y logout http://localhost:4300/. Configurarlo en el realm existente con
+node keycloak/configure-access-web.cjs. React solo permite operar con OPERADOR;
+no cambia cuentas ni roles. Angular permanece en :4200 con GraphQL PostgreSQL
+en :8082 y la emision QR REST de NestJS en :3001. Ver control-accesos-web/README.md
+para despliegue, pruebas con camara simulada y pendientes de camara fisica.
+# Cliente de la raíz single-spa
+
+## Cuenta local OPERADOR
+
+Desde la raiz del repositorio:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\keycloak\create-local-operator.ps1
+```
+
+Reutiliza el creador existente, pide usuario y contrasena oculta y transmite la
+contrasena solo por stdin privado. No guarda contrasenas ni modifica cuentas
+existentes. Verifica cuenta activa, OPERADOR efectivo y ausencia de ADMINISTRADOR;
+conserva los roles tecnicos predeterminados de Keycloak. Comprueba registro publico
+desactivado sin editar el realm. Si falla la verificacion, retira solo su propia
+cuenta recien creada. La configuracion del creador ADMINISTRADOR permanece disponible.
+
+
+`node keycloak/configure-shell.cjs` actualiza únicamente `biblioteca-shell` en el
+realm existente: cliente público, Code + PKCE S256, URLs de retorno en 9000 y
+scope de los roles ADMINISTRADOR/OPERADOR. No modifica cuentas y verifica que el
+registro público siga desactivado. La raíz comparte su sesión en memoria con los
+tres módulos; ver `biblioteca-shell/README.md`.

@@ -5,3 +5,19 @@
 
 /biblioteca-front/test-results/
 /biblioteca-front/playwright-report/
+
+# Generated dependencies, build output and local credentials
+**/node_modules/
+**/vendor/
+**/dist/
+**/dist-single-spa/
+**/.cxx/
+**/__pycache__/
+**/.venv/
+**/venv/
+**/test-results/
+**/playwright-report/
+*.pem
+*.key
+*.jks
+*.keystore

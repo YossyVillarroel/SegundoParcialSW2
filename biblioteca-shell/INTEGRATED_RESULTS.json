@@ -1,0 +1,38 @@
+{
+  "camera": "simulada",
+  "graphql": "http://localhost:9000/api/gestion/graphql",
+  "graphql_backend": "http://localhost:8082/graphql",
+  "mutation": "cambiarHabilitacionMiembro",
+  "administration": {
+    "persisted": true,
+    "operator_denied": true
+  },
+  "access": {
+    "cnn_clean": "apta",
+    "cnn_degraded": "no_apta",
+    "cnn_offline_reload": true,
+    "pending_persisted": true,
+    "lost_response_retried": true,
+    "entry_replay_same_visit": true,
+    "visits": 1,
+    "movements": 2,
+    "exit_closed_same_visit": true
+  },
+  "analytics": {
+    "valid_before": 31,
+    "valid_with_fixture": 32,
+    "target_rows": 1,
+    "k_before": 4,
+    "k_with_fixture": 4,
+    "silhouette": 0.635755,
+    "occupancy_before": 1,
+    "occupancy_after": 1
+  },
+  "cleanup": {
+    "temporary_data_removed": true,
+    "dynamo_history_digest_unchanged": true,
+    "mongo_history_digest_unchanged": true,
+    "members_users_restored": true
+  },
+  "completed": true
+}

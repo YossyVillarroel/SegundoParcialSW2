@@ -1,0 +1,25 @@
+{
+  "name": "control-accesos-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "node scripts/prepare-quality.cjs && tsc --noEmit && vite build",
+    "build:single-spa": "node scripts/prepare-quality.cjs && tsc --noEmit && vite build --config vite.single-spa.config.ts",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "html5-qrcode": "2.3.8",
+    "keycloak-js": "26.2.5",
+    "onnxruntime-web": "1.22.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "vite": "8.3.7"
+  }
+}

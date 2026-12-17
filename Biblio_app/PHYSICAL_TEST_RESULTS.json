@@ -1,0 +1,130 @@
+{
+  "device": "Infinix X678B",
+  "package": "com.example.biblio_app.debug",
+  "camera": "fisica, manejada por el usuario",
+  "steps": {
+    "administration": {
+      "enabled": true,
+      "qr_issued_from_angular": true
+    },
+    "connectivity": {
+      "nest": {
+        "reachable": true
+      },
+      "keycloak": {
+        "reachable": true,
+        "issuerMatches": true
+      }
+    },
+    "login": {
+      "operator_test_account_verified": true,
+      "session_renewed_after_restart": true,
+      "usb_reconnection_recovered": true
+    },
+    "online_entry": {
+      "confirmed": true,
+      "visits": 1,
+      "events": 1
+    },
+    "online_exit": {
+      "confirmed": true,
+      "same_visit": true
+    },
+    "offline_block": {
+      "device_nest_unreachable": true,
+      "keycloak_reachable": true,
+      "host_nest_healthy": true
+    },
+    "offline_pending": {
+      "persisted_before_restart": true,
+      "no_new_server_visit": true,
+      "persisted_after_restart": true,
+      "same_operation_id": true
+    },
+    "offline_sync": {
+      "confirmed": true,
+      "second_visit_only_once": true
+    },
+    "final_exit": {
+      "confirmed": true,
+      "visits": 2,
+      "movements": 4
+    },
+    "focus": {
+      "physical_camera": true,
+      "blur_reported_by_user": true,
+      "no_local_operation_or_server_visit_while_blurred": true,
+      "clear_scan_confirmed": true
+    }
+  },
+  "previous": {
+    "local_rows": 5,
+    "pending": 3
+  },
+  "last_check": {
+    "local": [
+      {
+        "action": "ingreso",
+        "status": "confirmed",
+        "has_visit": true
+      },
+      {
+        "action": "egreso",
+        "status": "confirmed",
+        "has_visit": true
+      },
+      {
+        "action": "ingreso",
+        "status": "confirmed",
+        "has_visit": true
+      },
+      {
+        "action": "egreso",
+        "status": "confirmed",
+        "has_visit": true
+      }
+    ],
+    "server": {
+      "visits": 2,
+      "open": 0,
+      "movements": 4,
+      "receipts": 4
+    },
+    "phone": {
+      "scanner": false,
+      "pending": false,
+      "confirmed": true,
+      "login_active": true
+    }
+  },
+  "cleanup": {
+    "server_fixture_removed": true,
+    "mongo_history_unchanged": true,
+    "dynamo_history_unchanged": true,
+    "members_restored": true,
+    "previous_sqlite_rows_unchanged": true,
+    "new_local_confirmed_rows_retained": 4
+  },
+  "apk": {
+    "reused": true,
+    "version": "1.0.0-debug",
+    "matches_local_debug_apk": true,
+    "no_reinstall": true,
+    "no_data_cleared": true
+  },
+  "final_connectivity": {
+    "3001": {
+      "http200": true
+    },
+    "8180": {
+      "http200": true,
+      "issuerMatches": true
+    }
+  },
+  "final_phone": {
+    "test_session_closed": true,
+    "previous_pending_preserved": 3,
+    "new_confirmed_test_rows_retained": 4
+  },
+  "completed": true
+}

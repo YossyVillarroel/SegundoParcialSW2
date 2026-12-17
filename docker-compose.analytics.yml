@@ -1,0 +1,62 @@
+name: biblioteca-analitica
+x-analytics-env: &analytics-env
+  APP_ENV: local
+  APP_DEBUG: 'false'
+  DYNAMODB_ENDPOINT: http://dynamodb:8000
+  DYNAMODB_TABLE: biblioteca_accesos
+  AWS_ACCESS_KEY_ID: localdemo
+  AWS_SECRET_ACCESS_KEY: localdemo
+  AWS_DEFAULT_REGION: us-east-1
+  ACCESS_RABBIT_USER: ${ACCESS_RABBIT_USER:?Usa .env.control-accesos}
+  ACCESS_RABBIT_PASSWORD: ${ACCESS_RABBIT_PASSWORD:?Usa .env.control-accesos}
+  RABBITMQ_HOST: control-accesos-rabbitmq
+  KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/biblioteca
+  KEYCLOAK_JWK_SET_URI: http://biblioteca-keycloak:8080/realms/biblioteca/protocol/openid-connect/certs
+services:
+  dynamodb:
+    image: amazon/dynamodb-local@sha256:6ada631ec7aa5fc83446855eb17233e3dad184fec47477e8140c6c569cfe0c86
+    container_name: biblioteca-analytics-dynamodb
+    user: root
+    command: '-jar DynamoDBLocal.jar -sharedDb -dbPath /data'
+    volumes: [analytics_dynamo_data:/data]
+    networks: [analytics-private]
+    restart: unless-stopped
+  analytics-init:
+    build: ./analitica-reportes
+    image: biblioteca-analitica:local
+    environment: *analytics-env
+    command: [php, artisan, 'analytics:init']
+    networks: [analytics-private]
+    depends_on: [dynamodb]
+    restart: on-failure
+  analytics-api:
+    image: biblioteca-analitica:local
+    pull_policy: never
+    container_name: biblioteca-analytics-api
+    environment: *analytics-env
+    ports: ['127.0.0.1:8003:8000']
+    networks: [analytics-private, existing]
+    depends_on:
+      analytics-init: {condition: service_completed_successfully}
+    restart: unless-stopped
+  analytics-consumer:
+    image: biblioteca-analitica:local
+    pull_policy: never
+    container_name: biblioteca-analytics-consumer
+    environment: *analytics-env
+    command: [php, artisan, 'analytics:consume']
+    networks: [analytics-private, access-existing]
+    depends_on:
+      analytics-init: {condition: service_completed_successfully}
+    restart: unless-stopped
+    stop_grace_period: 45s
+networks:
+  analytics-private: {internal: true}
+  access-existing:
+    external: true
+    name: biblioteca-control-accesos_access-private
+  existing:
+    external: true
+    name: ${ACCESS_EXISTING_NETWORK:?Usa .env.control-accesos}
+volumes:
+  analytics_dynamo_data:

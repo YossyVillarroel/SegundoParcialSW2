@@ -2,6 +2,7 @@
 *.class
 *.log
 *.md
+!MOBILE_ACCESS.md
 *.pyc
 *.swp
 .DS_Store

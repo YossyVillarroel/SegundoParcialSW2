@@ -1,0 +1,115 @@
+{
+  "estado": "listo",
+  "fuente": "DynamoDB EVENT# (IngresoConfirmado/EgresoConfirmado)",
+  "zona_horaria": "America/La_Paz",
+  "semilla": 20261112,
+  "visitas_validas": 31,
+  "descartes": {
+    "reentregas_ignoradas": 0,
+    "visitas_abiertas_o_incompletas": 1,
+    "visitas_duplicadas": 3
+  },
+  "k": 4,
+  "silhouette": 0.660005,
+  "grupos": [
+    {
+      "grupo": 1,
+      "cantidad": 12,
+      "dias_frecuentes": [
+        {
+          "dia": "Martes",
+          "cantidad": 12
+        }
+      ],
+      "horarios_frecuentes": [
+        {
+          "franja": "13:00–14:00",
+          "cantidad": 12
+        }
+      ],
+      "duracion_mediana_minutos": 0.0026
+    },
+    {
+      "grupo": 2,
+      "cantidad": 8,
+      "dias_frecuentes": [
+        {
+          "dia": "Jueves",
+          "cantidad": 8
+        }
+      ],
+      "horarios_frecuentes": [
+        {
+          "franja": "12:00–13:00",
+          "cantidad": 8
+        }
+      ],
+      "duracion_mediana_minutos": 0.009
+    },
+    {
+      "grupo": 3,
+      "cantidad": 6,
+      "dias_frecuentes": [
+        {
+          "dia": "Martes",
+          "cantidad": 4
+        },
+        {
+          "dia": "Jueves",
+          "cantidad": 2
+        }
+      ],
+      "horarios_frecuentes": [
+        {
+          "franja": "13:00–14:00",
+          "cantidad": 4
+        },
+        {
+          "franja": "12:00–13:00",
+          "cantidad": 2
+        }
+      ],
+      "duracion_mediana_minutos": 0.0954
+    },
+    {
+      "grupo": 4,
+      "cantidad": 5,
+      "dias_frecuentes": [
+        {
+          "dia": "Martes",
+          "cantidad": 5
+        }
+      ],
+      "horarios_frecuentes": [
+        {
+          "franja": "03:00–04:00",
+          "cantidad": 5
+        }
+      ],
+      "duracion_mediana_minutos": 0.015
+    }
+  ],
+  "candidatos": [
+    {
+      "k": 2,
+      "silhouette": 0.441018
+    },
+    {
+      "k": 3,
+      "silhouette": 0.523945
+    },
+    {
+      "k": 4,
+      "silhouette": 0.660005
+    }
+  ],
+  "nota": "La fuente puede incluir fixtures históricos; no permite distinguirlos de otros eventos confirmados.",
+  "observaciones_distintas": 31,
+  "pruebas": [
+    "ADMINISTRADOR",
+    "OPERADOR",
+    "sin sesión 401",
+    "ocupación preservada"
+  ],
+  "procedencia_historica_no_clasificada": true
+}

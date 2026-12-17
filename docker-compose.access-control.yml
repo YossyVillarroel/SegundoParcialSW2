@@ -1,0 +1,90 @@
+name: biblioteca-control-accesos
+x-access-environment: &access-environment
+  MONGODB_URI: mongodb://${ACCESS_MONGO_USER}:${ACCESS_MONGO_PASSWORD}@mongo:27017/${ACCESS_MONGO_DATABASE}?authSource=admin&replicaSet=access-rs
+  MONGODB_DATABASE: ${ACCESS_MONGO_DATABASE}
+  SPRING_GRAPHQL_URL: http://biblio-back-postgres-test:8080/graphql
+  SPRING_QR_SAGA_URL: http://biblio-back-postgres-test:8080/api/qr-replacements
+  QR_SAGA_SECRET: ${QR_SAGA_SECRET:?Ejecuta control-accesos/scripts/init-local.cjs}
+  KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/biblioteca
+  KEYCLOAK_JWK_SET_URI: http://biblioteca-keycloak:8080/realms/biblioteca/protocol/openid-connect/certs
+  KEYCLOAK_AUDIENCE: biblioteca-backend
+  RABBITMQ_URL: amqp://${ACCESS_RABBIT_USER:?Configura .env.control-accesos}:${ACCESS_RABBIT_PASSWORD:?Configura .env.control-accesos}@rabbitmq:5672?heartbeat=10
+services:
+  rabbitmq:
+    image: rabbitmq:4.1-management
+    container_name: control-accesos-rabbitmq
+    hostname: control-accesos-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${ACCESS_RABBIT_USER:?Configura .env.control-accesos}
+      RABBITMQ_DEFAULT_PASS: ${ACCESS_RABBIT_PASSWORD:?Configura .env.control-accesos}
+    volumes: [access_rabbit_data:/var/lib/rabbitmq]
+    networks: [access-private]
+    healthcheck:
+      test: [CMD, rabbitmq-diagnostics, -q, ping]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+  mongo:
+    image: mongo:8.0
+    container_name: control-accesos-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${ACCESS_MONGO_USER:?Configura .env.control-accesos}
+      MONGO_INITDB_ROOT_PASSWORD: ${ACCESS_MONGO_PASSWORD:?Configura .env.control-accesos}
+    entrypoint: [bash, /opt/access/mongo-start.sh]
+    volumes:
+      - access_mongo_data:/data/db
+      - access_mongo_keyfile:/run/access-key
+      - ./control-accesos/scripts/mongo-start.sh:/opt/access/mongo-start.sh:ro
+    networks: [access-private]
+    healthcheck:
+      test: [CMD, mongosh, --quiet, --eval, 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  mongo-rs-init:
+    image: mongo:8.0
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${ACCESS_MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${ACCESS_MONGO_PASSWORD}
+    entrypoint: [mongosh, --quiet, --nodb, /opt/access/mongo-init.js]
+    volumes: [./control-accesos/scripts/mongo-init.js:/opt/access/mongo-init.js:ro]
+    networks: [access-private]
+    depends_on:
+      mongo: {condition: service_healthy}
+  control-accesos:
+    build: ./control-accesos
+    image: biblioteca-control-accesos:local
+    container_name: control-accesos
+    ports: ["127.0.0.1:3001:3000"]
+    environment: *access-environment
+    networks: [access-private, existing]
+    depends_on:
+      mongo:
+        condition: service_healthy
+      mongo-rs-init:
+        condition: service_completed_successfully
+    restart: unless-stopped
+  graphql-failure-test:
+    image: biblioteca-control-accesos:local
+    container_name: control-accesos-graphql-failure
+    profiles: [test]
+    ports: ["127.0.0.1:3002:3000"]
+    environment:
+      <<: *access-environment
+      SPRING_GRAPHQL_URL: http://127.0.0.1:65534/graphql
+    networks: [access-private, existing]
+    depends_on:
+      mongo:
+        condition: service_healthy
+networks:
+  access-private:
+    internal: true
+  existing:
+    external: true
+    name: ${ACCESS_EXISTING_NETWORK:?Configura la red de Keycloak existente}
+volumes:
+  access_mongo_data:
+  access_rabbit_data:
+  access_mongo_keyfile:

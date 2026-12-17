@@ -68,6 +68,24 @@
                   "with": "src/environments/environment.keycloak.ts"
                 }
               ]
+            },
+            "single-spa": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "ssr": false,
+              "prerender": false,
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.single-spa.ts"
+                }
+              ],
+              "browser": "src/main.single-spa.ts",
+              "tsConfig": "tsconfig.single-spa.json",
+              "outputPath": "dist/single-spa",
+              "outputHashing": "none",
+              "baseHref": "/administracion/"
             }
           },
           "defaultConfiguration": "production"

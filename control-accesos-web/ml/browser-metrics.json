@@ -1,0 +1,17 @@
+{
+  "test_images": 288,
+  "synthetic_only": true,
+  "pixel_max_abs_error": 0,
+  "probability_max_abs_error": 2.384185791015625e-7,
+  "confusion_matrix": [
+    [
+      144,
+      0
+    ],
+    [
+      0,
+      144
+    ]
+  ],
+  "onnx_sha256": "98048d3f9e8c9dbdeeaf3ab26ace970be1a79dee9ab4d6c8ca6d1b7984fefd20"
+}

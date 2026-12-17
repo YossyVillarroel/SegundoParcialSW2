@@ -30,3 +30,6 @@ h4 {
   color: #1976d2;
   margin: 20px 0 10px 0;
 }
+
+.member-qr-card { margin: 20px 0; max-width: 430px; }
+.member-qr-card img { display: block; max-width: 100%; height: auto; }

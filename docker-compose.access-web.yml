@@ -1,0 +1,8 @@
+name: biblioteca-control-accesos-web
+services:
+  react-access-web:
+    build: ./control-accesos-web
+    image: biblioteca-control-accesos-web:local
+    container_name: control-accesos-web
+    ports: ["127.0.0.1:4300:80"]
+    restart: unless-stopped

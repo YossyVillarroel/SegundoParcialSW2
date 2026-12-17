@@ -1,0 +1,18 @@
+name: biblioteca-single-spa
+services:
+  biblioteca-shell:
+    build:
+      context: .
+      dockerfile: biblioteca-shell/Dockerfile
+    image: biblioteca-single-spa:local
+    container_name: biblioteca-shell
+    ports: ['127.0.0.1:9000:80']
+    networks: [existing, analytics-existing]
+    restart: unless-stopped
+networks:
+  existing:
+    external: true
+    name: ${ACCESS_EXISTING_NETWORK:?Usa .env.control-accesos}
+  analytics-existing:
+    external: true
+    name: biblioteca-analitica_analytics-private
