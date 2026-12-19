@@ -1,0 +1,31 @@
+{
+  "name": "biblioteca-agente-mcp",
+  "version": "1.0.0",
+  "description": "Servidor MCP real y Agente Inteligente SGE (LangChain.js + Gemini) para la Plataforma de Biblioteca",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/agent-api/index.js",
+    "start:mcp": "node dist/mcp-server/server.js",
+    "dev": "tsx watch src/agent-api/index.ts",
+    "dev:mcp": "tsx src/mcp-server/server.ts",
+    "test:smoke": "node scripts/test-agente.mjs"
+  },
+  "dependencies": {
+    "@langchain/core": "^0.3.42",
+    "@langchain/google-genai": "^0.2.4",
+    "@modelcontextprotocol/sdk": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jose": "^6.0.10",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

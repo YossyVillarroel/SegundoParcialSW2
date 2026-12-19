@@ -5,7 +5,6 @@ import java.util.UUID;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
-import org.springframework.context.annotation.Profile;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -14,7 +13,6 @@ import org.springframework.security.access.AccessDeniedException;
 import java.util.Map;
 
 @RestController
-@Profile("postgres-test & keycloak")
 @RequestMapping("/api/qr-replacements")
 @PreAuthorize("hasRole('ADMINISTRADOR')")
 public class QrReplacementController {

@@ -1,6 +1,8 @@
 import { createApp, ref, onMounted, onUnmounted, h } from 'vue';
 import './style.css';
 import { VisitPatterns } from './VisitPatterns';
+import { GenerativeReports } from './GenerativeReports';
+import { MonitoringAlerts } from './MonitoringAlerts';
 let app;
 export async function bootstrap() {}
 export async function mount({domElement, session}) {
@@ -33,7 +35,9 @@ export async function mount({domElement, session}) {
       error.value?h('p',{role:'alert',class:'analytics-error'},error.value):null,
       h('p',{'data-testid':'occupancy-updated'},updated.value?'Actualizado: '+updated.value.toLocaleTimeString():'Sin actualización confirmada'),
       h('button',{onClick:refresh,disabled:loading.value},'Actualizar ocupación'),
-      h(VisitPatterns,{session})
+      h(VisitPatterns,{session}),
+      h(GenerativeReports,{session}),
+      h(MonitoringAlerts,{session})
     ]);
   }});
   app.mount(domElement);

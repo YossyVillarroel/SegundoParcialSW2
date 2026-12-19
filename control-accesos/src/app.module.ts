@@ -15,15 +15,20 @@ import { OutboxRelay } from './application/outbox.js';
 import { QrSagaOrchestrator } from './application/qr-saga.js';
 import { MongoQrSagaStore } from './adapters/out/mongo/qr-saga.repository.js';
 import { SpringQrParticipant } from './adapters/out/graphql/qr-participant.gateway.js';
+import { LaravelAnalyticsSagaParticipant } from './adapters/out/http/analytics-saga.gateway.js';
 @Module({
   controllers: [AccessController, MemberQrController, HealthController],
   providers: [KeycloakOperatorGuard, KeycloakAdministratorGuard, CryptoQrTokens,
     { provide: MongoQrSagaStore, useFactory: () => new MongoQrSagaStore(
       new MongoClient(required('MONGODB_URI'), { serverSelectionTimeoutMS: 5000 }), required('MONGODB_DATABASE')) },
     { provide: SpringQrParticipant, useFactory: () => new SpringQrParticipant(required('SPRING_QR_SAGA_URL')) },
-    { provide: QrSagaOrchestrator, inject: [MongoQrSagaStore, SpringQrParticipant, SpringMemberGateway],
-      useFactory: (store: MongoQrSagaStore, participant: SpringQrParticipant, members: SpringMemberGateway) =>
-        new QrSagaOrchestrator(store, participant, members, required('QR_SAGA_SECRET')) },
+    { provide: LaravelAnalyticsSagaParticipant, useFactory: () => {
+      const url = process.env.MS3_ANALYTICS_URL?.trim();
+      return url ? new LaravelAnalyticsSagaParticipant(url) : undefined;
+    } },
+    { provide: QrSagaOrchestrator, inject: [MongoQrSagaStore, SpringQrParticipant, SpringMemberGateway, LaravelAnalyticsSagaParticipant],
+      useFactory: (store: MongoQrSagaStore, participant: SpringQrParticipant, members: SpringMemberGateway, analytics?: LaravelAnalyticsSagaParticipant) =>
+        new QrSagaOrchestrator(store, participant, members, required('QR_SAGA_SECRET'), undefined, analytics) },
     { provide: RabbitPublisher, useFactory: () => new RabbitPublisher(required('RABBITMQ_URL')) },
     { provide: OutboxWorker, inject: [MongoVisitRepository, RabbitPublisher],
       useFactory: (store: MongoVisitRepository, publisher: RabbitPublisher) => new OutboxWorker(new OutboxRelay(store, publisher)) },

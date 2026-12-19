@@ -1,0 +1,48 @@
+{
+	email {$ACME_EMAIL:admin@example.com}
+}
+
+{$PUBLIC_DOMAIN} {
+	encode gzip zstd
+
+	# Keycloak SSO (bajo /auth con KC_HTTP_RELATIVE_PATH=/auth)
+	handle /auth* {
+		reverse_proxy keycloak:8080
+	}
+
+	# MS1 Gestión Empresarial (GraphQL directo + prefijos /api/gestion y /api/ms1)
+	handle /graphql* {
+		reverse_proxy biblio-back:8080
+	}
+	handle_path /api/gestion/* {
+		reverse_proxy biblio-back:8080
+	}
+	handle_path /api/ms1/* {
+		reverse_proxy biblio-back:8080
+	}
+
+	# MS2 Control de Accesos (NestJS REST + SAGA + Offline Sync)
+	handle_path /api/accesos/* {
+		reverse_proxy control-accesos:3000
+	}
+
+	# MS3 Analítica y Reportes (Laravel + DynamoDB + K-Means + Excel)
+	handle_path /api/analitica/* {
+		reverse_proxy analitica-reportes:8000
+	}
+
+	# Agente Inteligente SGE + Servidor MCP (LangChain.js + Gemini)
+	handle /api/agente/* {
+		reverse_proxy agente-mcp:3005
+	}
+
+	# Automatización n8n (N8N_PATH=/n8n/)
+	handle /n8n* {
+		reverse_proxy n8n:5678
+	}
+
+	# Fallback SPA: single-spa shell + microfrontends Angular, React y Vue
+	handle {
+		reverse_proxy biblioteca-shell:80
+	}
+}

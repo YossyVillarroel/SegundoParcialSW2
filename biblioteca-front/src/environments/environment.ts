@@ -7,4 +7,5 @@ export const environment = {
     apiUrl: 'http://localhost:8080',
     graphqlUrl: 'http://localhost:8080/graphql',
     kpisUrl: 'http://localhost:8000',
+    agentApiUrl: 'http://localhost:3005',
 };

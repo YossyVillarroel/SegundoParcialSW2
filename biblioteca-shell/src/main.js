@@ -1,7 +1,8 @@
 import {registerApplication,start,navigateToUrl,triggerAppChange,addErrorHandler} from 'single-spa';
 import Keycloak from 'keycloak-js';
 import './style.css';
-const keycloak=new Keycloak({url:'http://localhost:8180',realm:'biblioteca',clientId:'biblioteca-shell'});
+const keycloakUrl=(location.hostname==='localhost'||location.hostname==='127.0.0.1')?'http://localhost:8180':location.origin+'/auth';
+const keycloak=new Keycloak({url:keycloakUrl,realm:'biblioteca',clientId:'biblioteca-shell'});
 let offlineIdentity;
 try { const saved=JSON.parse(localStorage.getItem('biblioteca.offline-operator')||'null');
   if(saved&&typeof saved.id==='string'&&saved.id.length<255)offlineIdentity=saved;

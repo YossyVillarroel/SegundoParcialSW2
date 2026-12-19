@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 public class HabilitacionAuthorization {
     private final String mode;
 
-    public HabilitacionAuthorization(@Value("${biblioteca.security.mode:legacy}") String mode) {
+    public HabilitacionAuthorization(@Value("${biblioteca.security.mode:keycloak}") String mode) {
         this.mode = mode;
     }
 

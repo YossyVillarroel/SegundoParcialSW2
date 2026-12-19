@@ -1,6 +1,13 @@
 import { MongoClient, MongoServerError, type Collection } from 'mongodb';
 import type { OnModuleInit, OnModuleDestroy } from '@nestjs/common';
-import { SagaConflict, SagaDefinitiveFailure, type SagaStore, type QrSaga, type QrSagaState } from '../../../application/qr-saga.js';
+import {
+  SagaConflict,
+  SagaDefinitiveFailure,
+  type SagaStore,
+  type QrSaga,
+  type QrSagaState,
+  type SagaStepLog
+} from '../../../application/qr-saga.js';
 interface ActiveQr { _id: string; hash: string; updatedAt: Date; updatedBy: string; }
 export class MongoQrSagaStore implements SagaStore, OnModuleInit, OnModuleDestroy {
   private readonly sagas: Collection<QrSaga>;
@@ -47,13 +54,28 @@ export class MongoQrSagaStore implements SagaStore, OnModuleInit, OnModuleDestro
     const result = updated ?? await this.get(id);
     if (!result) throw new SagaConflict();return result;
   }
+  async appendStep(id: string, entry: SagaStepLog) {
+    await this.sagas.updateOne(
+      { _id: id },
+      { $push: { steps: entry }, $set: { updatedAt: new Date() } },
+      { writeConcern: { w: 'majority', j: true } }
+    );
+  }
   async activate(id: string) {
     const session = this.client.startSession();
     try {
       return await session.withTransaction(async () => {
         const saga = await this.sagas.findOne({ _id: id }, { session });
         if (!saga) throw new SagaConflict();
-        if (!(saga.state === 'PG_REGISTERED' || (saga.state === 'PREPARED' && saga.oldHash === null))) return saga;
+        if (
+          !(
+            saga.state === 'PG_REGISTERED' ||
+            saga.state === 'ANALYTICS_RECORDED' ||
+            (saga.state === 'PREPARED' && saga.oldHash === null)
+          )
+        ) {
+          return saga;
+        }
         const current = await this.qrs.findOne({ _id: saga.miembroId }, { session });
         if ((current?.hash ?? null) !== saga.oldHash || !saga.newHash) throw new SagaDefinitiveFailure();
         await this.qrs.updateOne({ _id: saga.miembroId }, { $set: {

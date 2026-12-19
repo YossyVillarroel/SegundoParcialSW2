@@ -4,23 +4,30 @@ import com.biblioteca.auth.dto.AuthResponseDTO;
 import com.biblioteca.auth.dto.LoginRequestDTO;
 import com.biblioteca.auth.dto.RegisterRequestDTO;
 import com.biblioteca.auth.service.AuthService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.GrantedAuthority;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
+
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
- * Controlador de autenticación
- * Generado automáticamente desde diagrama UML
+ * Controlador de autenticación y validación de sesión JWT
  */
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
 @Slf4j
 @Validated
-@CrossOrigin(origins = "*")
 public class AuthController {
 
     private final AuthService authService;
@@ -33,6 +40,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public ResponseEntity<AuthResponseDTO> register(@Valid @RequestBody RegisterRequestDTO request) {
         log.info("REST: Register attempt for {}", request.getEmail());
         AuthResponseDTO response = authService.register(request);
@@ -40,7 +48,21 @@ public class AuthController {
     }
 
     @GetMapping("/validate")
-    public ResponseEntity<String> validateToken() {
-        return ResponseEntity.ok("Token válido");
+    public ResponseEntity<Map<String, Object>> validateToken(Authentication authentication) {
+        if (authentication == null || !authentication.isAuthenticated()
+                || authentication instanceof AnonymousAuthenticationToken) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of("valid", false, "error", "Token JWT requerido o inválido"));
+        }
+
+        List<String> roles = authentication.getAuthorities().stream()
+            .map(GrantedAuthority::getAuthority)
+            .collect(Collectors.toList());
+
+        return ResponseEntity.ok(Map.of(
+            "valid", true,
+            "subject", authentication.getName(),
+            "authorities", roles
+        ));
     }
 }

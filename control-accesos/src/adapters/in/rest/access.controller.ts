@@ -1,5 +1,5 @@
 import { Body, Controller, Get, Header, HttpCode, Param, Post, Req, UseGuards, ServiceUnavailableException } from '@nestjs/common';
-import { IsString, Matches, IsOptional, IsUUID } from 'class-validator';
+import { IsString, Matches, IsOptional, IsUUID, IsIn } from 'class-validator';
 import { BadRequestException } from '@nestjs/common';
 import { createHash } from 'node:crypto';
 import { randomUUID } from 'node:crypto';
@@ -13,6 +13,9 @@ export class QrIssueBody {
   @IsOptional()
   @IsUUID('4')
   sagaId?: string;
+  @IsOptional()
+  @IsIn(['T2', 'T3'])
+  simulateFailureStep?: 'T2' | 'T3';
 }
 export class QrBody {
   @IsOptional()
@@ -61,11 +64,15 @@ export class MemberQrController {
   @Header('Cache-Control', 'no-store')
   async issueQr(@Param() params: MemberIdParam, @Body() body: QrIssueBody, @Req() request: OperatorRequest) {
     const sagaId = body?.sagaId ?? randomUUID();
-    try { return await this.issue.execute(sagaId, params.miembroId, request.operator); }
+    try {
+      return await this.issue.execute(sagaId, params.miembroId, request.operator, {
+        simulateFailureStep: body?.simulateFailureStep
+      });
+    }
     catch (error) {
       const saved = await this.sagas.get(sagaId);
-      const response = { sagaId, estado: saved?.state ?? 'PENDING', message:
-        error instanceof SagaCancelled ? 'Reemplazo cancelado. El QR anterior sigue vigente.' :
+      const response = { sagaId, estado: saved?.state ?? 'PENDING', steps: saved?.steps ?? [], message:
+        error instanceof SagaCancelled ? 'Reemplazo cancelado y compensado. El QR anterior sigue vigente.' :
         error instanceof SagaConflict ? 'Conflicto de SAGA o reemplazo pendiente. No se entrega ningun QR.' :
         'Reemplazo sin confirmar. Reintenta con el mismo sagaId.' };
       if (error instanceof SagaConflict || error instanceof SagaCancelled) throw new ConflictException(response);
@@ -77,7 +84,7 @@ export class MemberQrController {
   async status(@Param() params: QrSagaParams) {
     const saved = await this.sagas.get(params.sagaId);
     if (!saved || saved.miembroId !== params.miembroId) throw new ConflictException('SAGA no disponible para este miembro.');
-    return { sagaId: saved._id, miembroId: saved.miembroId, estado: saved.state };
+    return { sagaId: saved._id, miembroId: saved.miembroId, estado: saved.state, steps: saved.steps ?? [] };
   }
 }
 @Controller('health')

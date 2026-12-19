@@ -8,6 +8,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
@@ -19,10 +20,10 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/acceso-biblioteca")
+@PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
 @RequiredArgsConstructor
 @Slf4j
 @Validated
-@CrossOrigin(origins = "*")
 public class AccesoBibliotecaController {
 
     private final AccesoBibliotecaService accesoBibliotecaService;

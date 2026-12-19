@@ -6,4 +6,5 @@ export const environment = {
     apiUrl: '${API_URL}' || 'http://localhost:8080',
     graphqlUrl: '${GRAPHQL_URL}' || 'http://localhost:8080/graphql',
     kpisUrl: '${KPIS_URL}' || 'http://localhost:8000',
+    agentApiUrl: '${AGENT_API_URL}' || 'http://localhost:3005',
 };

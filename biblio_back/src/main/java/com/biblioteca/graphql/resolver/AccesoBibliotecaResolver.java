@@ -9,6 +9,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 
 import java.time.LocalDateTime;
@@ -31,6 +32,7 @@ public class AccesoBibliotecaResolver {
      * Obtener todos los accesos
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<AccesoBibliotecaResponseDTO> accesos() {
         log.debug("GraphQL: Obteniendo todos los accesos");
         return accesoBibliotecaService.findAll();
@@ -40,6 +42,7 @@ public class AccesoBibliotecaResolver {
      * Obtener acceso por ID
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public AccesoBibliotecaResponseDTO acceso(@Argument String id) {
         log.debug("GraphQL: Obteniendo acceso con ID: {}", id);
         Long idLong = Long.parseLong(id);
@@ -50,6 +53,7 @@ public class AccesoBibliotecaResolver {
      * Verificar si un miembro está dentro de la biblioteca
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public Boolean miembroEstaAdentro(@Argument String miembroId) {
         log.debug("GraphQL: Verificando si miembro {} está adentro", miembroId);
         Long miembroIdLong = Long.parseLong(miembroId);
@@ -60,6 +64,7 @@ public class AccesoBibliotecaResolver {
      * Obtener miembros actualmente dentro de la biblioteca
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<AccesoBibliotecaResponseDTO> miembrosAdentro() {
         log.debug("GraphQL: Obteniendo miembros actualmente dentro");
         return accesoBibliotecaService.obtenerMiembrosAdentro();
@@ -69,6 +74,7 @@ public class AccesoBibliotecaResolver {
      * Obtener historial de accesos de un miembro
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<AccesoBibliotecaResponseDTO> historialMiembro(@Argument String miembroId) {
         log.debug("GraphQL: Obteniendo historial de accesos para miembro {}", miembroId);
         Long miembroIdLong = Long.parseLong(miembroId);
@@ -79,6 +85,7 @@ public class AccesoBibliotecaResolver {
      * Obtener reporte de accesos por fechas
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<AccesoBibliotecaResponseDTO> reporteAccesos(
             @Argument String fechaInicio,
             @Argument String fechaFin) {
@@ -100,6 +107,7 @@ public class AccesoBibliotecaResolver {
      * Crear nuevo acceso (CRUD básico)
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public AccesoBibliotecaResponseDTO crearAcceso(@Argument AccesoBibliotecaRequestDTO input) {
         log.info("GraphQL: Creando nuevo acceso: {}", input);
         return accesoBibliotecaService.create(input);
@@ -109,6 +117,7 @@ public class AccesoBibliotecaResolver {
      * Actualizar acceso existente (CRUD básico)
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public AccesoBibliotecaResponseDTO actualizarAcceso(@Argument String id, @Argument AccesoBibliotecaRequestDTO input) {
         log.info("GraphQL: Actualizando acceso con ID: {}", id);
         Long idLong = Long.parseLong(id);
@@ -119,6 +128,7 @@ public class AccesoBibliotecaResolver {
      * Eliminar acceso (CRUD básico)
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Boolean eliminarAcceso(@Argument String id) {
         log.info("GraphQL: Eliminando acceso con ID: {}", id);
         try {
@@ -138,6 +148,7 @@ public class AccesoBibliotecaResolver {
      * Usado por la web administrativa
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public String generarCodigoQR() {
         log.info("GraphQL: Generando código QR");
         return accesoBibliotecaService.generarCodigoQR();
@@ -148,6 +159,7 @@ public class AccesoBibliotecaResolver {
      * Llamado desde la app móvil Flutter
      */
     @MutationMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public IngresoEgresoResponseDTO registrarIngreso(@Argument String miembroId, @Argument String codigoQr) {
         log.info("GraphQL: Registrando ingreso - MiembroId: {}, CodigoQR: {}", miembroId, codigoQr);
         
@@ -170,6 +182,7 @@ public class AccesoBibliotecaResolver {
      * Llamado desde la app móvil Flutter
      */
     @MutationMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public IngresoEgresoResponseDTO registrarEgreso(@Argument String miembroId, @Argument String codigoQr) {
         log.info("GraphQL: Registrando egreso - MiembroId: {}, CodigoQR: {}", miembroId, codigoQr);
         

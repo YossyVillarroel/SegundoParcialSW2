@@ -1,0 +1,29 @@
+name: biblioteca-agente-mcp
+services:
+  agente-mcp:
+    build:
+      context: ./agente-mcp
+      dockerfile: Dockerfile
+    image: biblioteca-agente-mcp:local
+    container_name: biblioteca-agente-mcp
+    env_file:
+      - ./agente-mcp/.env
+    environment:
+      PORT: 3005
+      MS1_GRAPHQL_URL: http://biblio-back-postgres-test:8080/graphql
+      MS2_ACCESS_URL: http://control-accesos:3000
+      MS3_ANALYTICS_URL: http://biblioteca-analytics-api:8000
+      KEYCLOAK_ISSUER_URI: http://localhost:8180/realms/biblioteca
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/realms/biblioteca/protocol/openid-connect/certs
+      KEYCLOAK_AUDIENCE: biblioteca-backend
+    ports: ['127.0.0.1:3005:3005']
+    networks: [existing, analytics-existing]
+    restart: unless-stopped
+
+networks:
+  existing:
+    external: true
+    name: ${ACCESS_EXISTING_NETWORK:?Usa --env-file .env.control-accesos}
+  analytics-existing:
+    external: true
+    name: biblioteca-analitica_analytics-private

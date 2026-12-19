@@ -1,0 +1,158 @@
+{
+  "name": "Biblioteca - Reportes Generativos Automáticos + Excel (MS3)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 20,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "c2b3d4e5-0002-4000-8000-000000000001",
+      "name": "Reporte Diario 20:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 220]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reporte-automatico-prueba",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "c2b3d4e5-0002-4000-8000-000000000002",
+      "name": "Webhook Prueba Manual",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 400],
+      "webhookId": "reporte-automatico-prueba"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.MS3_ANALYTICS_URL || 'http://host.docker.internal:8003') + '/reportes' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $env.N8N_API_KEY || 'biblioteca-n8n-local-key' }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ tipoReporte: $json.body?.tipoReporte || 'diario', fechaInicio: $json.body?.fechaInicio || undefined, fechaFin: $json.body?.fechaFin || undefined }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "c2b3d4e5-0002-4000-8000-000000000003",
+      "name": "Generar Reporte IA en MS3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ ($env.MS3_ANALYTICS_URL || 'http://host.docker.internal:8003') + '/reportes/' + $json.idReporte + '/exportar?formato=xlsx' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $env.N8N_API_KEY || 'biblioteca-n8n-local-key' }}"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "reporte_xlsx"
+            }
+          },
+          "timeout": 20000
+        }
+      },
+      "id": "c2b3d4e5-0002-4000-8000-000000000004",
+      "name": "Descargar Excel (.xlsx) desde MS3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [740, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const report = $('Generar Reporte IA en MS3').first().json;\nconst bin = $input.first().binary?.reporte_xlsx;\nreturn [{\n  json: {\n    pipeline: 'workflow-reportes-automaticos',\n    estado: 'COMPLETADO',\n    idReporte: report.idReporte,\n    tipoReporte: report.tipoReporte,\n    iaUsada: report.iaUsada,\n    archivoExcel: bin?.fileName || `reporte-${report.idReporte}.xlsx`,\n    mimeType: bin?.mimeType || 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',\n    archivoDescargado: Boolean(bin),\n    fechaGeneracion: report.fechaGeneracion\n  }\n}];"
+      },
+      "id": "c2b3d4e5-0002-4000-8000-000000000005",
+      "name": "Confirmar Pipeline Completado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1000, 300]
+    }
+  ],
+  "connections": {
+    "Reporte Diario 20:00": {
+      "main": [
+        [
+          {
+            "node": "Generar Reporte IA en MS3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Prueba Manual": {
+      "main": [
+        [
+          {
+            "node": "Generar Reporte IA en MS3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generar Reporte IA en MS3": {
+      "main": [
+        [
+          {
+            "node": "Descargar Excel (.xlsx) desde MS3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Descargar Excel (.xlsx) desde MS3": {
+      "main": [
+        [
+          {
+            "node": "Confirmar Pipeline Completado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1"
+}

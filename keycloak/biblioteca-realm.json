@@ -67,10 +67,12 @@
         "http://localhost:4200/",
         "http://localhost:4200/login",
         "http://localhost:4200/dashboard",
-        "http://localhost:4200/dashboard/*"
+        "http://localhost:4200/dashboard/*",
+        "https://${PUBLIC_DOMAIN}/*"
       ],
       "webOrigins": [
-        "http://localhost:4200"
+        "http://localhost:4200",
+        "https://${PUBLIC_DOMAIN}"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
@@ -219,14 +221,16 @@
         "http://localhost:9000/administracion",
         "http://localhost:9000/administracion/*",
         "http://localhost:9000/accesos",
-        "http://localhost:9000/analitica"
+        "http://localhost:9000/analitica",
+        "https://${PUBLIC_DOMAIN}/*"
       ],
       "webOrigins": [
-        "http://localhost:9000"
+        "http://localhost:9000",
+        "https://${PUBLIC_DOMAIN}"
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256",
-        "post.logout.redirect.uris": "http://localhost:9000/"
+        "post.logout.redirect.uris": "http://localhost:9000/##https://${PUBLIC_DOMAIN}/*"
       },
       "defaultClientScopes": [
         "basic",

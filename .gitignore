@@ -1,6 +1,7 @@
 .env
 .env.*
 !.env.example
+!.env.cloud.example
 /Biblio_KPIs/data/csv/
 
 /biblioteca-front/test-results/

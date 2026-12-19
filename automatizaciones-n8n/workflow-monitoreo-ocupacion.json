@@ -1,0 +1,170 @@
+{
+  "name": "Biblioteca - Monitoreo de Ocupación y Alertas (MS3)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "b1a2c3d4-0001-4000-8000-000000000001",
+      "name": "Cada 15 Minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 220]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "monitoreo-ocupacion-prueba",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "b1a2c3d4-0001-4000-8000-000000000002",
+      "name": "Webhook Prueba Manual",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [220, 400],
+      "webhookId": "monitoreo-ocupacion-prueba"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ ($env.MS3_ANALYTICS_URL || 'http://host.docker.internal:8003') + '/alertas/evaluar' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-N8N-API-KEY",
+              "value": "={{ $env.N8N_API_KEY || 'biblioteca-n8n-local-key' }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "b1a2c3d4-0001-4000-8000-000000000003",
+      "name": "Evaluar Reglas en MS3",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-hay-alertas",
+              "leftValue": "={{ $json.hayAlertas }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b1a2c3d4-0001-4000-8000-000000000004",
+      "name": "¿Se Dispararon Alertas?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst alertas = Array.isArray(data.alertasDisparadas) ? data.alertasDisparadas : [];\nconst resumen = alertas.map(a => `[${a.nombreRegla}] ${a.mensaje} -> ${a.canalNotificacion} (${a.destinatario})`);\nconsole.log('[n8n][ALERTA_OCUPACION]', JSON.stringify({ ocupacionActual: data.ocupacionActual, alertas: resumen }));\nreturn [{\n  json: {\n    pipeline: 'workflow-monitoreo-ocupacion',\n    estado: 'ALERTA_NOTIFICADA',\n    ocupacionActual: data.ocupacionActual,\n    alertasDisparadasCount: alertas.length,\n    resumenNotificaciones: resumen,\n    evaluadoEn: data.evaluadoEn\n  }\n}];"
+      },
+      "id": "b1a2c3d4-0001-4000-8000-000000000005",
+      "name": "Registrar y Notificar Alerta",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 220]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nreturn [{\n  json: {\n    pipeline: 'workflow-monitoreo-ocupacion',\n    estado: 'SIN_ALERTAS',\n    ocupacionActual: data.ocupacionActual,\n    reglasActivasEvaluadas: data.reglasActivasEvaluadas,\n    evaluadoEn: data.evaluadoEn\n  }\n}];"
+      },
+      "id": "b1a2c3d4-0001-4000-8000-000000000006",
+      "name": "Sin Alertas Activas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [980, 400]
+    }
+  ],
+  "connections": {
+    "Cada 15 Minutos": {
+      "main": [
+        [
+          {
+            "node": "Evaluar Reglas en MS3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Prueba Manual": {
+      "main": [
+        [
+          {
+            "node": "Evaluar Reglas en MS3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evaluar Reglas en MS3": {
+      "main": [
+        [
+          {
+            "node": "¿Se Dispararon Alertas?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Se Dispararon Alertas?": {
+      "main": [
+        [
+          {
+            "node": "Registrar y Notificar Alerta",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sin Alertas Activas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1"
+}

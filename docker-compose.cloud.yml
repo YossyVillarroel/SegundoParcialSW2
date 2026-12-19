@@ -1,0 +1,354 @@
+name: biblioteca-cloud
+
+services:
+  # =========================================================================
+  # 1. REVERSE PROXY HTTPS AUTOMÁTICO (ÚNICO PUNTO DE ENTRADA: 80 / 443)
+  # =========================================================================
+  caddy:
+    image: caddy:2.9-alpine
+    container_name: biblioteca-caddy
+    ports:
+      - '80:80'
+      - '443:443'
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Define PUBLIC_DOMAIN en .env.cloud}
+      ACME_EMAIL: ${ACME_EMAIL:-admin@example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [biblioteca-net]
+    depends_on:
+      biblioteca-shell: { condition: service_started }
+      keycloak: { condition: service_healthy }
+      biblio-back: { condition: service_started }
+      control-accesos: { condition: service_started }
+      analitica-reportes: { condition: service_started }
+      agente-mcp: { condition: service_started }
+      n8n: { condition: service_started }
+    restart: unless-stopped
+
+  # =========================================================================
+  # 2. MICROFRONTENDS (SINGLE-SPA + ANGULAR + REACT + VUE)
+  # =========================================================================
+  biblioteca-shell:
+    build:
+      context: .
+      dockerfile: biblioteca-shell/Dockerfile
+    image: biblioteca-shell:cloud
+    container_name: biblioteca-shell
+    volumes:
+      - ./biblioteca-shell/nginx.cloud.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [biblioteca-net]
+    restart: unless-stopped
+
+  # =========================================================================
+  # 3. BASE DE DATOS RELACIONAL (POSTGRESQL 16: 'biblioteca' + 'keycloak')
+  # =========================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: biblioteca-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-biblioteca}
+      POSTGRES_USER: ${POSTGRES_USER:-biblioteca}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env.cloud}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./deploy/postgres-init.sql:/docker-entrypoint-initdb.d/01-create-keycloak-db.sql:ro
+    networks: [biblioteca-net]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-biblioteca} -d ${POSTGRES_DB:-biblioteca}']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # =========================================================================
+  # 4. SEGURIDAD Y SSO (KEYCLOAK CON BD POSTGRESQL PERSISTENTE)
+  # =========================================================================
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    container_name: biblioteca-keycloak
+    command:
+      - start
+      - --import-realm
+      - --http-enabled=true
+      - --hostname-strict=false
+      - --proxy-headers=xforwarded
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: ${POSTGRES_USER:-biblioteca}
+      KC_DB_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env.cloud}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Define KEYCLOAK_ADMIN_PASSWORD en .env.cloud}
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HOSTNAME: https://${PUBLIC_DOMAIN}/auth
+      KC_HEALTH_ENABLED: 'true'
+      JAVA_OPTS_APPEND: '-Xmx512m'
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Define PUBLIC_DOMAIN en .env.cloud}
+      KEYCLOAK_TEST_ADMIN_PASSWORD: ${KEYCLOAK_TEST_ADMIN_PASSWORD:?Define KEYCLOAK_TEST_ADMIN_PASSWORD en .env.cloud}
+      KEYCLOAK_TEST_OPERATOR_PASSWORD: ${KEYCLOAK_TEST_OPERATOR_PASSWORD:?Define KEYCLOAK_TEST_OPERATOR_PASSWORD en .env.cloud}
+    volumes:
+      - ./keycloak/biblioteca-realm.json:/opt/keycloak/data/import/biblioteca-realm.json:ro
+    networks: [biblioteca-net]
+    depends_on:
+      postgres: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD-SHELL', 'exec 3<>/dev/tcp/127.0.0.1/9000 && echo -e "GET /auth/health/ready HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n\r\n" >&3 && grep -q "UP" <&3']
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+
+  # =========================================================================
+  # 5. MS1 GESTIÓN EMPRESARIAL (JAVA 17 + SPRING BOOT + GRAPHQL + POSTGRES)
+  # =========================================================================
+  biblio-back:
+    build:
+      context: ./biblio_back
+      dockerfile: Dockerfile
+    image: biblioteca-ms1:cloud
+    container_name: biblioteca-ms1
+    environment:
+      JAVA_OPTS: '-Xmx512m'
+      DATABASE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-biblioteca}
+      DATABASE_USERNAME: ${POSTGRES_USER:-biblioteca}
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD en .env.cloud}
+      BIBLIOTECA_SECURITY_MODE: keycloak
+      KEYCLOAK_ISSUER_URI: https://${PUBLIC_DOMAIN}/auth/realms/biblioteca
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/auth/realms/biblioteca/protocol/openid-connect/certs
+      KEYCLOAK_AUDIENCE: biblioteca-backend
+      CORS_ALLOWED_ORIGINS: https://${PUBLIC_DOMAIN}
+    networks: [biblioteca-net]
+    depends_on:
+      postgres: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
+    healthcheck:
+      test: ['CMD-SHELL', 'wget -qO- http://127.0.0.1:8080/health >/dev/null 2>&1 || exit 1']
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 25s
+    restart: unless-stopped
+
+  # =========================================================================
+  # 6. MENSAJERÍA (RABBITMQ) + MONGODB REPLICA SET PARA MS2
+  # =========================================================================
+  rabbitmq:
+    image: rabbitmq:4.1-management-alpine
+    container_name: biblioteca-rabbitmq
+    hostname: control-accesos-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Define RABBITMQ_USER en .env.cloud}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Define RABBITMQ_PASSWORD en .env.cloud}
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks: [biblioteca-net]
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', '-q', 'ping']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:8.0
+    container_name: biblioteca-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?Define MONGO_USER en .env.cloud}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Define MONGO_PASSWORD en .env.cloud}
+    entrypoint: [bash, /opt/access/mongo-start.sh]
+    volumes:
+      - mongo_data:/data/db
+      - mongo_keyfile:/run/access-key
+      - ./control-accesos/scripts/mongo-start.sh:/opt/access/mongo-start.sh:ro
+    networks: [biblioteca-net]
+    healthcheck:
+      test: ['CMD', 'mongosh', '--quiet', '--eval', 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  mongo-rs-init:
+    image: mongo:8.0
+    container_name: biblioteca-mongo-init
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:?Define MONGO_USER en .env.cloud}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:?Define MONGO_PASSWORD en .env.cloud}
+    entrypoint: [mongosh, --quiet, --nodb, /opt/access/mongo-init.js]
+    volumes:
+      - ./control-accesos/scripts/mongo-init.js:/opt/access/mongo-init.js:ro
+    networks: [biblioteca-net]
+    depends_on:
+      mongo: { condition: service_healthy }
+    restart: 'no'
+
+  # =========================================================================
+  # 7. MS2 CONTROL DE ACCESOS (NESTJS + HEXAGONAL + OUTBOX + SAGA 3 MS)
+  # =========================================================================
+  control-accesos:
+    build:
+      context: ./control-accesos
+      dockerfile: Dockerfile
+    image: biblioteca-ms2:cloud
+    container_name: biblioteca-ms2
+    environment:
+      MONGODB_URI: mongodb://${MONGO_USER}:${MONGO_PASSWORD}@mongo:27017/${MONGO_DATABASE:-control_accesos}?authSource=admin&replicaSet=access-rs
+      MONGODB_DATABASE: ${MONGO_DATABASE:-control_accesos}
+      SPRING_GRAPHQL_URL: http://biblio-back:8080/graphql
+      SPRING_QR_SAGA_URL: http://biblio-back:8080/api/qr-replacements
+      MS3_ANALYTICS_URL: http://analitica-reportes:8000
+      QR_SAGA_SECRET: ${QR_SAGA_SECRET:?Define QR_SAGA_SECRET (64+ hex) en .env.cloud}
+      KEYCLOAK_ISSUER_URI: https://${PUBLIC_DOMAIN}/auth/realms/biblioteca
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/auth/realms/biblioteca/protocol/openid-connect/certs
+      KEYCLOAK_AUDIENCE: biblioteca-backend
+      RABBITMQ_URL: amqp://${RABBITMQ_USER}:${RABBITMQ_PASSWORD}@rabbitmq:5672?heartbeat=10
+    networks: [biblioteca-net]
+    depends_on:
+      mongo: { condition: service_healthy }
+      mongo-rs-init: { condition: service_completed_successfully }
+      rabbitmq: { condition: service_healthy }
+      keycloak: { condition: service_healthy }
+    restart: unless-stopped
+
+  # =========================================================================
+  # 8. DYNAMODB LOCAL + MS3 ANALÍTICA Y REPORTES (API + WORKER RABBITMQ)
+  # =========================================================================
+  dynamodb-local:
+    image: amazon/dynamodb-local:2.5.4
+    container_name: biblioteca-dynamodb
+    user: root
+    command: '-jar DynamoDBLocal.jar -sharedDb -dbPath /data'
+    volumes:
+      - dynamodb_data:/data
+    networks: [biblioteca-net]
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -s http://127.0.0.1:8000/ >/dev/null 2>&1 || exit 1']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  analitica-init:
+    build:
+      context: ./analitica-reportes
+      dockerfile: Dockerfile
+    image: biblioteca-ms3:cloud
+    container_name: biblioteca-ms3-init
+    command: [php, artisan, 'analytics:init']
+    environment: &ms3-env
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      DYNAMODB_ENDPOINT: http://dynamodb-local:8000
+      DYNAMODB_TABLE: biblioteca_accesos
+      AWS_ACCESS_KEY_ID: localdemo
+      AWS_SECRET_ACCESS_KEY: localdemo
+      AWS_DEFAULT_REGION: us-east-1
+      RABBITMQ_HOST: rabbitmq
+      ACCESS_RABBIT_USER: ${RABBITMQ_USER:?Define RABBITMQ_USER en .env.cloud}
+      ACCESS_RABBIT_PASSWORD: ${RABBITMQ_PASSWORD:?Define RABBITMQ_PASSWORD en .env.cloud}
+      KEYCLOAK_ISSUER_URI: https://${PUBLIC_DOMAIN}/auth/realms/biblioteca
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/auth/realms/biblioteca/protocol/openid-connect/certs
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Define GEMINI_API_KEY en .env.cloud}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      N8N_API_KEY: ${N8N_API_KEY:?Define N8N_API_KEY en .env.cloud}
+    networks: [biblioteca-net]
+    depends_on:
+      dynamodb-local: { condition: service_healthy }
+    restart: on-failure
+
+  analitica-reportes:
+    image: biblioteca-ms3:cloud
+    container_name: biblioteca-ms3-api
+    # Servidor PHP CLI multi-worker (4 procesos prefork en Linux, liviano en RAM para VM de 8 GB)
+    command: [sh, -c, 'PHP_CLI_SERVER_WORKERS=4 exec php -S 0.0.0.0:8000 -t public']
+    environment: *ms3-env
+    networks: [biblioteca-net]
+    depends_on:
+      analitica-init: { condition: service_completed_successfully }
+      keycloak: { condition: service_healthy }
+    restart: unless-stopped
+
+  analitica-worker:
+    image: biblioteca-ms3:cloud
+    container_name: biblioteca-ms3-worker
+    command: [php, artisan, 'analytics:consume']
+    environment: *ms3-env
+    networks: [biblioteca-net]
+    depends_on:
+      analitica-init: { condition: service_completed_successfully }
+      rabbitmq: { condition: service_healthy }
+    stop_grace_period: 45s
+    restart: unless-stopped
+
+  # =========================================================================
+  # 9. AGENTE INTELIGENTE SGE + SERVIDOR MCP (LANGCHAIN.JS + GEMINI)
+  # =========================================================================
+  agente-mcp:
+    build:
+      context: ./agente-mcp
+      dockerfile: Dockerfile
+    image: biblioteca-agente-mcp:cloud
+    container_name: biblioteca-agente-mcp
+    environment:
+      PORT: 3005
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Define GEMINI_API_KEY en .env.cloud}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      MS1_GRAPHQL_URL: http://biblio-back:8080/graphql
+      MS2_ACCESS_URL: http://control-accesos:3000
+      MS3_ANALYTICS_URL: http://analitica-reportes:8000
+      KEYCLOAK_ISSUER_URI: https://${PUBLIC_DOMAIN}/auth/realms/biblioteca
+      KEYCLOAK_JWK_SET_URI: http://keycloak:8080/auth/realms/biblioteca/protocol/openid-connect/certs
+      KEYCLOAK_AUDIENCE: biblioteca-backend
+      CORS_ORIGINS: https://${PUBLIC_DOMAIN}
+      N8N_ALERT_WEBHOOK_URL: http://n8n:5678/n8n/webhook/monitoreo-ocupacion-prueba
+    networks: [biblioteca-net]
+    depends_on:
+      keycloak: { condition: service_healthy }
+      biblio-back: { condition: service_started }
+      control-accesos: { condition: service_started }
+      analitica-reportes: { condition: service_started }
+    restart: unless-stopped
+
+  # =========================================================================
+  # 10. AUTOMATIZACIÓN PIPELINES (n8n BAJO /n8n/)
+  # =========================================================================
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: biblioteca-n8n
+    environment:
+      GENERIC_TIMEZONE: America/La_Paz
+      TZ: America/La_Paz
+      N8N_HOST: ${PUBLIC_DOMAIN}
+      N8N_PORT: 5678
+      N8N_PROTOCOL: https
+      N8N_PATH: /n8n/
+      WEBHOOK_URL: https://${PUBLIC_DOMAIN}/n8n/
+      N8N_EDITOR_BASE_URL: https://${PUBLIC_DOMAIN}/n8n/
+      N8N_PROXY_HOPS: '1'
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: 'false'
+      MS3_ANALYTICS_URL: http://analitica-reportes:8000
+      N8N_API_KEY: ${N8N_API_KEY:?Define N8N_API_KEY en .env.cloud}
+    volumes:
+      - n8n_data:/home/node/.n8n
+    networks: [biblioteca-net]
+    depends_on:
+      analitica-reportes: { condition: service_started }
+    restart: unless-stopped
+
+networks:
+  biblioteca-net:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:
+  postgres_data:
+  rabbitmq_data:
+  mongo_data:
+  mongo_keyfile:
+  dynamodb_data:
+  n8n_data:

@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 
 import java.util.List;
@@ -27,18 +28,21 @@ public class LibroResolver {
     // === QUERIES ===
     
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<LibroResponseDTO> libros() {
         log.info("GraphQL Query: Obteniendo todos los libros");
         return libroService.findAll();
     }
 
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public LibroResponseDTO libro(@Argument Long id) {
         log.info("GraphQL Query: Obteniendo libro con ID: {}", id);
         return libroService.findById(id);
     }
 
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<LibroResponseDTO> librosPorCategoria(@Argument String categoria) {
         log.info("GraphQL Query: Obteniendo libros por categoría: {}", categoria);
         return libroService.findAll().stream()
@@ -47,6 +51,7 @@ public class LibroResolver {
     }
 
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<LibroResponseDTO> librosDisponibles() {
         log.info("GraphQL Query: Obteniendo libros disponibles");
         return libroService.findAll().stream()
@@ -57,6 +62,7 @@ public class LibroResolver {
     // === MUTATIONS ===
 
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public LibroResponseDTO crearLibro(@Argument LibroInput input) {
         log.info("GraphQL Mutation: Creando libro: {}", input);
         
@@ -72,6 +78,7 @@ public class LibroResolver {
     }
 
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public LibroResponseDTO actualizarLibro(@Argument Long id, @Argument LibroInput input) {
         log.info("GraphQL Mutation: Actualizando libro con ID: {}", id);
         
@@ -86,6 +93,7 @@ public class LibroResolver {
     }
 
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Boolean eliminarLibro(@Argument Long id) {
         log.info("GraphQL Mutation: Eliminando libro con ID: {}", id);
         try {

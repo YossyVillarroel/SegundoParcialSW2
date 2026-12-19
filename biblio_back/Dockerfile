@@ -1,28 +1,22 @@
-FROM maven:3.9-eclipse-temurin-17 AS build
+FROM maven:3.9-eclipse-temurin-17-alpine AS build
 WORKDIR /app
 
-# Copiar archivos de configuración de Maven
+# Copiar pom.xml y predescargar dependencias
 COPY pom.xml .
-RUN mvn dependency:go-offline
+RUN mvn -B -q dependency:go-offline
 
-# Copiar código fuente
+# Copiar código fuente y compilar JAR de producción
 COPY src ./src
+RUN mvn -B clean package -DskipTests
 
-# Compilar aplicación
-RUN mvn clean package -DskipTests
-
-# Etapa de producción
+# Etapa de producción liviana con JRE 17
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
-# Copiar JAR compilado
 COPY --from=build /app/target/*.jar app.jar
 
-# Exponer puerto
 EXPOSE 8080
 
-# Variables de entorno por defecto
-ENV SPRING_PROFILES_ACTIVE=prod
+ENV JAVA_OPTS="-Xmx512m"
 
-# Comando de inicio
-ENTRYPOINT ["java", "-jar", "app.jar"]
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar app.jar"]

@@ -1,0 +1,138 @@
+<div class="agent-container">
+  <mat-card class="agent-card">
+    <div class="agent-header">
+      <div>
+        <h2>Agente Inteligente SGE (MCP + Gemini)</h2>
+        <p class="subtitle">
+          Monitoreo proactivo sobre Gestión, Control de Accesos y Analítica mediante herramientas MCP.
+        </p>
+      </div>
+      <div class="header-actions">
+        <button mat-stroked-button type="button" (click)="showToolsCatalog = !showToolsCatalog">
+          <mat-icon>extension</mat-icon>
+          MCP Tools ({{ mcpTools.length }})
+        </button>
+      </div>
+    </div>
+
+    <div class="tools-catalog" *ngIf="showToolsCatalog">
+      <div class="tools-catalog-header">
+        <strong>Herramientas registradas en el Servidor MCP</strong>
+        <button mat-button type="button" (click)="cargarHerramientas()">Actualizar</button>
+      </div>
+      <p class="error-inline" *ngIf="toolsError">{{ toolsError }}</p>
+      <div class="tools-list" *ngIf="mcpTools.length > 0">
+        <div class="tool-item" *ngFor="let tool of mcpTools">
+          <span class="tool-name">{{ tool.name }}</span>
+          <span class="tool-sensitive" *ngIf="tool.requiresConfirmation">Confirmación 2 pasos</span>
+          <p class="tool-desc">{{ tool.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="role-warning" *ngIf="!canUseAgent">
+      <mat-icon>lock</mat-icon>
+      <span>Se requiere el rol <strong>ADMINISTRADOR</strong> para interactuar con el Agente Inteligente del SGE.</span>
+    </div>
+
+    <div class="quick-prompts">
+      <button
+        mat-stroked-button
+        type="button"
+        *ngFor="let prompt of quickPrompts"
+        [disabled]="sending || !canUseAgent"
+        (click)="usarEjemplo(prompt)">
+        {{ prompt }}
+      </button>
+    </div>
+
+    <div class="chat-feed">
+      <div
+        class="message-row"
+        *ngFor="let msg of messages"
+        [ngClass]="{
+          'row-user': msg.role === 'user',
+          'row-assistant': msg.role === 'assistant',
+          'row-system': msg.role === 'system'
+        }">
+        <div class="message-bubble">
+          <div class="message-meta">
+            <strong>
+              {{ msg.role === 'user' ? 'Administrador' : msg.role === 'assistant' ? 'Agente SGE' : 'Sistema' }}
+            </strong>
+            <span>{{ msg.timestamp }}</span>
+          </div>
+
+          <div class="message-text">{{ msg.text }}</div>
+
+          <div class="tools-used" *ngIf="msg.toolsUsed && msg.toolsUsed.length > 0">
+            <span class="tools-label">MCP:</span>
+            <span class="tool-badge" *ngFor="let tool of msg.toolsUsed">{{ tool }}</span>
+          </div>
+
+          <div class="confirmation-box" *ngIf="msg.proposedAction">
+            <div class="confirmation-title">
+              <mat-icon>verified_user</mat-icon>
+              <span>Confirmación requerida ({{ msg.proposedAction.tool }})</span>
+            </div>
+            <p class="confirmation-summary">{{ msg.proposedAction.summary }}</p>
+            <div class="confirmation-actions" *ngIf="msg.confirmationState === 'pending'">
+              <button
+                mat-raised-button
+                color="primary"
+                type="button"
+                (click)="resolverConfirmacion(msg, true)">
+                Confirmar
+              </button>
+              <button
+                mat-stroked-button
+                color="warn"
+                type="button"
+                (click)="resolverConfirmacion(msg, false)">
+                Cancelar
+              </button>
+            </div>
+            <div class="confirmation-status" *ngIf="msg.confirmationState === 'confirming'">
+              Ejecutando acción en el servidor MCP...
+            </div>
+            <div
+              class="confirmation-status approved"
+              *ngIf="msg.confirmationState === 'approved'">
+              Confirmada y ejecutada.
+            </div>
+            <div
+              class="confirmation-status rejected"
+              *ngIf="msg.confirmationState === 'rejected'">
+              Cancelada por el administrador.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading-row" *ngIf="sending">
+        <mat-spinner diameter="20"></mat-spinner>
+        <span>Consultando herramientas MCP y analizando respuesta...</span>
+      </div>
+    </div>
+
+    <form class="chat-input-bar" (ngSubmit)="enviar()">
+      <mat-form-field appearance="outline" class="prompt-field">
+        <mat-label>Escribe una consulta o acción para el Agente SGE...</mat-label>
+        <input
+          matInput
+          name="promptText"
+          [(ngModel)]="promptText"
+          [disabled]="sending || !canUseAgent"
+          autocomplete="off" />
+      </mat-form-field>
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="sending || !canUseAgent || !promptText.trim()">
+        <mat-icon>send</mat-icon>
+        Enviar
+      </button>
+    </form>
+  </mat-card>
+</div>

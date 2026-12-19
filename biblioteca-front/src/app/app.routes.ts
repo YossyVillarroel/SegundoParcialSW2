@@ -7,6 +7,7 @@ import { MiembrosComponent } from './components/miembros/miembros.component';
 import { UsuariosComponent } from './components/usuarios/usuarios.component';
 import { PrestamosComponent } from './components/prestamos/prestamos.component';
 import { QrGeneratorComponent } from './components/qr-generator/qr-generator.component';
+import { AgenteInteligenteComponent } from './components/agente-inteligente/agente-inteligente.component';
 import { NavComponent } from './components/nav/nav.component';
 import { environment } from '../environments/environment';
 
@@ -25,7 +26,8 @@ export const routes: Routes = [
       { path: 'miembros', component: MiembrosComponent },
       { path: 'usuarios', component: UsuariosComponent },
       { path: 'prestamos', component: PrestamosComponent },
-      { path: 'qr', component: QrGeneratorComponent }
+      { path: 'qr', component: QrGeneratorComponent },
+      { path: 'agente', component: AgenteInteligenteComponent }
     ]
   }
 ];

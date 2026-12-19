@@ -10,4 +10,7 @@ return [
     'queue'=>'accesos.eventos.pendientes',
     'issuer'=>env('KEYCLOAK_ISSUER_URI'), 'jwks'=>env('KEYCLOAK_JWK_SET_URI'),
     'audience'=>'biblioteca-backend',
+    'gemini_api_key'=>env('GEMINI_API_KEY', ''),
+    'gemini_model'=>env('GEMINI_MODEL', 'gemini-2.5-flash'),
+    'n8n_api_key'=>env('N8N_API_KEY', ''),
 ];

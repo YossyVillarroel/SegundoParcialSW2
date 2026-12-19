@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.graphql.data.method.annotation.Argument;
 import org.springframework.graphql.data.method.annotation.MutationMapping;
 import org.springframework.graphql.data.method.annotation.QueryMapping;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 
 import java.time.LocalDateTime;
@@ -31,6 +32,7 @@ public class PrestamoResolver {
      * Obtener todos los prestamos
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<PrestamoResponseDTO> prestamos() {
         log.debug("GraphQL: Obteniendo todos los prestamos");
         return prestamoService.findAll();
@@ -40,6 +42,7 @@ public class PrestamoResolver {
      * Obtener prestamo por ID
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public PrestamoResponseDTO prestamo(@Argument String id) {
         log.debug("GraphQL: Obteniendo prestamo con ID: {}", id);
         Long idLong = Long.parseLong(id);
@@ -50,6 +53,7 @@ public class PrestamoResolver {
      * Obtener prestamos activos (no devueltos)
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<PrestamoResponseDTO> prestamosActivos() {
         log.debug("GraphQL: Obteniendo prestamos activos");
         return prestamoService.findAll().stream()
@@ -61,6 +65,7 @@ public class PrestamoResolver {
      * Obtener prestamos vencidos
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<PrestamoResponseDTO> prestamosVencidos() {
         log.debug("GraphQL: Obteniendo prestamos vencidos");
         LocalDateTime ahora = LocalDateTime.now();
@@ -75,6 +80,7 @@ public class PrestamoResolver {
      * Obtener prestamos por estado de multa
      */
     @QueryMapping
+    @PreAuthorize("hasAnyRole('ADMINISTRADOR', 'OPERADOR')")
     public List<PrestamoResponseDTO> prestamosConMulta() {
         log.debug("GraphQL: Obteniendo prestamos con multa");
         return prestamoService.findAll().stream()
@@ -88,6 +94,7 @@ public class PrestamoResolver {
      * Crear nuevo prestamo
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public PrestamoResponseDTO crearPrestamo(@Argument PrestamoInput input) {
         log.info("GraphQL: Creando nuevo prestamo: {}", input);
         
@@ -109,6 +116,7 @@ public class PrestamoResolver {
      * Actualizar prestamo existente
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public PrestamoResponseDTO actualizarPrestamo(@Argument String id, @Argument PrestamoInput input) {
         log.info("GraphQL: Actualizando prestamo con ID: {}", id);
         
@@ -130,6 +138,7 @@ public class PrestamoResolver {
      * Eliminar prestamo
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public Boolean eliminarPrestamo(@Argument String id) {
         log.info("GraphQL: Eliminando prestamo con ID: {}", id);
         try {
@@ -146,6 +155,7 @@ public class PrestamoResolver {
      * Marcar prestamo como devuelto
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public PrestamoResponseDTO marcarComoDevuelto(@Argument String id) {
         log.info("GraphQL: Marcando prestamo como devuelto - ID: {}", id);
         
@@ -176,6 +186,7 @@ public class PrestamoResolver {
      * Aplicar multa a un prestamo
      */
     @MutationMapping
+    @PreAuthorize("hasRole('ADMINISTRADOR')")
     public PrestamoResponseDTO aplicarMulta(@Argument String id, @Argument Double montoMulta) {
         log.info("GraphQL: Aplicando multa de {} al prestamo ID: {}", montoMulta, id);
         

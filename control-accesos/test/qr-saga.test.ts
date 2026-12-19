@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { QrSagaOrchestrator, SagaPending, SagaCancelled, SagaConflict, SagaDefinitiveFailure,
-  type QrSaga, type QrSagaState, type SagaStore, type QrParticipant, type ParticipantState } from '../src/application/qr-saga.js';
+  type QrSaga, type QrSagaState, type SagaStore, type QrParticipant, type ParticipantState,
+  type AnalyticsSagaParticipant, type AnalyticsParticipantState, type SagaStepLog } from '../src/application/qr-saga.js';
 class Store implements SagaStore {
   saga: QrSaga | null = null; hash: string | null = 'old-hash'; activations = 0;
   async get() { return this.saga; }
@@ -17,8 +18,15 @@ class Store implements SagaStore {
     }
     return this.saga!;
   }
+  async appendStep(_id: string, entry: SagaStepLog) {
+    this.saga!.steps = [...(this.saga!.steps ?? []), entry];
+  }
   async activate() {
-    if (this.saga!.state === 'PG_REGISTERED' || (this.saga!.state === 'PREPARED' && !this.saga!.oldHash)) {
+    if (
+      this.saga!.state === 'PG_REGISTERED' ||
+      this.saga!.state === 'ANALYTICS_RECORDED' ||
+      (this.saga!.state === 'PREPARED' && !this.saga!.oldHash)
+    ) {
       this.activations++;this.hash = this.saga!.newHash!;
       this.saga!.state = this.saga!.oldHash ? 'ACTIVATED' : 'COMPLETED';
     }
@@ -97,4 +105,56 @@ test('emision inicial no requiere PG y mantiene replay; ID ajeno es conflicto', 
   await engine(s,p).execute('saga-8','1',actor);
   assert.equal(s.saga!.state,'COMPLETED');assert.equal(p.prepares,0);
   await assert.rejects(engine(s,p).execute('saga-8','2',actor),SagaConflict);
+});
+
+class AnalyticsParticipant implements AnalyticsSagaParticipant {
+  saved: AnalyticsParticipantState | null = null; registers = 0; compensations = 0;
+  async status() { return this.saved; }
+  async register(id: string, member: string) {
+    this.registers++;
+    return this.saved ??= { sagaId: id, miembroId: member, estado: 'RECORDED' };
+  }
+  async compensate(id: string, member: string) {
+    this.compensations++;
+    return this.saved = { sagaId: id, miembroId: member, estado: 'COMPENSATED' };
+  }
+}
+
+test('SAGA 3 microservicios: T1 (MS2) -> T2 (MS1) -> T3 (MS3) completa COMPLETED con trazabilidad', async () => {
+  const s = new Store(), p = new Participant(), a = new AnalyticsParticipant();
+  const orch = new QrSagaOrchestrator(s, p, members, secret, undefined, a);
+  const result = await orch.execute('saga-3ms-ok', '1', actor);
+  assert.equal(result.estado, 'COMPLETED');
+  assert.equal(p.prepares, 1);
+  assert.equal(p.confirms, 1);
+  assert.equal(a.registers, 1);
+  assert.equal(a.compensations, 0);
+  assert.equal(s.activations, 1);
+  const services = new Set((result.steps ?? []).map((st) => st.service));
+  assert.deepEqual([...services].sort(), ['MS1', 'MS2', 'MS3']);
+});
+
+test('SAGA 3 microservicios: fallo simulado en T3 dispara compensacion C3 (MS3), C2 (MS1) y C1 (MS2)', async () => {
+  const s = new Store(), p = new Participant(), a = new AnalyticsParticipant();
+  const orch = new QrSagaOrchestrator(s, p, members, secret, undefined, a);
+  await assert.rejects(
+    orch.execute('saga-3ms-fail-t3', '1', actor, { simulateFailureStep: 'T3' }),
+    SagaCancelled
+  );
+  assert.equal(s.saga!.state, 'CANCELLED');
+  assert.equal(s.hash, 'old-hash');
+  assert.equal(s.activations, 0);
+  assert.equal(p.prepares, 1);
+  assert.equal(p.cancels, 1);
+  assert.equal(p.saved!.estado, 'CANCELLED');
+  assert.equal(a.registers, 0);
+  assert.equal(a.compensations, 1);
+  assert.equal(a.saved!.estado, 'COMPENSATED');
+  const stepNames = (s.saga!.steps ?? []).map((st) => st.step);
+  assert.ok(stepNames.includes('T1_MS2_PREPARE'));
+  assert.ok(stepNames.includes('T2_MS1_PREPARE'));
+  assert.ok(stepNames.includes('T3_MS3_ANALYTICS'));
+  assert.ok(stepNames.includes('C3_MS3_COMPENSATE'));
+  assert.ok(stepNames.includes('C2_MS1_CANCEL'));
+  assert.ok(stepNames.includes('C1_MS2_CANCEL'));
 });

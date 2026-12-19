@@ -6,7 +6,10 @@ export let offlineOperatorId: string | undefined;
 export function configureSession(shared?: Keycloak, offlineId?: string) {
   offlineOperatorId = offlineId;
   sharedSession = !!shared;
-  auth = shared ?? new Keycloak({ url: 'http://localhost:8180', realm: 'biblioteca', clientId: 'biblioteca-control-accesos' });
+  const keycloakUrl = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:8180'
+    : window.location.origin + '/auth';
+  auth = shared ?? new Keycloak({ url: keycloakUrl, realm: 'biblioteca', clientId: 'biblioteca-control-accesos' });
   ready = shared ? Promise.resolve(!!shared.authenticated) : auth.init({ onLoad: 'check-sso', flow: 'standard', pkceMethod: 'S256',
     checkLoginIframe: false, responseMode: 'query', redirectUri: window.location.origin + '/' });
 }
