@@ -2,6 +2,42 @@
   flex: 1 1 auto;
 }
 
+.admin-subnav {
+  background: #ffffff;
+  border-bottom: 1px solid #d7e6e3;
+  box-shadow: 0 1px 4px rgba(16, 44, 52, 0.04);
+}
+
+.admin-subnav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-subnav a {
+  text-decoration: none;
+  color: #365059;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 13px 14px;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.admin-subnav a:hover {
+  color: #102c34;
+  background: #f3f9f8;
+}
+
+.admin-subnav a.sub-active {
+  color: #126f70;
+  font-weight: 700;
+  border-bottom-color: #126f70;
+}
+
 .content {
   padding: 20px;
 }

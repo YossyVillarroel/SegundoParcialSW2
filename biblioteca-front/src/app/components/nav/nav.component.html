@@ -1,14 +1,27 @@
-<mat-toolbar color="primary">
-  <span>Administración</span>
-  <span class="spacer"></span>
-  <button mat-button routerLink="/dashboard/miembros" routerLinkActive="active">Habilitaciones</button>
-  <button mat-button routerLink="/dashboard/usuarios" routerLinkActive="active">Usuarios</button>
-  <button mat-button routerLink="/dashboard/qr" routerLinkActive="active">Credenciales QR</button>
-  <button mat-button routerLink="/dashboard/agente" routerLinkActive="active">Asistente Inteligente</button>
-  <button mat-button routerLink="/dashboard/libros" routerLinkActive="active">Libros</button>
-  <button mat-button routerLink="/dashboard/prestamos" routerLinkActive="active">Préstamos</button>
-  <button mat-button (click)="logout()">Cerrar Sesión</button>
-</mat-toolbar>
+<nav *ngIf="shellMode; else standaloneToolbar" class="admin-subnav" aria-label="Secciones de Administración">
+  <div class="admin-subnav-inner">
+    <a routerLink="/dashboard/miembros" routerLinkActive="sub-active">Habilitaciones</a>
+    <a routerLink="/dashboard/usuarios" routerLinkActive="sub-active">Usuarios</a>
+    <a routerLink="/dashboard/qr" routerLinkActive="sub-active">Credenciales QR</a>
+    <a routerLink="/dashboard/agente" routerLinkActive="sub-active">Asistente Inteligente</a>
+    <a routerLink="/dashboard/libros" routerLinkActive="sub-active">Libros</a>
+    <a routerLink="/dashboard/prestamos" routerLinkActive="sub-active">Préstamos</a>
+  </div>
+</nav>
+
+<ng-template #standaloneToolbar>
+  <mat-toolbar color="primary">
+    <span>Administración</span>
+    <span class="spacer"></span>
+    <button mat-button routerLink="/dashboard/miembros" routerLinkActive="active">Habilitaciones</button>
+    <button mat-button routerLink="/dashboard/usuarios" routerLinkActive="active">Usuarios</button>
+    <button mat-button routerLink="/dashboard/qr" routerLinkActive="active">Credenciales QR</button>
+    <button mat-button routerLink="/dashboard/agente" routerLinkActive="active">Asistente Inteligente</button>
+    <button mat-button routerLink="/dashboard/libros" routerLinkActive="active">Libros</button>
+    <button mat-button routerLink="/dashboard/prestamos" routerLinkActive="active">Préstamos</button>
+    <button mat-button (click)="logout()">Cerrar Sesión</button>
+  </mat-toolbar>
+</ng-template>
 
 <div class="content">
   <router-outlet></router-outlet>
