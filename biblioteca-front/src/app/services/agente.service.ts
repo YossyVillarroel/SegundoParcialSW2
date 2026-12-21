@@ -3,6 +3,17 @@ import { Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 
+export type SgeAgentId = 'agente_operativo' | 'agente_bibliotecario';
+
+export interface SgeAgentSummary {
+  id: SgeAgentId;
+  name: string;
+  role: string;
+  description: string;
+  model: string;
+  tools: string[];
+}
+
 export interface McpToolInfo {
   name: string;
   description: string;
@@ -12,6 +23,7 @@ export interface McpToolInfo {
 export interface McpToolsListResponse {
   protocol: string;
   server: string;
+  agents?: SgeAgentSummary[];
   count: number;
   tools: McpToolInfo[];
 }
@@ -24,6 +36,8 @@ export interface ProposedAction {
 }
 
 export interface AgentChatResponse {
+  agentId: SgeAgentId;
+  agentName: string;
   sessionId: string;
   reply: string;
   toolsUsed: string[];
@@ -54,7 +68,7 @@ export class AgenteService {
       typeof window !== 'undefined' &&
       (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
     const envUrl = 'agentApiUrl' in environment ? environment.agentApiUrl : undefined;
-    const defaultUrl = isLocalHost ? (envUrl || 'http://localhost:3005') : '';
+    const defaultUrl = isLocalHost ? envUrl || 'http://localhost:3005' : '';
     this.baseUrl = (runtimeUrl ?? defaultUrl).replace(/\/+$/, '');
   }
 
@@ -64,9 +78,14 @@ export class AgenteService {
     );
   }
 
-  enviarMensaje(message: string, sessionId?: string): Promise<AgentChatResponse> {
+  enviarMensaje(
+    message: string,
+    agentId: SgeAgentId = 'agente_operativo',
+    sessionId?: string
+  ): Promise<AgentChatResponse> {
     return firstValueFrom(
       this.http.post<AgentChatResponse>(`${this.baseUrl}/api/agente/chat`, {
+        agentId,
         message,
         sessionId
       })

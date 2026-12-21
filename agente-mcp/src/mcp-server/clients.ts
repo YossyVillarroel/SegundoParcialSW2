@@ -212,6 +212,149 @@ export async function ms1CambiarHabilitacionMiembro(
   );
 }
 
+export interface LibroDto {
+  id: string;
+  titulo: string;
+  autor: string;
+  categoria: string;
+  disponible: boolean;
+}
+
+export async function ms1ConsultarCatalogoLibros(
+  token: string,
+  options: { categoria?: string; soloDisponibles?: boolean } = {}
+) {
+  if (options.categoria && options.categoria.trim()) {
+    const data = await executeMs1GraphQL<{ librosPorCategoria: LibroDto[] }>(
+      `query LibrosPorCategoria($categoria: String!) {
+        librosPorCategoria(categoria: $categoria) {
+          id
+          titulo
+          autor
+          categoria
+          disponible
+        }
+      }`,
+      { categoria: options.categoria.trim() },
+      token
+    );
+    const items = options.soloDisponibles
+      ? data.librosPorCategoria.filter((l) => l.disponible)
+      : data.librosPorCategoria;
+    return items;
+  }
+
+  if (options.soloDisponibles) {
+    const data = await executeMs1GraphQL<{ librosDisponibles: LibroDto[] }>(
+      `query LibrosDisponibles {
+        librosDisponibles {
+          id
+          titulo
+          autor
+          categoria
+          disponible
+        }
+      }`,
+      undefined,
+      token
+    );
+    return data.librosDisponibles;
+  }
+
+  const data = await executeMs1GraphQL<{ libros: LibroDto[] }>(
+    `query TodosLosLibros {
+      libros {
+        id
+        titulo
+        autor
+        categoria
+        disponible
+      }
+    }`,
+    undefined,
+    token
+  );
+  return data.libros;
+}
+
+export async function ms1ConsultarPrestamosYMorosidad(token: string) {
+  return executeMs1GraphQL<{
+    prestamosActivos: PrestamoDto[];
+    prestamosVencidos: PrestamoDto[];
+    prestamosConMulta: PrestamoDto[];
+  }>(
+    `query PrestamosYMorosidad {
+      prestamosActivos {
+        id
+        fechaPrestamo
+        fechaDevolucionEsperada
+        estado
+        multa
+        libroId
+        miembroId
+      }
+      prestamosVencidos {
+        id
+        fechaPrestamo
+        fechaDevolucionEsperada
+        estado
+        multa
+        libroId
+        miembroId
+      }
+      prestamosConMulta {
+        id
+        fechaPrestamo
+        fechaDevolucionEsperada
+        fechaDevolucionReal
+        estado
+        multa
+        libroId
+        miembroId
+      }
+    }`,
+    undefined,
+    token
+  );
+}
+
+export async function ms1MarcarPrestamoDevuelto(token: string, id: string) {
+  return executeMs1GraphQL<{ marcarComoDevuelto: PrestamoDto }>(
+    `mutation MarcarDevuelto($id: ID!) {
+      marcarComoDevuelto(id: $id) {
+        id
+        fechaPrestamo
+        fechaDevolucionEsperada
+        fechaDevolucionReal
+        estado
+        multa
+        libroId
+        miembroId
+      }
+    }`,
+    { id },
+    token
+  );
+}
+
+export async function ms1AplicarMultaPrestamo(token: string, id: string, montoMulta: number) {
+  return executeMs1GraphQL<{ aplicarMulta: PrestamoDto }>(
+    `mutation AplicarMulta($id: ID!, $montoMulta: Float!) {
+      aplicarMulta(id: $id, montoMulta: $montoMulta) {
+        id
+        fechaPrestamo
+        fechaDevolucionEsperada
+        estado
+        multa
+        libroId
+        miembroId
+      }
+    }`,
+    { id, montoMulta },
+    token
+  );
+}
+
 export async function ms2ConsultarHealth(): Promise<{ status: string }> {
   return fetchJson<{ status: string }>(`${config.ms2AccessUrl}/health`, {
     method: 'GET'

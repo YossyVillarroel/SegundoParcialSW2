@@ -55,7 +55,13 @@ dependencies:
   
   # ✅ OCR CON IA (REGISTRO CON CARNET)
   image_picker: ^1.0.7             # Captura de imágenes desde cámara/galería
-  http: ^1.2.0                     # Cliente HTTP para Groq API
+  http: ^1.2.0                     # Cliente HTTP para Groq / Agente MCP API
+
+  # ✅ RECURSOS DE HARDWARE Y CONECTIVIDAD (MÁS ALLÁ DE CÁMARA Y MICRÓFONO)
+  geolocator: ^13.0.2              # GPS / Geolocalización del punto de control
+  local_auth: ^2.3.0               # Biometría nativa (Huella dactilar / FaceID)
+  sensors_plus: ^6.1.1             # Acelerómetro físico (estabilidad al escanear)
+  connectivity_plus: ^6.1.3        # Estado nativo de red Wi-Fi / Datos móviles
 
 dev_dependencies:
   sqflite_common_ffi: 2.3.4

@@ -2,9 +2,9 @@
   <mat-card class="agent-card">
     <div class="agent-header">
       <div>
-        <h2>Agente Inteligente SGE (MCP + Gemini)</h2>
+        <h2>Sistema Multi-Agente SGE (2 Agentes Inteligentes + MCP + Gemini)</h2>
         <p class="subtitle">
-          Monitoreo proactivo sobre Gestión, Control de Accesos y Analítica mediante herramientas MCP.
+          Selecciona cualquiera de los 2 agentes especializados del SGE conectados al Servidor MCP.
         </p>
       </div>
       <div class="header-actions">
@@ -15,9 +15,27 @@
       </div>
     </div>
 
+    <div class="agents-selector">
+      <button
+        type="button"
+        class="agent-select-card"
+        *ngFor="let ag of agents"
+        [class.selected]="ag.id === selectedAgentId"
+        (click)="seleccionarAgente(ag.id)">
+        <div class="agent-select-top">
+          <mat-icon>{{ ag.id === 'agente_operativo' ? 'analytics' : 'menu_book' }}</mat-icon>
+          <strong>{{ ag.name }}</strong>
+        </div>
+        <p class="agent-role">{{ ag.role }}</p>
+        <div class="agent-tools-count">
+          {{ ag.tools.length }} herramientas MCP asignadas · {{ ag.model }}
+        </div>
+      </button>
+    </div>
+
     <div class="tools-catalog" *ngIf="showToolsCatalog">
       <div class="tools-catalog-header">
-        <strong>Herramientas registradas en el Servidor MCP</strong>
+        <strong>Herramientas registradas en el Servidor MCP ({{ mcpTools.length }})</strong>
         <button mat-button type="button" (click)="cargarHerramientas()">Actualizar</button>
       </div>
       <p class="error-inline" *ngIf="toolsError">{{ toolsError }}</p>
@@ -32,7 +50,7 @@
 
     <div class="role-warning" *ngIf="!canUseAgent">
       <mat-icon>lock</mat-icon>
-      <span>Se requiere el rol <strong>ADMINISTRADOR</strong> para interactuar con el Agente Inteligente del SGE.</span>
+      <span>Se requiere el rol <strong>ADMINISTRADOR</strong> para interactuar con los Agentes Inteligentes del SGE.</span>
     </div>
 
     <div class="quick-prompts">
@@ -58,7 +76,7 @@
         <div class="message-bubble">
           <div class="message-meta">
             <strong>
-              {{ msg.role === 'user' ? 'Administrador' : msg.role === 'assistant' ? 'Agente SGE' : 'Sistema' }}
+              {{ msg.senderLabel || (msg.role === 'user' ? 'Administrador' : msg.role === 'assistant' ? currentAgent.name : 'Sistema') }}
             </strong>
             <span>{{ msg.timestamp }}</span>
           </div>
@@ -111,13 +129,13 @@
 
       <div class="loading-row" *ngIf="sending">
         <mat-spinner diameter="20"></mat-spinner>
-        <span>Consultando herramientas MCP y analizando respuesta...</span>
+        <span>{{ currentAgent.name }} consultando herramientas MCP...</span>
       </div>
     </div>
 
     <form class="chat-input-bar" (ngSubmit)="enviar()">
       <mat-form-field appearance="outline" class="prompt-field">
-        <mat-label>Escribe una consulta o acción para el Agente SGE...</mat-label>
+        <mat-label>Mensaje para {{ currentAgent.name }}...</mat-label>
         <input
           matInput
           name="promptText"

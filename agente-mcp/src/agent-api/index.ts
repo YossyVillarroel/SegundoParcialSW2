@@ -33,7 +33,7 @@ app.use(
     methods: ['GET', 'POST', 'OPTIONS']
   })
 );
-app.use(express.json({ limit: '1mb' }));
+app.use(express.json({ limit: '6mb' }));
 
 async function requireAdmin(req: AuthedRequest, res: Response, next: NextFunction) {
   try {
@@ -49,7 +49,27 @@ async function requireAdmin(req: AuthedRequest, res: Response, next: NextFunctio
   }
 }
 
+async function requireStaff(req: AuthedRequest, res: Response, next: NextFunction) {
+  try {
+    const token = extractBearerToken(req.headers.authorization);
+    const actor = await verifyKeycloakToken(token);
+    if (!actor.roles.includes('ADMINISTRADOR') && !actor.roles.includes('OPERADOR')) {
+      res.status(403).json({ error: 'Se requiere el rol OPERADOR o ADMINISTRADOR.' });
+      return;
+    }
+    req.actor = actor;
+    next();
+  } catch (error) {
+    if (error instanceof AuthError) {
+      res.status(error.statusCode).json({ error: error.message });
+      return;
+    }
+    res.status(401).json({ error: 'No autorizado.' });
+  }
+}
+
 const chatBodySchema = z.object({
+  agentId: z.enum(['agente_operativo', 'agente_bibliotecario']).optional(),
   message: z.string().trim().min(1, 'El mensaje no puede estar vacío.').max(4000),
   sessionId: z.string().trim().min(1).max(120).optional()
 });
@@ -59,14 +79,21 @@ const confirmBodySchema = z.object({
   approved: z.boolean()
 });
 
+const ocrBodySchema = z.object({
+  imageBase64: z.string().min(32, 'Imagen base64 requerida.'),
+  mimeType: z.string().optional()
+});
+
 app.get('/api/agente/health', async (_req, res) => {
   try {
     const tools = await mcpClient.listTools();
+    const agents = agentService.listAgents();
     res.json({
       status: 'ok',
       service: 'biblioteca-agente-mcp',
       model: config.geminiModel,
       geminiConfigured: Boolean(config.geminiApiKey),
+      agentsCount: agents.length,
       mcpConnected: true,
       mcpToolsCount: tools.length
     });
@@ -80,12 +107,21 @@ app.get('/api/agente/health', async (_req, res) => {
   }
 });
 
+app.get('/api/agente/agentes', (_req, res) => {
+  const agents = agentService.listAgents();
+  res.json({
+    count: agents.length,
+    agents
+  });
+});
+
 app.get('/api/agente/herramientas', async (_req, res) => {
   try {
     const tools = await mcpClient.listTools();
     res.json({
       protocol: 'MCP (Model Context Protocol)',
       server: 'biblioteca-sge-mcp-server',
+      agents: agentService.listAgents(),
       count: tools.length,
       tools: tools.map((tool) => ({
         name: tool.name,
@@ -115,6 +151,7 @@ app.post('/api/agente/chat', requireAdmin, async (req: AuthedRequest, res) => {
   try {
     const sessionId = parsed.data.sessionId ?? randomUUID();
     const response = await agentService.chat({
+      agentId: parsed.data.agentId,
       message: parsed.data.message,
       sessionId,
       actor: req.actor!
@@ -155,9 +192,44 @@ app.post('/api/agente/confirmar', requireAdmin, async (req: AuthedRequest, res) 
   }
 });
 
+// Endpoints IA para la Aplicación Móvil (OPERADOR / ADMINISTRADOR)
+app.post('/api/agente/asistente-movil', requireStaff, async (req: AuthedRequest, res) => {
+  const parsed = chatBodySchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Mensaje inválido.' });
+    return;
+  }
+  try {
+    const out = await agentService.mobileChat({
+      message: parsed.data.message,
+      actor: req.actor!
+    });
+    res.json(out);
+  } catch (error) {
+    res.status(500).json({ error: error instanceof Error ? error.message : String(error) });
+  }
+});
+
+app.post('/api/agente/ocr-carnet', requireStaff, async (req: AuthedRequest, res) => {
+  const parsed = ocrBodySchema.safeParse(req.body);
+  if (!parsed.success) {
+    res.status(400).json({ error: 'Imagen base64 inválida.' });
+    return;
+  }
+  try {
+    const extracted = await agentService.analyzeStudentIdCard(
+      parsed.data.imageBase64,
+      parsed.data.mimeType ?? 'image/jpeg'
+    );
+    res.json({ ok: true, datosExtraidos: extracted });
+  } catch (error) {
+    res.status(500).json({ error: error instanceof Error ? error.message : String(error) });
+  }
+});
+
 const server = app.listen(config.port, () => {
   console.log(
-    `[agent-api] Agente Inteligente SGE escuchando en http://localhost:${config.port} (modelo: ${config.geminiModel})`
+    `[agent-api] 2 Agentes Inteligentes SGE escuchando en http://localhost:${config.port} (modelo: ${config.geminiModel})`
   );
 });
 

@@ -11,11 +11,15 @@ import { config } from '../config.js';
 import { AuthError, verifyKeycloakToken } from '../security/keycloak.js';
 import {
   intentarDispararWebhookN8n,
+  ms1AplicarMultaPrestamo,
   ms1CambiarHabilitacionMiembro,
+  ms1ConsultarCatalogoLibros,
   ms1ConsultarEstadisticasGestion,
   ms1ConsultarMiembrosAdentro,
+  ms1ConsultarPrestamosYMorosidad,
   ms1ConsultarUsuario,
   ms1ConsultarUsuariosYMiembros,
+  ms1MarcarPrestamoDevuelto,
   ms2ConsultarHealth,
   ms2ConsultarQrSaga,
   ms3ConsultarOcupacion,
@@ -199,6 +203,60 @@ const MCP_TOOLS: Tool[] = [
       },
       additionalProperties: false
     }
+  },
+  {
+    name: 'consultar_catalogo_libros',
+    description:
+      'Consulta en MS1 (biblio_back GraphQL) el catálogo de libros, permitiendo filtrar por categoría o solo libros disponibles. Usada por el Agente Bibliotecario.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        categoria: {
+          type: 'string',
+          description: 'Opcional. Categoría exacta del libro a filtrar.'
+        },
+        soloDisponibles: {
+          type: 'boolean',
+          description: 'Si es true, devuelve únicamente los libros disponibles para préstamo.'
+        }
+      },
+      additionalProperties: false
+    }
+  },
+  {
+    name: 'consultar_prestamos_y_morosidad',
+    description:
+      'Consulta en MS1 (biblio_back GraphQL) los préstamos activos, préstamos vencidos y préstamos con multa para auditoría de morosidad. Usada por el Agente Bibliotecario.',
+    inputSchema: {
+      type: 'object',
+      properties: {},
+      additionalProperties: false
+    }
+  },
+  {
+    name: 'registrar_devolucion_o_multa',
+    description:
+      'ACCIÓN ADMINISTRATIVA SENSIBLE (Agente Bibliotecario): Registra la devolución de un préstamo (marcarComoDevuelto) o aplica una multa (aplicarMulta) en MS1 GraphQL. Requiere rol ADMINISTRADOR y confirmación en 2 pasos.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        prestamoId: {
+          type: 'string',
+          description: 'ID del préstamo en MS1.'
+        },
+        accion: {
+          type: 'string',
+          enum: ['devolver', 'multar'],
+          description: '"devolver" para marcar como devuelto, o "multar" para asignar/actualizar multa.'
+        },
+        montoMulta: {
+          type: 'number',
+          description: 'Monto de la multa en Bs (obligatorio cuando accion es "multar").'
+        }
+      },
+      required: ['prestamoId', 'accion'],
+      additionalProperties: false
+    }
   }
 ];
 
@@ -236,6 +294,25 @@ const generarReporteSchema = z.object({
   fechaInicio: z.string().optional(),
   fechaFin: z.string().optional()
 });
+
+const consultarCatalogoSchema = z.object({
+  categoria: z.string().optional(),
+  soloDisponibles: z.boolean().optional()
+});
+
+const registrarDevolucionMultaSchema = z.object({
+  prestamoId: z.string().min(1),
+  accion: z.enum(['devolver', 'multar']),
+  montoMulta: z.number().min(0).optional()
+});
+
+async function verifyStaffRole(token: string) {
+  const actor = await verifyKeycloakToken(token);
+  if (!actor.roles.includes('ADMINISTRADOR') && !actor.roles.includes('OPERADOR')) {
+    throw new AuthError(403, 'Se requiere el rol ADMINISTRADOR u OPERADOR.');
+  }
+  return actor;
+}
 
 function extractMetaToken(meta: unknown): string {
   if (typeof meta === 'object' && meta !== null && 'authToken' in meta) {
@@ -331,7 +408,7 @@ export function createMcpServer() {
         }
 
         case 'consultar_ocupacion_y_estadisticas': {
-          await verifyKeycloakToken(token, 'ADMINISTRADOR');
+          await verifyStaffRole(token);
 
           const [ocupacionRes, estadisticasRes] = await Promise.allSettled([
             ms3ConsultarOcupacion(token),
@@ -377,7 +454,7 @@ export function createMcpServer() {
         }
 
         case 'consultar_patrones_asistencia': {
-          await verifyKeycloakToken(token, 'ADMINISTRADOR');
+          await verifyStaffRole(token);
           const patrones = await ms3ConsultarPatronesVisitas(token);
           return okResult({
             fuente: 'MS3 analitica-reportes (GET /patrones-visitas - K-Means)',
@@ -386,7 +463,7 @@ export function createMcpServer() {
         }
 
         case 'consultar_estado_accesos': {
-          await verifyKeycloakToken(token, 'ADMINISTRADOR');
+          await verifyStaffRole(token);
           const args = consultarEstadoAccesosSchema.parse(rawArgs);
 
           const [healthRes, adentroRes] = await Promise.allSettled([
@@ -515,6 +592,55 @@ export function createMcpServer() {
                   csv: `/api/analitica/reportes/${idReporte}/exportar?formato=csv`
                 }
               : null
+          });
+        }
+
+        case 'consultar_catalogo_libros': {
+          await verifyStaffRole(token);
+          const args = consultarCatalogoSchema.parse(rawArgs);
+          const libros = await ms1ConsultarCatalogoLibros(token, args);
+          return okResult({
+            fuente: 'MS1 biblio_back (GraphQL libros)',
+            total: libros.length,
+            disponibles: libros.filter((l) => l.disponible).length,
+            prestados: libros.filter((l) => !l.disponible).length,
+            libros
+          });
+        }
+
+        case 'consultar_prestamos_y_morosidad': {
+          await verifyStaffRole(token);
+          const data = await ms1ConsultarPrestamosYMorosidad(token);
+          return okResult({
+            fuente: 'MS1 biblio_back (GraphQL préstamos)',
+            resumen: {
+              activos: data.prestamosActivos.length,
+              vencidos: data.prestamosVencidos.length,
+              conMulta: data.prestamosConMulta.length
+            },
+            prestamosVencidos: data.prestamosVencidos,
+            prestamosConMulta: data.prestamosConMulta,
+            prestamosActivos: data.prestamosActivos
+          });
+        }
+
+        case 'registrar_devolucion_o_multa': {
+          const actor = await verifyKeycloakToken(token, 'ADMINISTRADOR');
+          const args = registrarDevolucionMultaSchema.parse(rawArgs);
+          if (args.accion === 'devolver') {
+            const res = await ms1MarcarPrestamoDevuelto(token, args.prestamoId);
+            return okResult({
+              fuente: 'MS1 biblio_back (GraphQL marcarComoDevuelto)',
+              ejecutadoPor: actor.username,
+              prestamoActualizado: res.marcarComoDevuelto
+            });
+          }
+          const monto = typeof args.montoMulta === 'number' && args.montoMulta > 0 ? args.montoMulta : 10;
+          const res = await ms1AplicarMultaPrestamo(token, args.prestamoId, monto);
+          return okResult({
+            fuente: 'MS1 biblio_back (GraphQL aplicarMulta)',
+            ejecutadoPor: actor.username,
+            prestamoActualizado: res.aplicarMulta
           });
         }
 
