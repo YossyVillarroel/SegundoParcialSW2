@@ -15,7 +15,14 @@ self.addEventListener('fetch',event=>{
     event.respondWith(fetch(event.request).catch(async()=>{const cache=await caches.open(CACHE);return await cache.match('/')||Response.error();}));return;
   }
   if(url.pathname.startsWith('/assets/')||url.pathname.startsWith('/modules/'))event.respondWith((async()=>{
-    const cache=await caches.open(CACHE);return await cache.match(url.pathname)||fetch(event.request);
+    const cache=await caches.open(CACHE);
+    try{
+      const fresh=await fetch(event.request,{cache:'no-cache'});
+      if(fresh.ok)await cache.put(url.pathname,fresh.clone());
+      return fresh;
+    }catch{
+      return await cache.match(url.pathname)||Response.error();
+    }
   })());
 });
 self.addEventListener('sync',event=>{if(event.tag==='access-sync')event.waitUntil((async()=>{
