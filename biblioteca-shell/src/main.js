@@ -22,6 +22,7 @@ const host=document.getElementById('microfrontend');
 const status=document.getElementById('shell-status');
 const landing=document.getElementById('shell-landing');
 let moduleError='';
+let aboutOpen=false;
 
 const allowed=()=>keycloak.authenticated&&['ADMINISTRADOR','OPERADOR'].some(r=>keycloak.hasRealmRole(r));
 const canAccess=()=>(allowed()&&keycloak.hasRealmRole('OPERADOR'))||!!offlineIdentity;
@@ -50,114 +51,98 @@ function renderLanding(){
     <div class="landing-wrap">
       <div class="hero-card">
         <div class="hero-content">
-          <span class="hero-kicker">PLATAFORMA INTELIGENTE · ARQUITECTURA DISTRIBUIDA</span>
-          <h1>Sistema Unificado de Gestión Empresarial, Control de Accesos y Analítica con IA</h1>
+          <span class="hero-kicker">SISTEMA DE BIBLIOTECA</span>
+          <h1>Plataforma Inteligente de Gestión y Control de Acceso a Bibliotecas</h1>
           <p class="hero-lead">
-            Portal microfrontend orquestado con <strong>single-spa</strong> e inicio de sesión único
-            <strong>Keycloak OIDC (PKCE S256)</strong>. Integra operación offline-first, transacciones
-            distribuidas SAGA en 3 microservicios, modelos ML locales/clustering y un sistema multi-agente MCP.
+            Gestiona usuarios y credenciales QR, controla el ingreso y aforo en tiempo real
+            (incluso sin conexión) y obtén reportes ejecutivos con asistencia inteligente.
           </p>
           <div class="hero-actions">
             <button type="button" id="landing-sso-btn" class="btn-hero-primary" ${!navigator.onLine?'disabled':''}>
-              Iniciar sesión unificada (SSO)
+              Iniciar sesión
             </button>
-            ${offlineIdentity?`<button type="button" id="landing-offline-btn" class="btn-hero-secondary">Continuar captura offline (Accesos)</button>`:''}
-          </div>
-          <div class="tech-pills">
-            <span>Keycloak SSO</span>
-            <span>Single-SPA</span>
-            <span>GraphQL + Hexagonal</span>
-            <span>2 Agentes MCP + Gemini</span>
-            <span>CNN ONNX + K-Means</span>
-            <span>SAGA 3-MS + Outbox</span>
-            <span>n8n + Excel (.xlsx)</span>
-          </div>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-tile">
-            <strong>3</strong>
-            <span>Microfrontends + App Móvil Flutter</span>
-          </div>
-          <div class="stat-tile">
-            <strong>3</strong>
-            <span>Microservicios · Java, NestJS y Laravel</span>
-          </div>
-          <div class="stat-tile">
-            <strong>2</strong>
-            <span>Agentes Inteligentes SGE vía MCP</span>
-          </div>
-          <div class="stat-tile">
-            <strong>100%</strong>
-            <span>Operación Offline (IndexedDB + SQLite)</span>
+            ${offlineIdentity?`<button type="button" id="landing-offline-btn" class="btn-hero-secondary">Continuar registro sin conexión</button>`:''}
           </div>
         </div>
       </div>
 
       <div class="modules-grid">
         <article class="module-card">
-          <div class="module-tag tag-angular">Angular 17 · GraphQL · MCP</div>
-          <h2>Administración y Multi-Agente SGE</h2>
+          <div class="module-tag tag-admin">Administración</div>
+          <h2>Administración y Asistente Inteligente</h2>
           <p>
-            Gestión de catálogo bibliográfico, préstamos, morosidad, usuarios, emisión transaccional SAGA de
-            credenciales QR y consola con <strong>2 Agentes Inteligentes</strong> (Supervisor Operativo y Gestión Bibliotecaria) con confirmación en 2 pasos.
+            Registro de usuarios, control de habilitaciones, emisión de credenciales QR y
+            asistente virtual para consultas y configuración de alertas.
           </p>
-          <ul class="module-list">
-            <li>MS1 Spring Boot + PostgreSQL 16 + Flyway</li>
-            <li>11 herramientas reales en Servidor MCP</li>
-            <li>Roles protegidos con RBAC (ADMINISTRADOR / OPERADOR)</li>
-          </ul>
         </article>
 
         <article class="module-card">
-          <div class="module-tag tag-react">React 19 · ONNX WASM · Offline</div>
-          <h2>Control de Accesos Inteligente</h2>
+          <div class="module-tag tag-access">Control de Accesos</div>
+          <h2>Control de Accesos QR</h2>
           <p>
-            Registro de ingresos y egresos por código QR asistido en vivo por una red neuronal convolucional
-            <strong>CNN ejecutada localmente en el navegador (ONNX Runtime Web)</strong> y cola resiliente sin conexión.
+            Registro ágil de ingresos y egresos mediante código QR, validación automática de
+            habilitación y respaldo sin conexión.
           </p>
-          <ul class="module-list">
-            <li>MS2 NestJS Hexagonal + MongoDB Replica Set</li>
-            <li>Service Worker + IndexedDB + Web Locks</li>
-            <li>Sincronización FIFO idempotente (UUIDv4)</li>
-          </ul>
         </article>
 
         <article class="module-card">
-          <div class="module-tag tag-vue">Vue 3 · Scikit-Learn · n8n</div>
-          <h2>Analítica, Reportes IA y Alertas</h2>
+          <div class="module-tag tag-analytics">Analítica y Reportes</div>
+          <h2>Analítica, Reportes y Alertas</h2>
           <p>
-            Monitoreo de ocupación abierta en tiempo real, descubrimiento no supervisado de patrones de asistencia con
-            <strong>K-Means</strong>, reportes ejecutivos con Gemini exportables a <strong>Excel (.xlsx)</strong> y pipelines n8n.
+            Monitoreo de ocupación en tiempo real, estadísticas y patrones de asistencia,
+            alertas de aforo y reportes descargables en Excel y CSV.
           </p>
-          <ul class="module-list">
-            <li>MS3 Laravel + DynamoDB + RabbitMQ Consumer</li>
-            <li>Exportación nativa a Excel (.xlsx) y CSV</li>
-            <li>Reglas de aforo y alertas automatizadas con n8n</li>
-          </ul>
         </article>
       </div>
 
-      <div class="arch-banner">
-        <div class="arch-item">
-          <strong>Seguridad</strong>
-          <span>OpenID Connect · PKCE S256 · Validación JWKS RS256</span>
-        </div>
-        <div class="arch-item">
-          <strong>Consistencia Distribuida</strong>
-          <span>Patrón SAGA (MS2 → MS1 → MS3) con compensaciones C3/C2/C1 + Transactional Outbox</span>
-        </div>
-        <div class="arch-item">
-          <strong>App Móvil Operador</strong>
-          <span>Flutter · SQLite Offline · Push Alerts · Visión IA · Biometría, GPS y Acelerómetro</span>
-        </div>
-      </div>
+      <footer class="landing-footer">
+        <span>Plataforma de Gestión y Control de Acceso a Bibliotecas</span>
+        <button type="button" id="about-system-btn" class="link-about">Acerca del sistema</button>
+      </footer>
     </div>
+
+    ${aboutOpen?`
+      <div class="modal-backdrop" id="about-backdrop" role="dialog" aria-modal="true" aria-labelledby="about-title">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h2 id="about-title">Acerca del sistema · Resumen de arquitectura</h2>
+            <button type="button" id="about-close-btn" class="modal-close" aria-label="Cerrar">&times;</button>
+          </div>
+          <div class="modal-body">
+            <div class="about-grid">
+              <div class="about-block">
+                <strong>Microservicios (3 lenguajes y 3 BD)</strong>
+                <p>MS1 Gestión Empresarial (Java 17, Spring Boot, GraphQL, PostgreSQL), MS2 Control de Accesos (NestJS, Hexagonal, MongoDB Replica Set) y MS3 Analítica y Reportes (PHP 8.3, Laravel, DynamoDB).</p>
+              </div>
+              <div class="about-block">
+                <strong>Microfrontends y App Móvil</strong>
+                <p>Orquestación single-spa con Angular (Administración), React (Control de Accesos) y Vue.js (Analítica), más aplicación móvil en Flutter con modo offline SQLite, notificaciones y sensores.</p>
+              </div>
+              <div class="about-block">
+                <strong>Seguridad, Mensajería y SAGA</strong>
+                <p>Inicio de sesión único con Keycloak (OIDC PKCE S256), RabbitMQ con Transactional Outbox y transacción distribuida SAGA en los 3 microservicios con compensaciones.</p>
+              </div>
+              <div class="about-block">
+                <strong>IA, Agentes MCP y Automatización</strong>
+                <p>Modelo CNN en ONNX local en navegador, clustering no supervisado K-Means, 2 Agentes Inteligentes conectados vía protocolo MCP + Gemini, reportes Excel (.xlsx) y pipelines automatizados en n8n.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `:''}
   `;
 
   const ssoBtn=document.getElementById('landing-sso-btn');
   if(ssoBtn)ssoBtn.onclick=()=>triggerLogin('/administracion');
   const offBtn=document.getElementById('landing-offline-btn');
   if(offBtn)offBtn.onclick=()=>navigateToUrl('/accesos');
+  const aboutBtn=document.getElementById('about-system-btn');
+  if(aboutBtn)aboutBtn.onclick=()=>{aboutOpen=true;renderLanding();};
+  const closeBtn=document.getElementById('about-close-btn');
+  if(closeBtn)closeBtn.onclick=()=>{aboutOpen=false;renderLanding();};
+  const backdrop=document.getElementById('about-backdrop');
+  if(backdrop)backdrop.onclick=ev=>{if(ev.target===backdrop){aboutOpen=false;renderLanding();}};
 }
 
 function render(){
@@ -167,7 +152,7 @@ function render(){
   brand.textContent='BIBLIOTECA';
   header.append(brand);
 
-  for(const [path,label,show] of [['/administracion','Administración',allowed()],['/accesos','Accesos',canAccess()],['/analitica','Analítica',allowed()]]){
+  for(const [path,label,show] of [['/administracion','Administración',allowed()],['/accesos','Control de Accesos',canAccess()],['/analitica','Analítica y Reportes',allowed()]]){
     if(!show)continue;
     const link=document.createElement('a');link.href=path;link.textContent=label;
     link.setAttribute('aria-current',location.pathname.startsWith(path)?'page':'false');
@@ -185,12 +170,12 @@ function render(){
   }
 
   const button=document.createElement('button');
-  button.textContent=keycloak.authenticated?'Cerrar sesión':'Ingresar con Keycloak';
+  button.textContent=keycloak.authenticated?'Cerrar sesión':'Ingresar';
   button.disabled=!navigator.onLine&&!keycloak.authenticated;
   button.onclick=()=>keycloak.authenticated?keycloak.logout({redirectUri:location.origin+'/'}):triggerLogin();
   header.append(button);
 
-  status.textContent=moduleError||(!keycloak.authenticated&&offlineIdentity?'Sin sesion verificable: solo captura Pendiente. Conecta e inicia sesion con la misma cuenta para sincronizar.':!keycloak.authenticated?'Inicia sesión para acceder a los módulos.':!allowed()?'Tu cuenta no tiene un rol autorizado.':location.pathname.startsWith('/accesos')&&!canAccess()?'El módulo de accesos requiere OPERADOR.':'');
+  status.textContent=moduleError||(!keycloak.authenticated&&offlineIdentity?'Sin conexión verificable: puedes registrar accesos pendientes y sincronizar al reconectar.':!keycloak.authenticated?'':!allowed()?'Tu cuenta no tiene un rol autorizado.':location.pathname.startsWith('/accesos')&&!canAccess()?'El módulo de Control de Accesos requiere el rol de Operador.':'');
   renderLanding();
 }
 
@@ -236,6 +221,6 @@ try{
   void sync();setInterval(()=>void sync(),10000);
   window.addEventListener('online',()=>{if(!keycloak.authenticated)location.reload();else{render();void sync();}});
   window.addEventListener('offline',render);
-  if('serviceWorker' in navigator)void navigator.serviceWorker.register('/sw.js').catch(()=>{status.textContent='No se pudo preparar la recarga offline. Mantén esta pestaña abierta.';});
+  if('serviceWorker' in navigator)void navigator.serviceWorker.register('/sw.js').catch(()=>{status.textContent='No se pudo preparar la recarga sin conexión. Mantén esta pestaña abierta.';});
   if(allowed()&&location.pathname==='/')navigateToUrl('/administracion');
-}catch{status.textContent='No se pudo conectar con Keycloak. Recarga para reintentar.';renderLanding();}
+}catch{status.textContent='No se pudo conectar con el servicio de acceso. Recarga para reintentar.';renderLanding();}

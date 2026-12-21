@@ -21,25 +21,25 @@ export const VisitPatterns={props:['session'],setup(props){
   onMounted(()=>{refresh();timer=setInterval(refresh,60000);});
   onUnmounted(()=>{alive=false;clearInterval(timer);controller?.abort();});
   return()=>h('section',{class:'visit-patterns','aria-label':'Patrones de visitas','data-testid':'visit-patterns'},[
-    h('h2','Patrones de visitas cerradas'),
-    h('p','Día y hora de ingreso en America/La_Paz. Agrupación descriptiva, sin datos personales.'),
-    loading.value?h('p',{role:'status'},'Calculando patrones…'):null,
+    h('h2','Patrones de Asistencia'),
+    h('p','Horarios pico, días de mayor afluencia, duración promedio de visita y grupos de frecuencia (sin datos personales).'),
+    loading.value?h('p',{role:'status'},'Analizando patrones de asistencia…'):null,
     error.value?h('p',{role:'alert',class:'analytics-error','data-testid':'patterns-error'},error.value):null,
     !loading.value&&!error.value&&result.value?h('div',{'data-testid':'patterns-result','data-state':result.value.estado},[
       result.value.simulado?h('strong',{'data-testid':'patterns-simulated'},'DEMOSTRACIÓN: datos simulados'):null,
-      h('p',{'data-testid':'patterns-count'},`Visitas válidas: ${result.value.visitas_validas}`),
-      h('p',{class:'patterns-source'},`Fuente: ${result.value.fuente}. ${result.value.nota||''}`),
-      result.value.estado==='datos_insuficientes'?h('p',{'data-testid':'patterns-insufficient'},`Datos insuficientes. ${result.value.motivo}`)
+      h('p',{'data-testid':'patterns-count'},`Visitas analizadas: ${result.value.visitas_validas}`),
+      h('p',{class:'patterns-source'},`${result.value.nota||''}`),
+      result.value.estado==='datos_insuficientes'?h('p',{'data-testid':'patterns-insufficient'},`Aún no hay suficientes visitas cerradas para agrupar tendencias. ${result.value.motivo}`)
         :h('div',[
-          h('p',{'data-testid':'patterns-metrics'},`K: ${result.value.k} · Silhouette: ${result.value.silhouette.toFixed(4)}`),
+          h('p',{'data-testid':'patterns-metrics'},`Grupos de frecuencia identificados: ${result.value.k} · Índice de cohesión: ${result.value.silhouette.toFixed(2)}`),
           h('div',{class:'pattern-groups'},result.value.grupos.map(group=>h('article',{class:'pattern-group',key:group.grupo,'data-testid':'pattern-group'},[
-            h('h3',`Grupo ${group.grupo}`),h('p',`${group.cantidad} visitas`),
-            h('p','Días frecuentes: '+group.dias_frecuentes.map(d=>`${d.dia} (${d.cantidad})`).join(', ')),
-            h('p','Horarios frecuentes: '+group.horarios_frecuentes.map(t=>`${t.franja} (${t.cantidad})`).join(', ')),
-            h('p',`Duración mediana: ${group.duracion_mediana_minutos} minutos`)
+            h('h3',`Grupo de frecuencia ${group.grupo}`),h('p',`${group.cantidad} visitas registradas`),
+            h('p','Días de mayor afluencia: '+group.dias_frecuentes.map(d=>`${d.dia} (${d.cantidad})`).join(', ')),
+            h('p','Horarios pico: '+group.horarios_frecuentes.map(t=>`${t.franja} (${t.cantidad})`).join(', ')),
+            h('p',`Duración promedio de visita: ${group.duracion_mediana_minutos} minutos`)
           ])))
         ]),
-      h('p',{class:'patterns-source'},'Exclusiones: '+Object.entries(result.value.descartes||{}).map(([k,v])=>`${k.replaceAll('_',' ')}: ${v}`).join(' · '))
+      h('p',{class:'patterns-source'},'Registros excluidos del análisis: '+Object.entries(result.value.descartes||{}).map(([k,v])=>`${k.replaceAll('_',' ')}: ${v}`).join(' · '))
     ]):null,
     h('button',{onClick:refresh,disabled:loading.value},'Actualizar patrones')
   ]);

@@ -26,8 +26,8 @@ export async function mount({domElement, session}) {
     onMounted(()=>{refresh();timer=setInterval(refresh,5000);});
     onUnmounted(()=>{clearInterval(timer);controller?.abort();});
     return()=>h('section',{class:'analytics-panel'},[
-      h('p',{class:'analytics-kicker'},'BIBLIOTECA · ANALÍTICA'),h('h1','Ocupación actual'),
-      h('p','Visitas con ingreso confirmado y sin egreso confirmado.'),
+      h('p',{class:'analytics-kicker'},'BIBLIOTECA · ANALÍTICA Y REPORTES'),h('h1','Ocupación y Estadísticas'),
+      h('p','Personas actualmente dentro de la biblioteca con ingreso confirmado.'),
       h('div',{class:'occupancy-card','aria-live':'polite'},[
         h('strong',{'data-testid':'occupancy-count'},occupancy.value===null?'—':String(occupancy.value)),
         h('span','visitas abiertas')]),

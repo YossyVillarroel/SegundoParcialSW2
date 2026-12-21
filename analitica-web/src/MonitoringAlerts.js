@@ -87,8 +87,8 @@ export const MonitoringAlerts = {
       h('section', { class: 'analytics-section', 'aria-label': 'Monitoreo y Alertas' }, [
         h('div', { class: 'section-header' }, [
           h('div', [
-            h('h2', 'Monitoreo y Alertas (n8n + Agente MCP)'),
-            h('p', 'Reglas de ocupación activas (incluyendo las creadas desde el Agente MCP) y alertas disparadas.')
+            h('h2', 'Alertas de Aforo'),
+            h('p', 'Reglas de ocupación configuradas para supervisión automática y alertas generadas en el sistema.')
           ]),
           h('div', { class: 'export-actions' }, [
             h('button', { type: 'button', onClick: evaluateNow, disabled: evaluating.value || forbidden.value }, evaluating.value ? 'Evaluando…' : 'Evaluar reglas ahora'),
@@ -102,7 +102,7 @@ export const MonitoringAlerts = {
               info.value ? h('p', { class: 'analytics-info' }, info.value) : null,
               h('h3', { class: 'sub-heading' }, `Reglas de monitoreo configuradas (${rules.value.length})`),
               rules.value.length === 0
-                ? h('p', { class: 'patterns-source' }, 'No hay reglas registradas todavía. Puedes crearlas desde el Agente Inteligente MCP o vía POST /monitoreos.')
+                ? h('p', { class: 'patterns-source' }, 'No hay reglas de aforo configuradas todavía. Puedes crearlas desde el Asistente Inteligente.')
                 : h('table', { class: 'analytics-table' }, [
                     h('thead', [
                       h('tr', [

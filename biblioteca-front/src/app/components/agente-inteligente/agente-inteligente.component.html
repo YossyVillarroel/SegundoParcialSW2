@@ -2,15 +2,15 @@
   <mat-card class="agent-card">
     <div class="agent-header">
       <div>
-        <h2>Sistema Multi-Agente SGE (2 Agentes Inteligentes + MCP + Gemini)</h2>
+        <h2>Asistente Inteligente de Gestión</h2>
         <p class="subtitle">
-          Selecciona cualquiera de los 2 agentes especializados del SGE conectados al Servidor MCP.
+          Consulta ocupación, analiza tendencias de asistencia y solicita acciones administrativas con confirmación previa.
         </p>
       </div>
       <div class="header-actions">
         <button mat-stroked-button type="button" (click)="showToolsCatalog = !showToolsCatalog">
-          <mat-icon>extension</mat-icon>
-          MCP Tools ({{ mcpTools.length }})
+          <mat-icon>tune</mat-icon>
+          Ver capacidades del asistente
         </button>
       </div>
     </div>
@@ -23,26 +23,26 @@
         [class.selected]="ag.id === selectedAgentId"
         (click)="seleccionarAgente(ag.id)">
         <div class="agent-select-top">
-          <mat-icon>{{ ag.id === 'agente_operativo' ? 'analytics' : 'menu_book' }}</mat-icon>
+          <mat-icon>{{ ag.id === 'agente_operativo' ? 'analytics' : 'manage_accounts' }}</mat-icon>
           <strong>{{ ag.name }}</strong>
         </div>
         <p class="agent-role">{{ ag.role }}</p>
         <div class="agent-tools-count">
-          {{ ag.tools.length }} herramientas MCP asignadas · {{ ag.model }}
+          {{ ag.tools.length }} funciones disponibles
         </div>
       </button>
     </div>
 
     <div class="tools-catalog" *ngIf="showToolsCatalog">
       <div class="tools-catalog-header">
-        <strong>Herramientas registradas en el Servidor MCP ({{ mcpTools.length }})</strong>
+        <strong>Capacidades registradas del asistente ({{ mcpTools.length }})</strong>
         <button mat-button type="button" (click)="cargarHerramientas()">Actualizar</button>
       </div>
       <p class="error-inline" *ngIf="toolsError">{{ toolsError }}</p>
       <div class="tools-list" *ngIf="mcpTools.length > 0">
         <div class="tool-item" *ngFor="let tool of mcpTools">
           <span class="tool-name">{{ tool.name }}</span>
-          <span class="tool-sensitive" *ngIf="tool.requiresConfirmation">Confirmación 2 pasos</span>
+          <span class="tool-sensitive" *ngIf="tool.requiresConfirmation">Requiere confirmación</span>
           <p class="tool-desc">{{ tool.description }}</p>
         </div>
       </div>
@@ -50,7 +50,7 @@
 
     <div class="role-warning" *ngIf="!canUseAgent">
       <mat-icon>lock</mat-icon>
-      <span>Se requiere el rol <strong>ADMINISTRADOR</strong> para interactuar con los Agentes Inteligentes del SGE.</span>
+      <span>Esta sección está disponible únicamente para el rol <strong>Administrador</strong>.</span>
     </div>
 
     <div class="quick-prompts">
@@ -76,7 +76,7 @@
         <div class="message-bubble">
           <div class="message-meta">
             <strong>
-              {{ msg.senderLabel || (msg.role === 'user' ? 'Administrador' : msg.role === 'assistant' ? currentAgent.name : 'Sistema') }}
+              {{ msg.senderLabel || (msg.role === 'user' ? 'Administrador' : msg.role === 'assistant' ? currentAgent.name : 'Aviso') }}
             </strong>
             <span>{{ msg.timestamp }}</span>
           </div>
@@ -84,14 +84,14 @@
           <div class="message-text">{{ msg.text }}</div>
 
           <div class="tools-used" *ngIf="msg.toolsUsed && msg.toolsUsed.length > 0">
-            <span class="tools-label">MCP:</span>
+            <span class="tools-label">Consultas realizadas:</span>
             <span class="tool-badge" *ngFor="let tool of msg.toolsUsed">{{ tool }}</span>
           </div>
 
           <div class="confirmation-box" *ngIf="msg.proposedAction">
             <div class="confirmation-title">
               <mat-icon>verified_user</mat-icon>
-              <span>Confirmación requerida ({{ msg.proposedAction.tool }})</span>
+              <span>Confirmación requerida antes de aplicar cambios</span>
             </div>
             <p class="confirmation-summary">{{ msg.proposedAction.summary }}</p>
             <div class="confirmation-actions" *ngIf="msg.confirmationState === 'pending'">
@@ -100,7 +100,7 @@
                 color="primary"
                 type="button"
                 (click)="resolverConfirmacion(msg, true)">
-                Confirmar
+                Confirmar acción
               </button>
               <button
                 mat-stroked-button
@@ -111,17 +111,17 @@
               </button>
             </div>
             <div class="confirmation-status" *ngIf="msg.confirmationState === 'confirming'">
-              Ejecutando acción en el servidor MCP...
+              Aplicando acción confirmada...
             </div>
             <div
               class="confirmation-status approved"
               *ngIf="msg.confirmationState === 'approved'">
-              Confirmada y ejecutada.
+              Acción confirmada y ejecutada correctamente.
             </div>
             <div
               class="confirmation-status rejected"
               *ngIf="msg.confirmationState === 'rejected'">
-              Cancelada por el administrador.
+              Acción cancelada por el administrador.
             </div>
           </div>
         </div>
@@ -129,13 +129,13 @@
 
       <div class="loading-row" *ngIf="sending">
         <mat-spinner diameter="20"></mat-spinner>
-        <span>{{ currentAgent.name }} consultando herramientas MCP...</span>
+        <span>Consultando información en tiempo real...</span>
       </div>
     </div>
 
     <form class="chat-input-bar" (ngSubmit)="enviar()">
       <mat-form-field appearance="outline" class="prompt-field">
-        <mat-label>Mensaje para {{ currentAgent.name }}...</mat-label>
+        <mat-label>Escribe tu consulta para {{ currentAgent.name }}...</mat-label>
         <input
           matInput
           name="promptText"

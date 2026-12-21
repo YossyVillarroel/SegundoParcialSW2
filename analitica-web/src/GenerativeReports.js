@@ -73,7 +73,7 @@ export const GenerativeReports = {
         selected.value = created;
         reports.value = [created, ...reports.value];
       } catch {
-        error.value = 'No se pudo generar el reporte con IA. Verifica que MS3 y DynamoDB estén activos.';
+        error.value = 'No se pudo generar el reporte. Intenta nuevamente en unos segundos.';
       } finally {
         generating.value = false;
       }
@@ -112,8 +112,8 @@ export const GenerativeReports = {
       h('section', { class: 'analytics-section', 'aria-label': 'Reportes Generativos' }, [
         h('div', { class: 'section-header' }, [
           h('div', [
-            h('h2', 'Reportes Generativos con IA'),
-            h('p', 'Genera resúmenes ejecutivos desde indicadores reales de DynamoDB y expórtalos a Excel (.xlsx) o CSV.')
+            h('h2', 'Reportes Ejecutivos'),
+            h('p', 'Genera resúmenes automáticos del período con indicadores reales y descárgalos en Excel (.xlsx) o CSV.')
           ]),
           h('button', { type: 'button', onClick: loadReports, disabled: loading.value }, 'Actualizar historial')
         ]),
@@ -162,7 +162,7 @@ export const GenerativeReports = {
                 h(
                   'button',
                   { type: 'submit', disabled: generating.value },
-                  generating.value ? 'Generando reporte…' : 'Generar reporte con IA'
+                  generating.value ? 'Generando reporte…' : 'Generar reporte'
                 )
               ]),
               error.value ? h('p', { role: 'alert', class: 'analytics-error' }, error.value) : null,
@@ -174,7 +174,7 @@ export const GenerativeReports = {
                         h(
                           'span',
                           { class: selected.value.iaUsada ? 'badge badge-ok' : 'badge badge-muted' },
-                          selected.value.iaUsada ? 'Resumen IA (Gemini)' : 'Modo respaldo'
+                          selected.value.iaUsada ? 'Resumen inteligente' : 'Resumen estándar'
                         )
                       ]),
                       h('div', { class: 'export-actions' }, [
@@ -185,7 +185,7 @@ export const GenerativeReports = {
                             disabled: downloadingId.value === `${selected.value.idReporte}:xlsx`,
                             onClick: () => downloadReport(selected.value.idReporte, 'xlsx')
                           },
-                          'Exportar Excel (.xlsx)'
+                          'Descargar Excel (.xlsx)'
                         ),
                         h(
                           'button',
@@ -195,7 +195,7 @@ export const GenerativeReports = {
                             disabled: downloadingId.value === `${selected.value.idReporte}:csv`,
                             onClick: () => downloadReport(selected.value.idReporte, 'csv')
                           },
-                          'Exportar CSV'
+                          'Descargar CSV'
                         )
                       ])
                     ]),
@@ -233,7 +233,7 @@ export const GenerativeReports = {
                         h('th', 'Fecha generación'),
                         h('th', 'Tipo'),
                         h('th', 'Período'),
-                        h('th', 'IA'),
+                        h('th', 'Resumen'),
                         h('th', 'Acciones')
                       ])
                     ]),
@@ -244,7 +244,7 @@ export const GenerativeReports = {
                           h('td', rep.fechaGeneracion),
                           h('td', rep.tipoReporte),
                           h('td', `${rep.fechaInicio} / ${rep.fechaFin}`),
-                          h('td', rep.iaUsada ? 'Gemini' : 'Respaldo'),
+                          h('td', rep.iaUsada ? 'Asistido' : 'Estándar'),
                           h('td', { class: 'table-actions' }, [
                             h(
                               'button',

@@ -51,10 +51,10 @@ export class AgenteInteligenteComponent implements OnInit {
   agents: SgeAgentSummary[] = [
     {
       id: 'agente_operativo',
-      name: 'Agente 1 · Supervisor de Ocupación y Analítica',
-      role: 'Monitoreo de aforo en vivo, SAGA QR, K-Means, alertas n8n y reportes Excel.',
-      description: 'Conectado por MCP a MS2 (Control de Accesos) y MS3 (Analítica y Reportes).',
-      model: 'gemini-2.5-flash',
+      name: 'Asistente de Ocupación y Analítica',
+      role: 'Supervisa aforo en tiempo real, patrones de asistencia, alertas de ocupación y reportes ejecutivos.',
+      description: 'Ideal para seguimiento operativo de salas, horarios pico y generación de reportes descargables.',
+      model: 'Asistente IA',
       tools: [
         'consultar_ocupacion_y_estadisticas',
         'consultar_patrones_asistencia',
@@ -65,10 +65,10 @@ export class AgenteInteligenteComponent implements OnInit {
     },
     {
       id: 'agente_bibliotecario',
-      name: 'Agente 2 · Gestión Bibliotecaria y Morosidad',
-      role: 'Auditoría de catálogo, préstamos vencidos, multas y habilitación de miembros.',
-      description: 'Conectado por MCP a MS1 (Gestión Empresarial GraphQL).',
-      model: 'gemini-2.5-flash',
+      name: 'Asistente de Usuarios y Gestión',
+      role: 'Apoya en la gestión de usuarios, habilitaciones de acceso y seguimiento administrativo.',
+      description: 'Permite consultar usuarios registrados, revisar estados de habilitación y proponer cambios seguros.',
+      model: 'Asistente IA',
       tools: [
         'consultar_catalogo_libros',
         'consultar_prestamos_y_morosidad',
@@ -84,12 +84,12 @@ export class AgenteInteligenteComponent implements OnInit {
     agente_operativo: [
       '¿Cuál es la ocupación actual?',
       'Analiza patrones de asistencia y sugiéreme mejoras',
-      'Genera un reporte administrativo diario con IA'
+      'Genera un reporte ejecutivo diario'
     ],
     agente_bibliotecario: [
-      '¿Qué préstamos están vencidos o tienen multa? Sugiéreme acciones',
-      'Consulta el catálogo de libros disponibles',
-      'Lista usuarios registrados y miembros deshabilitados'
+      'Lista los usuarios registrados y su estado de habilitación',
+      '¿Qué usuarios están actualmente deshabilitados?',
+      'Sugiéreme acciones administrativas prioritarias'
     ]
   };
 
@@ -97,16 +97,16 @@ export class AgenteInteligenteComponent implements OnInit {
     agente_operativo: [
       {
         role: 'assistant',
-        senderLabel: 'Agente 1 · Supervisor Operativo',
-        text: 'Soy el Agente 1 (Supervisor de Ocupación, Accesos y Analítica). Monitoreo MS2 y MS3 mediante protocolo MCP para analizar aforo, clusters K-Means, alertas para n8n y reportes en Excel.',
+        senderLabel: 'Asistente de Ocupación y Analítica',
+        text: 'Hola. Puedo consultar la ocupación actual, analizar horarios pico y patrones de asistencia, configurar alertas de aforo y generar reportes ejecutivos descargables.',
         timestamp: this.nowLabel()
       }
     ],
     agente_bibliotecario: [
       {
         role: 'assistant',
-        senderLabel: 'Agente 2 · Gestión Bibliotecaria',
-        text: 'Soy el Agente 2 (Gestión Bibliotecaria, Préstamos y Morosidad). Audito el catálogo de libros, préstamos vencidos, multas y habilitación de miembros en MS1 mediante protocolo MCP con confirmación en 2 pasos.',
+        senderLabel: 'Asistente de Usuarios y Gestión',
+        text: 'Hola. Puedo consultar usuarios registrados, revisar estados de habilitación y preparar acciones administrativas con confirmación previa antes de aplicarlas.',
         timestamp: this.nowLabel()
       }
     ]
@@ -155,13 +155,10 @@ export class AgenteInteligenteComponent implements OnInit {
     try {
       const response = await this.agenteService.listarHerramientas();
       this.mcpTools = response.tools;
-      if (Array.isArray(response.agents) && response.agents.length >= 2) {
-        this.agents = response.agents;
-      }
     } catch (error) {
       this.toolsError = this.extractError(
         error,
-        'No se pudo conectar con el servicio Agente MCP (verifica que agente-mcp esté levantado).'
+        'El servicio del asistente no está disponible en este momento.'
       );
     }
   }

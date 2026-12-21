@@ -76,7 +76,7 @@ body {
 }
 
 #shell-header button {
-  padding: 9px 16px;
+  padding: 9px 18px;
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(153, 214, 202, 0.45);
   border-radius: 8px;
@@ -84,7 +84,7 @@ body {
   cursor: pointer;
   font: inherit;
   font-weight: 600;
-  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  transition: background 0.15s ease, border-color 0.15s ease;
 }
 
 #shell-header button:hover:not(:disabled) {
@@ -103,7 +103,7 @@ body {
 }
 
 #shell-status {
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 16px auto 0;
   padding: 11px 18px;
   border-radius: 10px;
@@ -114,30 +114,30 @@ body {
   font-weight: 500;
 }
 
-/* Landing Institucional */
+/* Portada Institucional */
 #shell-landing[hidden] {
   display: none;
 }
 
 .landing-wrap {
-  max-width: 1180px;
-  margin: 22px auto 48px;
+  max-width: 1120px;
+  margin: 28px auto 48px;
   padding: 0 20px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 26px;
 }
 
 .hero-card {
   background: linear-gradient(135deg, #0f2c36 0%, #154955 58%, #126f70 100%);
   color: #ffffff;
   border-radius: 20px;
-  padding: 38px 36px;
-  display: grid;
-  grid-template-columns: 1.45fr 1fr;
-  gap: 32px;
-  align-items: center;
-  box-shadow: 0 16px 38px rgba(15, 44, 54, 0.18);
+  padding: 46px 42px;
+  box-shadow: 0 16px 38px rgba(15, 44, 54, 0.16);
+}
+
+.hero-content {
+  max-width: 760px;
 }
 
 .hero-kicker {
@@ -148,34 +148,33 @@ body {
   color: #5eead4;
   background: rgba(94, 234, 212, 0.12);
   border: 1px solid rgba(94, 234, 212, 0.3);
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .hero-content h1 {
   margin: 0 0 14px;
-  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
-  line-height: 1.22;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .hero-lead {
-  margin: 0 0 24px;
+  margin: 0 0 26px;
   color: #d7ece8;
-  font-size: 15.5px;
-  line-height: 1.6;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-bottom: 22px;
 }
 
 .btn-hero-primary {
-  padding: 13px 24px;
+  padding: 13px 28px;
   border: 0;
   border-radius: 10px;
   background: #2dd4bf;
@@ -208,54 +207,10 @@ body {
   cursor: pointer;
 }
 
-.tech-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.tech-pills span {
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
-  color: #e2f5f1;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-}
-
-.stat-tile {
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
-  border-radius: 14px;
-  padding: 18px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.stat-tile strong {
-  font-size: 28px;
-  color: #5eead4;
-  line-height: 1;
-}
-
-.stat-tile span {
-  font-size: 12.5px;
-  color: #d9efeb;
-  line-height: 1.35;
-}
-
-/* Tarjetas de Módulos Microfrontend */
+/* Tarjetas de Capacidades */
 .modules-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 20px;
 }
 
@@ -263,7 +218,7 @@ body {
   background: #ffffff;
   border: 1px solid #d7e6e3;
   border-radius: 16px;
-  padding: 24px;
+  padding: 26px;
   box-shadow: 0 4px 14px rgba(22, 48, 58, 0.05);
   display: flex;
   flex-direction: column;
@@ -280,21 +235,21 @@ body {
   align-self: flex-start;
   font-size: 11.5px;
   font-weight: 700;
-  padding: 4px 10px;
+  padding: 4px 11px;
   border-radius: 999px;
 }
 
-.tag-angular {
-  background: #fce7f3;
-  color: #9d174d;
+.tag-admin {
+  background: #e6f4f1;
+  color: #115e59;
 }
 
-.tag-react {
+.tag-access {
   background: #e0f2fe;
   color: #075985;
 }
 
-.tag-vue {
+.tag-analytics {
   background: #dcfce7;
   color: #166534;
 }
@@ -307,49 +262,118 @@ body {
 
 .module-card p {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.6;
   color: #425b63;
 }
 
-.module-list {
-  margin: 4px 0 0;
-  padding-left: 18px;
+/* Footer y Enlace Discreto "Acerca del sistema" */
+.landing-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 4px 0;
+  border-top: 1px solid #d7e6e3;
   font-size: 13px;
-  color: #29464f;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  color: #5a727a;
 }
 
-/* Franja Inferior de Arquitectura */
-.arch-banner {
+.link-about {
+  background: transparent;
+  border: 0;
+  padding: 4px 8px;
+  color: #126f70;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link-about:hover {
+  color: #0c232b;
+}
+
+/* Modal Opcional "Acerca del sistema" (para defensa académica) */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(12, 35, 43, 0.58);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 720px;
   background: #ffffff;
-  border: 1px solid #d7e6e3;
-  border-radius: 14px;
-  padding: 18px 24px;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 18px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(12, 35, 43, 0.28);
+  overflow: hidden;
 }
 
-.arch-item {
+.modal-header {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 22px;
+  background: #0f2c36;
+  color: #ffffff;
 }
 
-.arch-item strong {
+.modal-header h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.modal-close {
+  background: transparent;
+  border: 0;
+  color: #d3ebe6;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  color: #ffffff;
+}
+
+.modal-body {
+  padding: 22px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.about-block {
+  background: #f5fafa;
+  border: 1px solid #d7e6e3;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.about-block strong {
+  display: block;
   font-size: 13px;
   color: #126f70;
-  text-transform: uppercase;
-  letter-spacing: 0.6px;
+  margin-bottom: 6px;
 }
 
-.arch-item span {
+.about-block p {
+  margin: 0;
   font-size: 13px;
-  color: #425b63;
-  line-height: 1.45;
+  line-height: 1.5;
+  color: #365059;
 }
 
 #microfrontend {
@@ -360,9 +384,8 @@ body {
   min-height: 0;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 720px) {
   .hero-card {
-    grid-template-columns: 1fr;
-    padding: 26px 22px;
+    padding: 30px 22px;
   }
 }
